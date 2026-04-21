@@ -8,6 +8,20 @@ package entities;
  *
  * @author Omayr
  */
-public class Manufacturer {
-    
+public class Manufacturer extends User {
+
+    private String factoryName;
+
+    Manufacturer(String name, String email, String password, String factoryName) {
+        super(name, email, password);
+        this.factoryName = factoryName;
+    }
+
+    String getFactoryName() {
+        return factoryName;
+    }
+
+    void setFactoryName(String factoryName) {
+        this.factoryName = factoryName;
+    }
 }

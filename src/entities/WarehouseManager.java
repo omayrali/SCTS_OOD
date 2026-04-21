@@ -8,6 +8,20 @@ package entities;
  *
  * @author Omayr
  */
-public class WarehouseManager {
+public class WarehouseManager extends User {
+
+    private Warehouse warehouse;
+
+    WarehouseManager(String name, String email, String password, Warehouse warehouse) {
+        super(name, email, password);
+        this.warehouse = warehouse;
+    }
     
+    Warehouse getWarehouse(){
+        return warehouse;
+    }
+    
+    void setWarehouse(Warehouse warehouse){
+        this.warehouse = warehouse;
+    }
 }

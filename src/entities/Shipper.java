@@ -4,10 +4,35 @@
  */
 package entities;
 
+import java.util.ArrayList;
+
 /**
  *
  * @author Omayr
  */
-public class Shipper {
+public class Shipper extends User {
+
+    private String companyName;
+    private ArrayList<Shipment> assignedShipments;
+
+    Shipper(String name, String email, String password, ArrayList<Shipment> assignedShipments) {
+        super(name, email, password);
+        this.assignedShipments = assignedShipments;
+    }
     
+    String getCompanyName(){
+        return companyName;
+    }
+    
+    void setCompanyName(String companyName){
+        this.companyName = companyName;
+    }
+    
+    ArrayList<Shipment> viewAssignedShipments(){
+        return assignedShipments;
+    }
+    
+    void reportIssue(int shipmentId, String issue){
+        // TODO
+    }
 }

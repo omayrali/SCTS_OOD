@@ -8,6 +8,13 @@ package entities;
  *
  * @author Omayr
  */
-public class Retailer {
-    
+public class Retailer extends User {
+
+    Retailer(String name, String email, String password) {
+        super(name, email, password);
+    }
+
+    void update() {
+        // TODO
+    }
 }
