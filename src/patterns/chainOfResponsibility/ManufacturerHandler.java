@@ -10,4 +10,8 @@ package patterns.chainOfResponsibility;
  */
 public class ManufacturerHandler extends LowStockHandler {
 
+    @Override
+    public void handleAlert(int goodId, int quantity) {
+        // TODO: implement
+    }
 }
