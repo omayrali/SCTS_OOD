@@ -14,10 +14,10 @@ public class InventoryItem {
 
     private int itemId;
     private int quantity;
-    private String good; // Good
+    private Good good;
     private InventoryLevel inventoryLevel;
 
-    public InventoryItem(int itemId, int quantity, String good, InventoryLevel inventoryLevel) {
+    public InventoryItem(int itemId, int quantity, Good good, InventoryLevel inventoryLevel) {
         this.itemId = itemId;
         this.quantity = quantity;
         this.good = good;
@@ -36,11 +36,11 @@ public class InventoryItem {
         this.quantity = quantity;
     }
 
-    public String getGood() { // Good
+    public Good getGood() {
         return good;
     }
 
-    public void setGood(String good) { // Good
+    public void setGood(Good good) {
         this.good = good;
     }
 

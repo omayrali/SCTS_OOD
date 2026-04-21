@@ -7,6 +7,7 @@ package entities;
 import enums.InventoryLevel;
 import java.util.ArrayList;
 import java.util.List;
+import patterns.observer.Observer;
 
 /**
  *
@@ -16,10 +17,10 @@ public class Inventory {
 
     private int inventoryId;
     private ArrayList<InventoryItem> items;
-    private String warehouse;  //  Warehouse
-    private List observers;    //  List<Observer> 
+    private Warehouse warehouse;
+    private List<Observer> observers;
 
-    public Inventory(int inventoryId, ArrayList<InventoryItem> items, String warehouse, List observers) {
+    public Inventory(int inventoryId, ArrayList<InventoryItem> items, Warehouse warehouse, List<Observer> observers) {
         this.inventoryId = inventoryId;
         this.items = items;
         this.warehouse = warehouse;
@@ -30,11 +31,11 @@ public class Inventory {
         return inventoryId;
     }
 
-    public String getWarehouse() {
+    public Warehouse getWarehouse() {
         return warehouse;
     }
 
-    public void setWarehouse(String warehouse) {
+    public void setWarehouse(Warehouse warehouse) {
         this.warehouse = warehouse;
     }
 
