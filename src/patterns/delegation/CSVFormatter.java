@@ -10,4 +10,10 @@ package patterns.delegation;
  */
 public class CSVFormatter implements ReportFormatter {
 
+    @Override
+    public String format(String data) {
+        // Simple CSV style: replace line breaks with commas
+        String csv = data.replace("\n", ",");
+        return "report_data\n" + csv;
+    }
 }
