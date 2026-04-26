@@ -8,6 +8,7 @@ import enums.ShipmentState;
 import patterns.strategy.ShippingStrategy;
 
 import java.util.ArrayList;
+import patterns.readOnlyInterface.ISupplyChainEvent;
 
 
 /**
