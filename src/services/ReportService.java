@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package services;
 
 import patterns.delegation.Report;
@@ -9,10 +5,6 @@ import patterns.delegation.ReportFormatter;
 import patterns.delegation.TextFormatter;
 import patterns.delegation.CSVFormatter;
 
-/**
- *
- * @author Omayr
- */
 public class ReportService {
 
     private ReportFormatter formatter;

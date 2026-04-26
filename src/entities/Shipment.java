@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package entities;
 
 import enums.ShipmentState;
@@ -10,11 +6,6 @@ import patterns.strategy.ShippingStrategy;
 import java.util.ArrayList;
 import patterns.readOnlyInterface.ISupplyChainEvent;
 
-
-/**
- *
- * @author Omayr
- */
 public class Shipment {
 
     private int shipmentId;
@@ -22,10 +13,10 @@ public class Shipment {
     private String deliveryDate;
     private ShipmentState shipmentState;
     private Shipper shipper;
-    private ArrayList <ISupplyChainEvent> events;
+    private ArrayList<ISupplyChainEvent> events;
     private ShippingStrategy shippingStrategy;
 
-    public Shipment(String shipmentDate, String deliveryDate, ShipmentState shipmentState,Shipper shipper,ShippingStrategy shippingStrategy) {
+    public Shipment(String shipmentDate, String deliveryDate, ShipmentState shipmentState, Shipper shipper, ShippingStrategy shippingStrategy) {
         this.shipmentDate = shipmentDate;
         this.deliveryDate = deliveryDate;
         this.shipmentState = shipmentState;
@@ -110,4 +101,3 @@ public class Shipment {
         return "0";
     }
 }
-

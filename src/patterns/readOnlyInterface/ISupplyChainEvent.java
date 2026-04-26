@@ -1,22 +1,14 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Interface.java to edit this template
- */
 package patterns.readOnlyInterface;
 
-/**
- *
- * @author Omayr
- */
 public interface ISupplyChainEvent {
 
-	int getEventId();
+    int getEventId();
 
-	String getTimestamp();
+    String getTimestamp();
 
-	String getDescription();
+    String getDescription();
 
-	int getResponsibleUserId();
+    int getResponsibleUserId();
 
-	String getEventType();
+    String getEventType();
 }
