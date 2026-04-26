@@ -8,10 +8,14 @@ package patterns.delegation;
  *
  * @author Omayr
  */
+
+
+
 public class TextFormatter implements ReportFormatter {
 
     @Override
     public String format(String data) {
-        return "=== Report (Text) ===\n" + data;
+        String safe = data == null ? "" : data;
+        return "=== Report (Text) ===\n" + safe;
     }
 }
