@@ -15,7 +15,7 @@ public abstract class User {
     private String email;
     private String password;
 
-    User(String name, String email, String password) {
+    public User(String name, String email, String password) {
         this.email = email;
         this.name = name;
         this.password = password;

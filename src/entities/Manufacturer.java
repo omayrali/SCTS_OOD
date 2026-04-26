@@ -12,7 +12,7 @@ public class Manufacturer extends User {
 
     private String factoryName;
 
-    Manufacturer(String name, String email, String password, String factoryName) {
+    public Manufacturer(String name, String email, String password, String factoryName) {
         super(name, email, password);
         this.factoryName = factoryName;
     }
@@ -24,8 +24,8 @@ public class Manufacturer extends User {
     void setFactoryName(String factoryName) {
         this.factoryName = factoryName;
     }
-    
-    void planProductionSchedule(String startDate, int plannedQuantity){
+
+    void planProductionSchedule(String startDate, int plannedQuantity) {
         // TODO
     }
 }
