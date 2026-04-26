@@ -15,7 +15,7 @@ public class Shipper extends User {
     private String companyName;
     private ArrayList<Shipment> assignedShipments;
 
-    Shipper(String name, String email, String password, String companyName, ArrayList<Shipment> assignedShipments) {
+    public Shipper(String name, String email, String password, String companyName, ArrayList<Shipment> assignedShipments) {
         super(name, email, password);
         this.companyName = companyName;
         this.assignedShipments = assignedShipments;
