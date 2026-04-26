@@ -4,10 +4,22 @@
  */
 package patterns.readOnlyInterface;
 
+import entities.Shipment;
+
 /**
  *
  * @author Omayr
  */
-public class DispatchEvent {
-    
+public class DispatchEvent extends SupplyChainEvent {
+
+	private final Shipment shipment;
+
+	public DispatchEvent(int eventId, String timestamp, String description, int responsibleUserId, Shipment shipment) {
+		super(eventId, timestamp, description, responsibleUserId);
+		this.shipment = shipment;
+	}
+
+	public Shipment getShipment() {
+		return shipment;
+	}
 }

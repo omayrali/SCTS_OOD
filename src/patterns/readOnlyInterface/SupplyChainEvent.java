@@ -8,6 +8,42 @@ package patterns.readOnlyInterface;
  *
  * @author Omayr
  */
-public class SupplyChainEvent {
-    
+public class SupplyChainEvent implements ISupplyChainEvent {
+
+	private final int eventId;
+	private final String timestamp;
+	private final String description;
+	private final int responsibleUserId;
+
+	public SupplyChainEvent(int eventId, String timestamp, String description, int responsibleUserId) {
+		this.eventId = eventId;
+		this.timestamp = timestamp;
+		this.description = description;
+		this.responsibleUserId = responsibleUserId;
+	}
+
+	@Override
+	public int getEventId() {
+		return eventId;
+	}
+
+	@Override
+	public String getTimestamp() {
+		return timestamp;
+	}
+
+	@Override
+	public String getDescription() {
+		return description;
+	}
+
+	@Override
+	public int getResponsibleUserId() {
+		return responsibleUserId;
+	}
+
+	@Override
+	public String getEventType() {
+		return getClass().getSimpleName();
+	}
 }
