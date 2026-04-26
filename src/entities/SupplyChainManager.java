@@ -4,7 +4,9 @@
  */
 package entities;
 
+import java.util.Objects;
 import patterns.delegation.Report;
+import patterns.delegation.TextFormatter;
 
 /**
  *
@@ -16,11 +18,18 @@ public class SupplyChainManager extends User {
     private String region;
     private Report report;
 
-    SupplyChainManager(String name, String email, String password, String department, String region, Report report) {
+    public SupplyChainManager() {
+        super("", "", "");
+        this.department = "";
+        this.region = "";
+        this.report = new Report("", new TextFormatter());
+    }
+
+    public SupplyChainManager(String name, String email, String password, String department, String region, Report report) {
         super(name, email, password);
         this.department = department;
         this.region = region;
-        this.report = report;
+        this.report = Objects.requireNonNull(report, "Report is required.");
     }
 
     public String getDepartment() {
@@ -43,16 +52,31 @@ public class SupplyChainManager extends User {
         return report;
     }
 
-    String generateAuditReport(String startDate, String endDate) {
-        // TODO
-        return "./";
+    public void setReport(Report report) {
+        this.report = Objects.requireNonNull(report, "Report is required.");
     }
 
-    void exportReportFile() {
-        // TODO
+    public void generateAuditReport(String startDate, String endDate) {
+        StringBuilder builder = new StringBuilder();
+        builder.append("Supply Chain Audit\n")
+                .append("Manager: ").append(getName()).append("\n")
+                .append("Department: ").append(department).append("\n")
+                .append("Region: ").append(region).append("\n")
+                .append("Start Date: ").append(startDate).append("\n")
+                .append("End Date: ").append(endDate).append("\n");
+
+        report.setContent(builder.toString());
     }
 
-    void update() {
-        // TODO
+    public void exportReportFile() {
+        System.out.println(report.exportReport());
+    }
+
+    public void update(int inventoryId, int goodId, int quantity) {
+        String updateMessage = "Inventory Update\n"
+                + "Inventory ID: " + inventoryId + "\n"
+                + "Good ID: " + goodId + "\n"
+                + "Quantity: " + quantity;
+        report.setContent(updateMessage);
     }
 }

@@ -8,6 +8,11 @@ package patterns.delegation;
  *
  * @author Omayr
  */
+
+
+
+import java.util.Objects;
+
 public class Report {
 
     private String content;
@@ -15,32 +20,22 @@ public class Report {
 
     public Report(String content, ReportFormatter formatter) {
         this.content = content;
-        this.formatter = formatter;
+        this.formatter = Objects.requireNonNull(formatter, "Formatter is required.");
     }
 
     public void setFormatter(ReportFormatter formatter) {
-        this.formatter = formatter;
-    }
-
-    public String generateReport() {
-        if (formatter == null) {
-            throw new IllegalStateException("Formatter is not set.");
-        }
-        return formatter.format(content);
-    }
-
-    public String format(String data) {
-        if (formatter == null) {
-            throw new IllegalStateException("Formatter is not set.");
-        }
-        return formatter.format(data);
-    }
-
-    public String exportReport() {
-        return "Exported Report:\n" + generateReport();
+        this.formatter = Objects.requireNonNull(formatter, "Formatter is required.");
     }
 
     public void setContent(String content) {
         this.content = content;
+    }
+
+    public String generateReport() {
+        return formatter.format(content);
+    }
+
+    public String exportReport() {
+        return "Exported Report:\n" + generateReport();
     }
 }
