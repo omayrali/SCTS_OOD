@@ -14,10 +14,18 @@ import java.util.List;
  */
 public class EventService {
 
-	private final List<ISupplyChainEvent> events;
+	private List<ISupplyChainEvent> events;
 
 	public EventService() {
 		this.events = new ArrayList<>();
+	}
+
+	public List<ISupplyChainEvent> getEvents() {
+		return events;
+	}
+
+	public void setEvents(List<ISupplyChainEvent> events) {
+		this.events = events;
 	}
 
 	public void addEvent(ISupplyChainEvent event) {
