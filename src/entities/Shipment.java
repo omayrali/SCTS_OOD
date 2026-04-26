@@ -7,6 +7,9 @@ package entities;
 import enums.ShipmentState;
 import patterns.strategy.ShippingStrategy;
 
+import java.util.ArrayList;
+
+
 /**
  *
  * @author Omayr
@@ -17,14 +20,15 @@ public class Shipment {
     private String shipmentDate;
     private String deliveryDate;
     private ShipmentState shipmentState;
-    //private Shipper shipper;
-    //private ArrayList<Event> events;
+    private Shipper shipper;
+    private ArrayList <ISupplyChainEvent> events;
     private ShippingStrategy shippingStrategy;
 
-    public Shipment(String shipmentDate, String deliveryDate, ShipmentState shipmentState, ShippingStrategy shippingStrategy) {
+    public Shipment(String shipmentDate, String deliveryDate, ShipmentState shipmentState,Shipper shipper,ShippingStrategy shippingStrategy) {
         this.shipmentDate = shipmentDate;
         this.deliveryDate = deliveryDate;
         this.shipmentState = shipmentState;
+        this.shipper = shipper;
         this.shippingStrategy = shippingStrategy;
     }
 
@@ -61,6 +65,22 @@ public class Shipment {
 
     }
 
+    public Shipper getShipper() {
+        return shipper;
+    }
+
+    public void setShipper(Shipper shipper) {
+        this.shipper = shipper;
+    }
+
+    public ArrayList<ISupplyChainEvent> getEvents() {
+        return events;
+    }
+
+    public void setEvents(ArrayList<ISupplyChainEvent> events) {
+        this.events = events;
+    }
+
     public ShippingStrategy getShippingStrategy() {
         return shippingStrategy;
     }
@@ -89,3 +109,4 @@ public class Shipment {
         return "0";
     }
 }
+

@@ -15,11 +15,12 @@ public class Order {
     private int orderId;
     private String orderDate;
     private ArrayList<Good> goods;
-    //private Retailer retailer;
+    private Retailer retailer;
 
-    public Order(String orderDate, ArrayList<Good> goods) {
+    public Order(String orderDate, ArrayList<Good> goods, Retailer retailer) {
         this.orderDate = orderDate;
         this.goods = goods;
+        this.retailer = retailer;
 
     }
 
@@ -45,5 +46,19 @@ public class Order {
 
     public void setGoods(ArrayList<Good> goods) {
         this.goods = goods;
+    }
+    public Retailer getRetailer() {
+        return retailer;
+    }
+
+    public void setRetailer(Retailer retailer) {
+        this.retailer = retailer;
+    }
+
+    public void placeOrder(Good good) {
+        if (goods == null) {
+            goods = new ArrayList<>();
+        }
+        goods.add(good);
     }
 }

@@ -13,7 +13,7 @@ public class RawMaterial {
     private String name;
     private float price;
     private int quantity;
-    /*private Manufacturer manufacturer*/
+    
 
     public RawMaterial(String name, float price, int quantity) {
         this.name = name;
