@@ -43,16 +43,11 @@ public class SupplyChainManager extends User {
         return report;
     }
 
-    String generateAuditReport(String startDate, String endDate) {
+    void generateAuditReport(String startDate, String endDate) {
         // TODO
-        return "./";
     }
 
     void exportReportFile() {
-        // TODO
-    }
-
-    void update() {
         // TODO
     }
 }

@@ -49,8 +49,11 @@ public abstract class User {
         this.password = password;
     }
 
-    public void login() {
-        // TODO
+    public boolean login(String email, String password) {
+        if (email == this.email && password == this.password) {
+            return true;
+        }
+        return false;
     }
 
     public void logout() {

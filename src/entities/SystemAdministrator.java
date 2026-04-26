@@ -28,11 +28,6 @@ public class SystemAdministrator extends User {
         this.accessLevel = accessLevel;
     }
 
-    /* TODO
-    List viewAuditLog() {
-
-    }
-     */
     void manageAccessPolicy() {
         // TODO
     }

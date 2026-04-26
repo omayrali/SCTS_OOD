@@ -24,4 +24,8 @@ public class Manufacturer extends User {
     void setFactoryName(String factoryName) {
         this.factoryName = factoryName;
     }
+    
+    void planProductionSchedule(String startDate, int plannedQuantity){
+        // TODO
+    }
 }
