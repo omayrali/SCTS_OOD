@@ -8,7 +8,7 @@ import java.util.ArrayList;
 
 /**
  *
- * @author Omayr
+ * @author omarhashad
  */
 public class Warehouse {
 
@@ -16,7 +16,10 @@ public class Warehouse {
     private String location;
     private ArrayList<Inventory> inventories;
 
-    private Warehouse() {
+    private Warehouse(int warehouseId, String location) {
+        this.inventories = new ArrayList<>();
+        this.warehouseId = warehouseId;
+        this.location = location;
     }
 
     public int getWarehouseId() {
@@ -33,5 +36,17 @@ public class Warehouse {
 
     public void setLocation(String location) {
         this.location = location;
+    }
+
+    public ArrayList<Inventory> getInventories() {
+        return inventories;
+    }
+
+    public void addInventory(Inventory inventory) {
+        this.inventories.add(inventory);
+    }
+
+    public void removeInventory(Inventory inventory) {
+        this.inventories.remove(inventory);
     }
 }

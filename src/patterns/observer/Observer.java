@@ -6,8 +6,8 @@ package patterns.observer;
 
 /**
  *
- * @author Omayr
+ * @author omarhashad
  */
 public interface Observer {
-    
+	void update(String eventMessage);
 }

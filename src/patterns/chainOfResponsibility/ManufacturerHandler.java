@@ -6,12 +6,13 @@ package patterns.chainOfResponsibility;
 
 /**
  *
- * @author Omayr
+ * @author omarhashad
  */
 public class ManufacturerHandler extends LowStockHandler {
 
     @Override
     public void handleAlert(int goodId, int quantity) {
-        // TODO: implement
+        System.out.println("Manufacturer handled low-stock alert for Good ID " + goodId
+                + " with quantity " + quantity + ". Creating replenishment order.");
     }
 }

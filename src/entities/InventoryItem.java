@@ -8,9 +8,9 @@ import enums.InventoryLevel;
 
 /**
  *
- * @author Omayr
+ * @author omarhashad
  */
-public class InventoryItem {
+    public class InventoryItem {
 
     private int itemId;
     private int quantity;
@@ -40,11 +40,21 @@ public class InventoryItem {
         return good;
     }
 
+    public void addItem(InventoryItem item) {
+    }
+
+    public void removeItem(int itemID) {
+    }
+
     public void setGood(Good good) {
         this.good = good;
     }
 
     public InventoryLevel getInventoryLevel() {
         return inventoryLevel;
+    }
+
+    public void setInventoryLevel(InventoryLevel inventoryLevel) {
+        this.inventoryLevel = inventoryLevel;
     }
 }
