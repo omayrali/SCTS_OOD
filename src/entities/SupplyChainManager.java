@@ -16,7 +16,7 @@ public class SupplyChainManager extends User {
     private String region;
     private Report report;
 
-    SupplyChainManager(String name, String email, String password, String department, String region, Report report) {
+    public SupplyChainManager(String name, String email, String password, String department, String region, Report report) {
         super(name, email, password);
         this.department = department;
         this.region = region;
@@ -43,16 +43,11 @@ public class SupplyChainManager extends User {
         return report;
     }
 
-    String generateAuditReport(String startDate, String endDate) {
+    void generateAuditReport(String startDate, String endDate) {
         // TODO
-        return "./";
     }
 
     void exportReportFile() {
-        // TODO
-    }
-
-    void update() {
         // TODO
     }
 }

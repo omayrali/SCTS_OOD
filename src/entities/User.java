@@ -15,7 +15,7 @@ public abstract class User {
     private String email;
     private String password;
 
-    User(String name, String email, String password) {
+    public User(String name, String email, String password) {
         this.email = email;
         this.name = name;
         this.password = password;
@@ -49,8 +49,11 @@ public abstract class User {
         this.password = password;
     }
 
-    public void login() {
-        // TODO
+    public boolean login(String email, String password) {
+        if (email == this.email && password == this.password) {
+            return true;
+        }
+        return false;
     }
 
     public void logout() {

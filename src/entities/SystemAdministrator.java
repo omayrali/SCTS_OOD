@@ -15,7 +15,7 @@ public class SystemAdministrator extends User {
 
     private int accessLevel;
 
-    SystemAdministrator(String name, String email, String password, int accessLevel) {
+    public SystemAdministrator(String name, String email, String password, int accessLevel) {
         super(name, email, password);
         this.accessLevel = accessLevel;
     }
@@ -28,11 +28,6 @@ public class SystemAdministrator extends User {
         this.accessLevel = accessLevel;
     }
 
-    /* TODO
-    List viewAuditLog() {
-
-    }
-     */
     void manageAccessPolicy() {
         // TODO
     }
