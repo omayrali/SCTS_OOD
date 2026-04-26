@@ -6,7 +6,7 @@ package patterns.chainOfResponsibility;
 
 /**
  *
- * @author Omayr
+ * @author omarhashad
  */
 public interface ILowStockHandler {
 

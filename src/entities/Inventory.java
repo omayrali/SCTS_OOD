@@ -8,12 +8,13 @@ import enums.InventoryLevel;
 import java.util.ArrayList;
 import java.util.List;
 import patterns.observer.Observer;
+import patterns.observer.Subject;
 
 /**
  *
- * @author Omayr
+ * @author omarhashad
  */
-public class Inventory {
+public class Inventory implements Subject {
 
     private int inventoryId;
     private ArrayList<InventoryItem> items;
@@ -24,7 +25,7 @@ public class Inventory {
         this.inventoryId = inventoryId;
         this.items = items;
         this.warehouse = warehouse;
-        this.observers = observers;
+        this.observers = (observers != null) ? observers : new ArrayList<>();
     }
 
     public int getInventoryId() {
@@ -39,23 +40,64 @@ public class Inventory {
         this.warehouse = warehouse;
     }
 
-    public void addItem(InventoryItem item) {
-    }
-
-    public void removeItem(int itemID) {
-    }
-
     public InventoryItem getItemByGoodId(int goodID) {
+        for (InventoryItem item : items) {
+            if (item.getGood() != null && item.getGood().getGoodId() == goodID) {
+                return item;
+            }
+        }
         return null;
     }
 
     public InventoryLevel getInventoryLevel() {
-        return null;
+        if (items.isEmpty()) {
+            return InventoryLevel.LOW;
+        }
+
+        int totalQuantity = 0;
+        for (InventoryItem item : items) {
+            totalQuantity += item.getQuantity();
+        }
+
+        double average = (double) totalQuantity / items.size();
+        if (average >= 100) {
+            return InventoryLevel.HIGH;
+        }
+        if (average >= 30) {
+            return InventoryLevel.INTERMEDIATE;
+        }
+        return InventoryLevel.LOW;
     }
 
-    public void updateStorage(int goodID, String location, String date) {
+    public void updateStorage(int goodID, String location) {
+        String message = "Storage updated for Good ID " + goodID
+                + " at location " + location
+                + ". Current inventory level: " + getInventoryLevel();
+        notifyObservers(message);
     }
 
-    public void registerObserver(Object o) {
+    @Override
+    public void registerObserver(Observer observer) {
+        if (observer == null) {
+            return;
+        }
+
+        if (!observers.contains(observer)) {
+            observers.add(observer);
+        }
     }
+
+    @Override
+    public void removeObserver(Observer observer) {
+        observers.remove(observer);
+    }
+
+    @Override
+    public void notifyObservers(String eventMessage) {
+        for (Observer observer : observers) {
+            observer.update(eventMessage);
+        }
+    }
+
+
 }
