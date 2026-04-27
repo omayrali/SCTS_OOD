@@ -42,14 +42,18 @@ public abstract class User {
     }
 
     public boolean login(String email, String password) {
-        if (email == this.email && password == this.password) {
+        if (email == null || password == null) {
+            return false;
+        }
+
+        if (email.equals(this.email) && password.equals(this.password)) {
             return true;
         }
         return false;
     }
 
     public void logout() {
-        // TODO
+
     }
 
 }

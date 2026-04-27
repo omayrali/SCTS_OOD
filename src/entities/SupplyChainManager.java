@@ -3,8 +3,9 @@ package entities;
 import java.util.Objects;
 import patterns.delegation.Report;
 import patterns.delegation.TextFormatter;
+import patterns.observer.Observer;
 
-public class SupplyChainManager extends User {
+public class SupplyChainManager extends User implements Observer {
 
     private String department;
     private String region;
@@ -64,11 +65,7 @@ public class SupplyChainManager extends User {
         System.out.println(report.exportReport());
     }
 
-    public void update(int inventoryId, int goodId, int quantity) {
-        String updateMessage = "Inventory Update\n"
-                + "Inventory ID: " + inventoryId + "\n"
-                + "Good ID: " + goodId + "\n"
-                + "Quantity: " + quantity;
-        report.setContent(updateMessage);
+    public void update(String eventMessage) {
+        System.out.println(eventMessage);
     }
 }

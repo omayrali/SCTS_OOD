@@ -26,8 +26,8 @@ public class Batch {
         return quantityProduced;
     }
 
-    public void setQuantityProduced(int batchId) {
-        this.batchId = batchId;
+    public void setQuantityProduced(int quantityProduced) {
+        this.quantityProduced = quantityProduced;
     }
 
     public String getProductionDate() {
@@ -55,6 +55,6 @@ public class Batch {
     }
 
     public void recordProductionEvent(int batchId) {
-        // TODO
+        System.out.println(batchId);
     }
 }

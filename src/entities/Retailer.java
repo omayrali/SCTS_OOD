@@ -1,8 +1,9 @@
 package entities;
 
 import java.util.ArrayList;
+import patterns.observer.Observer;
 
-public class Retailer extends User {
+public class Retailer extends User implements Observer {
 
     private ArrayList<Order> orders;
 
@@ -11,7 +12,7 @@ public class Retailer extends User {
         this.orders = orders;
     }
 
-    void update() {
-        // TODO
+    public void update(String eventMessage) {
+        System.out.println(eventMessage);
     }
 }

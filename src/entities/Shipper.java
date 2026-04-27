@@ -13,19 +13,19 @@ public class Shipper extends User {
         this.assignedShipments = assignedShipments;
     }
 
-    String getCompanyName() {
+    public String getCompanyName() {
         return companyName;
     }
 
-    void setCompanyName(String companyName) {
+    public void setCompanyName(String companyName) {
         this.companyName = companyName;
     }
 
-    ArrayList<Shipment> viewAssignedShipments() {
+    public ArrayList<Shipment> viewAssignedShipments() {
         return assignedShipments;
     }
 
-    void reportIssue(int shipmentId, String issue) {
-        // TODO
+    public void reportIssue(int shipmentId, String issue) {
+        System.out.println(shipmentId + " " + issue);
     }
 }

@@ -9,15 +9,15 @@ public class Manufacturer extends User {
         this.factoryName = factoryName;
     }
 
-    String getFactoryName() {
+    public String getFactoryName() {
         return factoryName;
     }
 
-    void setFactoryName(String factoryName) {
+    public void setFactoryName(String factoryName) {
         this.factoryName = factoryName;
     }
 
-    void planProductionSchedule(String startDate, int plannedQuantity) {
-        // TODO
+    public void planProductionSchedule(String startDate, int plannedQuantity) {
+        System.out.println(startDate + " " + plannedQuantity);
     }
 }

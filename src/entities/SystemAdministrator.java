@@ -1,8 +1,5 @@
 package entities;
 
-import java.util.List;
-import patterns.delegation.Report;
-
 public class SystemAdministrator extends User {
 
     private int accessLevel;
@@ -12,23 +9,23 @@ public class SystemAdministrator extends User {
         this.accessLevel = accessLevel;
     }
 
-    int getAccessLevel() {
-        return this.accessLevel = accessLevel;
+    public int getAccessLevel() {
+        return accessLevel;
     }
 
-    void setAccessLevel(int accessLevel) {
+    public void setAccessLevel(int accessLevel) {
         this.accessLevel = accessLevel;
     }
 
-    void manageAccessPolicy() {
-        // TODO
+    public void manageAccessPolicy() {
+        System.out.println(accessLevel);
     }
 
-    void manageRole(int userId, String role) {
-        // TODO
+    public void manageRole(int userId, String role) {
+        System.out.println(userId + " " + role);
     }
 
-    void manageUsers() {
-        // TODO
+    public void manageUsers() {
+        System.out.println(accessLevel);
     }
 }
