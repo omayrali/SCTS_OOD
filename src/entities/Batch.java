@@ -2,14 +2,6 @@ package entities;
 
 import enums.BatchStatus;
 
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-/**
- *
- * @author Omayr
- */
 public class Batch {
 
     private int batchId;
@@ -45,7 +37,7 @@ public class Batch {
     public void setProductionDate(String productionDate) {
         this.productionDate = productionDate;
     }
-    
+
     public Manufacturer getManufacturer() {
         return manufacturer;
     }
@@ -61,8 +53,8 @@ public class Batch {
     public void setStatus(BatchStatus status) {
         this.status = status;
     }
-    
-    public void recordProductionEvent(int batchId){
+
+    public void recordProductionEvent(int batchId) {
         // TODO
     }
 }

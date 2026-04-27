@@ -1,16 +1,8 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package entities;
 
 import enums.InventoryLevel;
 
-/**
- *
- * @author omarhashad
- */
-    public class InventoryItem {
+public class InventoryItem {
 
     private int itemId;
     private int quantity;

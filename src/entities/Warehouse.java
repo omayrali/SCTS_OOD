@@ -1,22 +1,14 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package entities;
 
 import java.util.ArrayList;
 
-/**
- *
- * @author omarhashad
- */
 public class Warehouse {
 
     private int warehouseId;
     private String location;
     private ArrayList<Inventory> inventories;
 
-    private Warehouse(int warehouseId, String location) {
+    public Warehouse(int warehouseId, String location) {
         this.inventories = new ArrayList<>();
         this.warehouseId = warehouseId;
         this.location = location;

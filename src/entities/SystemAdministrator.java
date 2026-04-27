@@ -1,16 +1,8 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package entities;
 
 import java.util.List;
 import patterns.delegation.Report;
 
-/**
- *
- * @author Omayr
- */
 public class SystemAdministrator extends User {
 
     private int accessLevel;
@@ -35,8 +27,8 @@ public class SystemAdministrator extends User {
     void manageRole(int userId, String role) {
         // TODO
     }
-    
-    void manageUsers(){
+
+    void manageUsers() {
         // TODO
     }
 }
