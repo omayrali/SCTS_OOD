@@ -8,13 +8,13 @@ public class ProductionEvent extends SupplyChainEvent {
 
     public ProductionEvent() {
         super();
-        setEventType("ProductionEvent");
+        setEventType("Production");
     }
 
     public ProductionEvent(int eventId, String timestamp, String description, int responsibleUserId, Batch batch) {
         super(eventId, timestamp, description, responsibleUserId);
         this.batch = batch;
-        setEventType("ProductionEvent");
+        setEventType("Production");
     }
 
     public Batch getBatch() {

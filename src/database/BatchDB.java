@@ -13,12 +13,12 @@ public class BatchDB {
         this.conn = db.getConnection();
     }
 
-    public void addBatch(Batch b) {
+    public void addBatch(Batch b, int manufacturerId) {
         try {
             Statement stmt = conn.createStatement();
             stmt.executeUpdate("INSERT INTO batch (quantity_produced, production_date, manufacturer_id, status) VALUES ("
                     + b.getQuantityProduced() + ", '" + b.getProductionDate() + "', "
-                    + b.getManufacturer().getUserId() + ", '" + b.getStatus() + "')");
+                    + manufacturerId + ", '" + b.getStatus() + "')");
             System.out.println("Batch added");
         } catch (Exception e) {
             System.err.println("DATABASE INSERTION ERROR: " + e.toString());

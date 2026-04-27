@@ -8,13 +8,13 @@ public class RequestOrderEvent extends SupplyChainEvent {
 
     public RequestOrderEvent() {
         super();
-        setEventType("RequestOrderEvent");
+        setEventType("RequestOrder");
     }
 
     public RequestOrderEvent(int eventId, String timestamp, String description, int responsibleUserId, Order order) {
         super(eventId, timestamp, description, responsibleUserId);
         this.order = order;
-        setEventType("RequestOrderEvent");
+        setEventType("RequestOrder");
     }
 
     public Order getOrder() {

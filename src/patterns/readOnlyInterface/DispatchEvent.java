@@ -8,13 +8,13 @@ public class DispatchEvent extends SupplyChainEvent {
 
     public DispatchEvent() {
         super();
-        setEventType("DispatchEvent");
+        setEventType("Dispatch");
     }
 
     public DispatchEvent(int eventId, String timestamp, String description, int responsibleUserId, Shipment shipment) {
         super(eventId, timestamp, description, responsibleUserId);
         this.shipment = shipment;
-        setEventType("DispatchEvent");
+        setEventType("Dispatch");
     }
 
     public Shipment getShipment() {

@@ -8,13 +8,13 @@ public class StorageEvent extends SupplyChainEvent {
 
     public StorageEvent() {
         super();
-        setEventType("StorageEvent");
+        setEventType("Storage");
     }
 
     public StorageEvent(int eventId, String timestamp, String description, int responsibleUserId, Warehouse warehouse) {
         super(eventId, timestamp, description, responsibleUserId);
         this.warehouse = warehouse;
-        setEventType("StorageEvent");
+        setEventType("Storage");
     }
 
     public Warehouse getWarehouse() {

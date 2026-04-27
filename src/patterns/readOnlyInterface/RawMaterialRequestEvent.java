@@ -9,7 +9,7 @@ public class RawMaterialRequestEvent extends SupplyChainEvent {
 
     public RawMaterialRequestEvent() {
         super();
-        setEventType("RawMaterialRequestEvent");
+        setEventType("RawMaterialRequest");
     }
 
     public RawMaterialRequestEvent(int eventId, String timestamp, String description, int responsibleUserId,
@@ -17,7 +17,7 @@ public class RawMaterialRequestEvent extends SupplyChainEvent {
         super(eventId, timestamp, description, responsibleUserId);
         this.materialRequested = materialRequested;
         this.quantityRequested = quantityRequested;
-        setEventType("RawMaterialRequestEvent");
+        setEventType("RawMaterialRequest");
     }
 
     public RawMaterial getMaterialRequested() {

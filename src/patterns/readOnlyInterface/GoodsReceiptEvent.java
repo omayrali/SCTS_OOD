@@ -8,13 +8,13 @@ public class GoodsReceiptEvent extends SupplyChainEvent {
 
     public GoodsReceiptEvent() {
         super();
-        setEventType("GoodsReceiptEvent");
+        setEventType("GoodsReceipt");
     }
 
     public GoodsReceiptEvent(int eventId, String timestamp, String description, int responsibleUserId, Shipment shipment) {
         super(eventId, timestamp, description, responsibleUserId);
         this.shipment = shipment;
-        setEventType("GoodsReceiptEvent");
+        setEventType("GoodsReceipt");
     }
 
     public Shipment getShipment() {
