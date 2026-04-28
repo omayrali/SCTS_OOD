@@ -17,6 +17,7 @@ public class Batches extends javax.swing.JFrame {
      */
     public Batches() {
         initComponents();
+        setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
     }
 
     /**
@@ -28,21 +29,410 @@ public class Batches extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        Sidebar = new javax.swing.JPanel();
+        UserInfo = new javax.swing.JPanel();
+        UserRole = new javax.swing.JLabel();
+        UserName = new javax.swing.JLabel();
+        jSeparator1 = new javax.swing.JSeparator();
+        MainNav = new javax.swing.JPanel();
+        DashboardNavButton = new javax.swing.JLabel();
+        NavButton1 = new javax.swing.JLabel();
+        NavButton2 = new javax.swing.JLabel();
+        MainContent = new javax.swing.JPanel();
+        Header = new javax.swing.JPanel();
+        PageTitle = new javax.swing.JLabel();
+        SystemTitle = new javax.swing.JLabel();
+        Data = new javax.swing.JPanel();
+        DataEntry = new javax.swing.JPanel();
+        DataField1 = new javax.swing.JPanel();
+        Field1Label = new javax.swing.JLabel();
+        Field1 = new javax.swing.JTextField();
+        DataField2 = new javax.swing.JPanel();
+        Field1Label1 = new javax.swing.JLabel();
+        Field2 = new javax.swing.JTextField();
+        DataField3 = new javax.swing.JPanel();
+        Field1Label2 = new javax.swing.JLabel();
+        Field3 = new javax.swing.JTextField();
+        CreatedData = new javax.swing.JPanel();
+        CreatedTable = new javax.swing.JScrollPane();
+        NewRecord = new javax.swing.JTable();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        Sidebar.setBackground(new java.awt.Color(34, 151, 206));
+
+        UserInfo.setBackground(new java.awt.Color(34, 151, 206));
+
+        UserRole.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        UserRole.setForeground(new java.awt.Color(226, 226, 226));
+        UserRole.setText("Manufacturer");
+        UserRole.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
+
+        UserName.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        UserName.setForeground(new java.awt.Color(226, 226, 226));
+        UserName.setText("Full Name");
+        UserName.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
+
+        javax.swing.GroupLayout UserInfoLayout = new javax.swing.GroupLayout(UserInfo);
+        UserInfo.setLayout(UserInfoLayout);
+        UserInfoLayout.setHorizontalGroup(
+            UserInfoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(UserRole, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(UserName, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
+        UserInfoLayout.setVerticalGroup(
+            UserInfoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(UserInfoLayout.createSequentialGroup()
+                .addComponent(UserRole, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(UserName))
+        );
+
+        jSeparator1.setBackground(new java.awt.Color(255, 255, 255));
+        jSeparator1.setForeground(new java.awt.Color(255, 255, 255));
+
+        MainNav.setBackground(new java.awt.Color(34, 151, 206));
+        MainNav.setPreferredSize(new java.awt.Dimension(38, 430));
+
+        DashboardNavButton.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        DashboardNavButton.setForeground(new java.awt.Color(226, 226, 226));
+        DashboardNavButton.setText("Dashboard");
+        DashboardNavButton.setBackground(new java.awt.Color(34, 151, 206));
+        DashboardNavButton.setOpaque(true);
+        DashboardNavButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        DashboardNavButton.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
+        DashboardNavButton.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                DashboardNavButtonMouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                DashboardNavButtonMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                DashboardNavButtonMouseExited(evt);
+            }
+        });
+
+        NavButton1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        NavButton1.setForeground(new java.awt.Color(226, 226, 226));
+        NavButton1.setText("Batches");
+        NavButton1.setBackground(new java.awt.Color(30, 138, 190));
+        NavButton1.setOpaque(true);
+        NavButton1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        NavButton1.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
+
+        NavButton2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        NavButton2.setForeground(new java.awt.Color(226, 226, 226));
+        NavButton2.setText("Raw Materials");
+        NavButton2.setBackground(new java.awt.Color(34, 151, 206));
+        NavButton2.setOpaque(true);
+        NavButton2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        NavButton2.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
+        NavButton2.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                NavButton2MouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                NavButton2MouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                NavButton2MouseExited(evt);
+            }
+        });
+
+        javax.swing.GroupLayout MainNavLayout = new javax.swing.GroupLayout(MainNav);
+        MainNav.setLayout(MainNavLayout);
+        MainNavLayout.setHorizontalGroup(
+            MainNavLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(DashboardNavButton, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(NavButton1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(NavButton2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 181, Short.MAX_VALUE)
+        );
+        MainNavLayout.setVerticalGroup(
+            MainNavLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(MainNavLayout.createSequentialGroup()
+                .addGap(16, 16, 16)
+                .addComponent(DashboardNavButton, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0)
+                .addComponent(NavButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0)
+                .addComponent(NavButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(365, Short.MAX_VALUE))
+        );
+
+        javax.swing.GroupLayout SidebarLayout = new javax.swing.GroupLayout(Sidebar);
+        Sidebar.setLayout(SidebarLayout);
+        SidebarLayout.setHorizontalGroup(
+            SidebarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(UserInfo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jSeparator1)
+            .addComponent(MainNav, javax.swing.GroupLayout.DEFAULT_SIZE, 181, Short.MAX_VALUE)
+        );
+        SidebarLayout.setVerticalGroup(
+            SidebarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(SidebarLayout.createSequentialGroup()
+                .addComponent(UserInfo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 4, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(MainNav, javax.swing.GroupLayout.DEFAULT_SIZE, 498, Short.MAX_VALUE))
+        );
+
+        PageTitle.setBackground(new java.awt.Color(0, 18, 11));
+        PageTitle.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        PageTitle.setText("Create a Batch");
+
+        SystemTitle.setText("Supply Chain Tracking System");
+
+        javax.swing.GroupLayout HeaderLayout = new javax.swing.GroupLayout(Header);
+        Header.setLayout(HeaderLayout);
+        HeaderLayout.setHorizontalGroup(
+            HeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(HeaderLayout.createSequentialGroup()
+                .addGap(37, 37, 37)
+                .addComponent(PageTitle)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(SystemTitle)
+                .addGap(19, 19, 19))
+        );
+        HeaderLayout.setVerticalGroup(
+            HeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(HeaderLayout.createSequentialGroup()
+                .addGap(21, 21, 21)
+                .addGroup(HeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(PageTitle)
+                    .addComponent(SystemTitle))
+                .addContainerGap(11, Short.MAX_VALUE))
+        );
+
+        Data.setBackground(new java.awt.Color(226, 226, 226));
+
+        Field1Label.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        Field1Label.setText("Production Date");
+
+        Field1.addActionListener(this::Field1ActionPerformed);
+
+        javax.swing.GroupLayout DataField1Layout = new javax.swing.GroupLayout(DataField1);
+        DataField1.setLayout(DataField1Layout);
+        DataField1Layout.setHorizontalGroup(
+            DataField1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(DataField1Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addComponent(Field1Label)
+                .addGap(34, 34, 34)
+                .addComponent(Field1, javax.swing.GroupLayout.DEFAULT_SIZE, 409, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        DataField1Layout.setVerticalGroup(
+            DataField1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, DataField1Layout.createSequentialGroup()
+                .addContainerGap(20, Short.MAX_VALUE)
+                .addGroup(DataField1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(Field1Label)
+                    .addComponent(Field1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18))
+        );
+
+        Field1Label1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        Field1Label1.setText("Production Date");
+
+        Field2.addActionListener(this::Field2ActionPerformed);
+
+        javax.swing.GroupLayout DataField2Layout = new javax.swing.GroupLayout(DataField2);
+        DataField2.setLayout(DataField2Layout);
+        DataField2Layout.setHorizontalGroup(
+            DataField2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(DataField2Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addComponent(Field1Label1)
+                .addGap(34, 34, 34)
+                .addComponent(Field2, javax.swing.GroupLayout.DEFAULT_SIZE, 409, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        DataField2Layout.setVerticalGroup(
+            DataField2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, DataField2Layout.createSequentialGroup()
+                .addContainerGap(20, Short.MAX_VALUE)
+                .addGroup(DataField2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(Field1Label1)
+                    .addComponent(Field2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18))
+        );
+
+        Field1Label2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        Field1Label2.setText("Production Date");
+
+        Field3.addActionListener(this::Field3ActionPerformed);
+
+        javax.swing.GroupLayout DataField3Layout = new javax.swing.GroupLayout(DataField3);
+        DataField3.setLayout(DataField3Layout);
+        DataField3Layout.setHorizontalGroup(
+            DataField3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(DataField3Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addComponent(Field1Label2)
+                .addGap(34, 34, 34)
+                .addComponent(Field3, javax.swing.GroupLayout.DEFAULT_SIZE, 409, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        DataField3Layout.setVerticalGroup(
+            DataField3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, DataField3Layout.createSequentialGroup()
+                .addContainerGap(20, Short.MAX_VALUE)
+                .addGroup(DataField3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(Field1Label2)
+                    .addComponent(Field3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18))
+        );
+
+        javax.swing.GroupLayout DataEntryLayout = new javax.swing.GroupLayout(DataEntry);
+        DataEntry.setLayout(DataEntryLayout);
+        DataEntryLayout.setHorizontalGroup(
+            DataEntryLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(DataEntryLayout.createSequentialGroup()
+                .addGap(18, 18, 18)
+                .addGroup(DataEntryLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(DataField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(DataField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(DataField3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(29, Short.MAX_VALUE))
+        );
+        DataEntryLayout.setVerticalGroup(
+            DataEntryLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(DataEntryLayout.createSequentialGroup()
+                .addGap(21, 21, 21)
+                .addComponent(DataField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 27, Short.MAX_VALUE)
+                .addComponent(DataField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 27, Short.MAX_VALUE)
+                .addComponent(DataField3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(21, 21, 21))
+        );
+
+        NewRecord.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Batch Id", "Production Date", "Quantity Produced", "Status"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        NewRecord.getTableHeader().setReorderingAllowed(false);
+        CreatedTable.setViewportView(NewRecord);
+
+        javax.swing.GroupLayout CreatedDataLayout = new javax.swing.GroupLayout(CreatedData);
+        CreatedData.setLayout(CreatedDataLayout);
+        CreatedDataLayout.setHorizontalGroup(
+            CreatedDataLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(CreatedTable)
+        );
+        CreatedDataLayout.setVerticalGroup(
+            CreatedDataLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(CreatedTable, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 100, Short.MAX_VALUE)
+        );
+
+        javax.swing.GroupLayout DataLayout = new javax.swing.GroupLayout(Data);
+        Data.setLayout(DataLayout);
+        DataLayout.setHorizontalGroup(
+            DataLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, DataLayout.createSequentialGroup()
+                .addGap(28, 28, 28)
+                .addGroup(DataLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(DataEntry, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(CreatedData, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(31, 31, 31))
+        );
+        DataLayout.setVerticalGroup(
+            DataLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, DataLayout.createSequentialGroup()
+                .addGap(50, 50, 50)
+                .addComponent(DataEntry, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGap(35, 35, 35)
+                .addComponent(CreatedData, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(34, 34, 34))
+        );
+
+        javax.swing.GroupLayout MainContentLayout = new javax.swing.GroupLayout(MainContent);
+        MainContent.setLayout(MainContentLayout);
+        MainContentLayout.setHorizontalGroup(
+            MainContentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(Header, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(Data, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
+        MainContentLayout.setVerticalGroup(
+            MainContentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(MainContentLayout.createSequentialGroup()
+                .addComponent(Header, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(Data, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(Sidebar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0)
+                .addComponent(MainContent, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addComponent(Sidebar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(MainContent, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void NavButton2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_NavButton2MouseClicked
+        new RawMaterials().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_NavButton2MouseClicked
+
+    private void NavButton2MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_NavButton2MouseEntered
+        NavButton2.setBackground(new java.awt.Color(30, 138, 190));
+    }//GEN-LAST:event_NavButton2MouseEntered
+
+    private void NavButton2MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_NavButton2MouseExited
+        NavButton2.setBackground(new java.awt.Color(34, 151, 206));
+    }//GEN-LAST:event_NavButton2MouseExited
+
+    private void DashboardNavButtonMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_DashboardNavButtonMouseClicked
+        new Dashboard().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_DashboardNavButtonMouseClicked
+
+    private void DashboardNavButtonMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_DashboardNavButtonMouseEntered
+        DashboardNavButton.setBackground(new java.awt.Color(30, 138, 190));
+    }//GEN-LAST:event_DashboardNavButtonMouseEntered
+
+    private void DashboardNavButtonMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_DashboardNavButtonMouseExited
+        DashboardNavButton.setBackground(new java.awt.Color(34, 151, 206));
+    }//GEN-LAST:event_DashboardNavButtonMouseExited
+
+    private void Field1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Field1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_Field1ActionPerformed
+
+    private void Field2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Field2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_Field2ActionPerformed
+
+    private void Field3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Field3ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_Field3ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -70,5 +460,32 @@ public class Batches extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel CreatedData;
+    private javax.swing.JScrollPane CreatedTable;
+    private javax.swing.JLabel DashboardNavButton;
+    private javax.swing.JPanel Data;
+    private javax.swing.JPanel DataEntry;
+    private javax.swing.JPanel DataField1;
+    private javax.swing.JPanel DataField2;
+    private javax.swing.JPanel DataField3;
+    private javax.swing.JTextField Field1;
+    private javax.swing.JLabel Field1Label;
+    private javax.swing.JLabel Field1Label1;
+    private javax.swing.JLabel Field1Label2;
+    private javax.swing.JTextField Field2;
+    private javax.swing.JTextField Field3;
+    private javax.swing.JPanel Header;
+    private javax.swing.JPanel MainContent;
+    private javax.swing.JPanel MainNav;
+    private javax.swing.JLabel NavButton1;
+    private javax.swing.JLabel NavButton2;
+    private javax.swing.JTable NewRecord;
+    private javax.swing.JLabel PageTitle;
+    private javax.swing.JPanel Sidebar;
+    private javax.swing.JLabel SystemTitle;
+    private javax.swing.JPanel UserInfo;
+    private javax.swing.JLabel UserName;
+    private javax.swing.JLabel UserRole;
+    private javax.swing.JSeparator jSeparator1;
     // End of variables declaration//GEN-END:variables
 }

@@ -50,13 +50,13 @@ public class Dashboard extends javax.swing.JFrame {
         Stat2 = new javax.swing.JPanel();
         Stat2Label = new javax.swing.JLabel();
         Stat2Number = new javax.swing.JLabel();
-        Stat4 = new javax.swing.JPanel();
+        Stat3 = new javax.swing.JPanel();
         Stat3Label = new javax.swing.JLabel();
         Stat3Number = new javax.swing.JLabel();
-        jPanel1 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
-        jScrollPane2 = new javax.swing.JScrollPane();
-        jTable2 = new javax.swing.JTable();
+        RecentData = new javax.swing.JPanel();
+        RecentDataLabel = new javax.swing.JLabel();
+        RecentsTable = new javax.swing.JScrollPane();
+        Table = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -98,18 +98,10 @@ public class Dashboard extends javax.swing.JFrame {
         DashboardNavButton.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         DashboardNavButton.setForeground(new java.awt.Color(226, 226, 226));
         DashboardNavButton.setText("Dashboard");
-        DashboardNavButton.setBackground(new java.awt.Color(34, 151, 206));
+        DashboardNavButton.setBackground(new java.awt.Color(30, 138, 190));
         DashboardNavButton.setOpaque(true);
         DashboardNavButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         DashboardNavButton.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
-        DashboardNavButton.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseEntered(java.awt.event.MouseEvent evt) {
-                DashboardNavButtonMouseEntered(evt);
-            }
-            public void mouseExited(java.awt.event.MouseEvent evt) {
-                DashboardNavButtonMouseExited(evt);
-            }
-        });
 
         NavButton1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         NavButton1.setForeground(new java.awt.Color(226, 226, 226));
@@ -162,9 +154,9 @@ public class Dashboard extends javax.swing.JFrame {
             .addGroup(MainNavLayout.createSequentialGroup()
                 .addGap(16, 16, 16)
                 .addComponent(DashboardNavButton, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(0, 0, 0)
                 .addComponent(NavButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(0, 0, 0)
                 .addComponent(NavButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -283,8 +275,8 @@ public class Dashboard extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        Stat4.setBackground(new java.awt.Color(34, 151, 206));
-        Stat4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(226, 226, 226)));
+        Stat3.setBackground(new java.awt.Color(34, 151, 206));
+        Stat3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(226, 226, 226)));
 
         Stat3Label.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
         Stat3Label.setForeground(new java.awt.Color(226, 226, 226));
@@ -294,20 +286,20 @@ public class Dashboard extends javax.swing.JFrame {
         Stat3Number.setForeground(new java.awt.Color(226, 226, 226));
         Stat3Number.setText("4");
 
-        javax.swing.GroupLayout Stat4Layout = new javax.swing.GroupLayout(Stat4);
-        Stat4.setLayout(Stat4Layout);
-        Stat4Layout.setHorizontalGroup(
-            Stat4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(Stat4Layout.createSequentialGroup()
+        javax.swing.GroupLayout Stat3Layout = new javax.swing.GroupLayout(Stat3);
+        Stat3.setLayout(Stat3Layout);
+        Stat3Layout.setHorizontalGroup(
+            Stat3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(Stat3Layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(Stat4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(Stat3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(Stat3Label, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(Stat3Number, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(43, Short.MAX_VALUE))
         );
-        Stat4Layout.setVerticalGroup(
-            Stat4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(Stat4Layout.createSequentialGroup()
+        Stat3Layout.setVerticalGroup(
+            Stat3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(Stat3Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(Stat3Label)
                 .addGap(18, 18, 18)
@@ -325,7 +317,7 @@ public class Dashboard extends javax.swing.JFrame {
                 .addGap(45, 45, 45)
                 .addComponent(Stat2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGap(45, 45, 45)
-                .addComponent(Stat4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(Stat3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGap(25, 25, 25))
         );
         QuickStatsLayout.setVerticalGroup(
@@ -333,16 +325,16 @@ public class Dashboard extends javax.swing.JFrame {
             .addGroup(QuickStatsLayout.createSequentialGroup()
                 .addGap(20, 20, 20)
                 .addGroup(QuickStatsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(Stat4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(Stat3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(Stat2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(Stat1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(31, Short.MAX_VALUE))
         );
 
-        jLabel1.setBackground(new java.awt.Color(0, 18, 11));
-        jLabel1.setText("Recent Batches");
+        RecentDataLabel.setBackground(new java.awt.Color(0, 18, 11));
+        RecentDataLabel.setText("Recent Batches");
 
-        jTable2.setModel(new javax.swing.table.DefaultTableModel(
+        Table.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -361,26 +353,26 @@ public class Dashboard extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        jTable2.getTableHeader().setReorderingAllowed(false);
-        jScrollPane2.setViewportView(jTable2);
+        Table.getTableHeader().setReorderingAllowed(false);
+        RecentsTable.setViewportView(Table);
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPane2)
-            .addGroup(jPanel1Layout.createSequentialGroup()
+        javax.swing.GroupLayout RecentDataLayout = new javax.swing.GroupLayout(RecentData);
+        RecentData.setLayout(RecentDataLayout);
+        RecentDataLayout.setHorizontalGroup(
+            RecentDataLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(RecentsTable)
+            .addGroup(RecentDataLayout.createSequentialGroup()
                 .addGap(14, 14, 14)
-                .addComponent(jLabel1)
+                .addComponent(RecentDataLabel)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
+        RecentDataLayout.setVerticalGroup(
+            RecentDataLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(RecentDataLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel1)
+                .addComponent(RecentDataLabel)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 213, Short.MAX_VALUE))
+                .addComponent(RecentsTable, javax.swing.GroupLayout.DEFAULT_SIZE, 213, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout DataLayout = new javax.swing.GroupLayout(Data);
@@ -390,7 +382,7 @@ public class Dashboard extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, DataLayout.createSequentialGroup()
                 .addGap(26, 26, 26)
                 .addGroup(DataLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(RecentData, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(QuickStats, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(33, 33, 33))
         );
@@ -400,7 +392,7 @@ public class Dashboard extends javax.swing.JFrame {
                 .addGap(19, 19, 19)
                 .addComponent(QuickStats, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(RecentData, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(16, Short.MAX_VALUE))
         );
 
@@ -436,14 +428,6 @@ public class Dashboard extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
-    private void DashboardNavButtonMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_DashboardNavButtonMouseEntered
-        DashboardNavButton.setBackground(new java.awt.Color(30, 138, 190));
-    }//GEN-LAST:event_DashboardNavButtonMouseEntered
-
-    private void DashboardNavButtonMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_DashboardNavButtonMouseExited
-        DashboardNavButton.setBackground(new java.awt.Color(34, 151, 206));
-    }//GEN-LAST:event_DashboardNavButtonMouseExited
 
     private void NavButton1MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_NavButton1MouseExited
         NavButton1.setBackground(new java.awt.Color(34, 151, 206));
@@ -506,6 +490,9 @@ public class Dashboard extends javax.swing.JFrame {
     private javax.swing.JLabel NavButton2;
     private javax.swing.JLabel PageTitle;
     private javax.swing.JPanel QuickStats;
+    private javax.swing.JPanel RecentData;
+    private javax.swing.JLabel RecentDataLabel;
+    private javax.swing.JScrollPane RecentsTable;
     private javax.swing.JPanel Sidebar;
     private javax.swing.JPanel Stat1;
     private javax.swing.JLabel Stat1Label;
@@ -513,17 +500,14 @@ public class Dashboard extends javax.swing.JFrame {
     private javax.swing.JPanel Stat2;
     private javax.swing.JLabel Stat2Label;
     private javax.swing.JLabel Stat2Number;
+    private javax.swing.JPanel Stat3;
     private javax.swing.JLabel Stat3Label;
     private javax.swing.JLabel Stat3Number;
-    private javax.swing.JPanel Stat4;
     private javax.swing.JLabel SystemTitle;
+    private javax.swing.JTable Table;
     private javax.swing.JPanel UserInfo;
     private javax.swing.JLabel UserName;
     private javax.swing.JLabel UserRole;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JSeparator jSeparator1;
-    private javax.swing.JTable jTable2;
     // End of variables declaration//GEN-END:variables
 }
