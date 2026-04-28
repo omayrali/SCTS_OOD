@@ -21,7 +21,7 @@ public class Dashboard extends javax.swing.JFrame {
     public Dashboard() {
         initComponents();
         setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
-        setTitle("Dashboard - Manufacturer");
+        setTitle("Dashboard - Retailer");
 
         if (Session.name != null && !(Session.name.isEmpty())) {
             UserName.setText(Session.name);
