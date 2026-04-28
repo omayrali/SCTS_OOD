@@ -4,6 +4,9 @@
  */
 package gui.Manufacturer;
 
+import gui.LoginForm;
+import main.Session;
+
 /**
  *
  * @author Omayr
@@ -18,6 +21,11 @@ public class RawMaterials extends javax.swing.JFrame {
     public RawMaterials() {
         initComponents();
         setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
+        setTitle("Raw Materials - Manufacturer");
+        
+        if (Session.name != null && !(Session.name.isEmpty())) {
+            UserName.setText(Session.name);
+        }
     }
 
     /**
@@ -38,6 +46,8 @@ public class RawMaterials extends javax.swing.JFrame {
         DashboardNavButton = new javax.swing.JLabel();
         NavButton1 = new javax.swing.JLabel();
         NavButton2 = new javax.swing.JLabel();
+        jSeparator2 = new javax.swing.JSeparator();
+        LogoutButton = new javax.swing.JLabel();
         MainContent = new javax.swing.JPanel();
         Header = new javax.swing.JPanel();
         PageTitle = new javax.swing.JLabel();
@@ -130,6 +140,26 @@ public class RawMaterials extends javax.swing.JFrame {
         NavButton2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         NavButton2.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
 
+        jSeparator2.setBackground(new java.awt.Color(255, 255, 255));
+        jSeparator2.setForeground(new java.awt.Color(255, 255, 255));
+
+        LogoutButton.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        LogoutButton.setForeground(new java.awt.Color(226, 226, 226));
+        LogoutButton.setText("Logout");
+        LogoutButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        LogoutButton.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
+        LogoutButton.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                LogoutButtonMouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                LogoutButtonMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                LogoutButtonMouseExited(evt);
+            }
+        });
+
         javax.swing.GroupLayout MainNavLayout = new javax.swing.GroupLayout(MainNav);
         MainNav.setLayout(MainNavLayout);
         MainNavLayout.setHorizontalGroup(
@@ -137,6 +167,8 @@ public class RawMaterials extends javax.swing.JFrame {
             .addComponent(DashboardNavButton, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(NavButton1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(NavButton2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 181, Short.MAX_VALUE)
+            .addComponent(LogoutButton, javax.swing.GroupLayout.DEFAULT_SIZE, 181, Short.MAX_VALUE)
+            .addComponent(jSeparator2)
         );
         MainNavLayout.setVerticalGroup(
             MainNavLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -147,7 +179,11 @@ public class RawMaterials extends javax.swing.JFrame {
                 .addComponent(NavButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, 0)
                 .addComponent(NavButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(302, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 236, Short.MAX_VALUE)
+                .addComponent(jSeparator2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(LogoutButton, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18))
         );
 
         javax.swing.GroupLayout SidebarLayout = new javax.swing.GroupLayout(Sidebar);
@@ -294,7 +330,7 @@ public class RawMaterials extends javax.swing.JFrame {
     }//GEN-LAST:event_NavButton1MouseExited
 
     private void DashboardNavButtonMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_DashboardNavButtonMouseClicked
-        new Batches().setVisible(true);
+        new Dashboard().setVisible(true);
         this.dispose();
     }//GEN-LAST:event_DashboardNavButtonMouseClicked
 
@@ -305,6 +341,23 @@ public class RawMaterials extends javax.swing.JFrame {
     private void DashboardNavButtonMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_DashboardNavButtonMouseExited
         DashboardNavButton.setBackground(new java.awt.Color(34, 151, 206));
     }//GEN-LAST:event_DashboardNavButtonMouseExited
+
+    private void LogoutButtonMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_LogoutButtonMouseClicked
+        Session.userId = -1;
+        Session.name = null;
+        Session.role = null;
+        
+        new LoginForm().setVisible(true);
+        this.dispose();        
+    }//GEN-LAST:event_LogoutButtonMouseClicked
+
+    private void LogoutButtonMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_LogoutButtonMouseEntered
+        LogoutButton.setForeground(new java.awt.Color(231, 76, 60));
+    }//GEN-LAST:event_LogoutButtonMouseEntered
+
+    private void LogoutButtonMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_LogoutButtonMouseExited
+        LogoutButton.setForeground(new java.awt.Color(226, 226, 226));
+    }//GEN-LAST:event_LogoutButtonMouseExited
 
     /**
      * @param args the command line arguments
@@ -335,6 +388,7 @@ public class RawMaterials extends javax.swing.JFrame {
     private javax.swing.JLabel DashboardNavButton;
     private javax.swing.JPanel Data;
     private javax.swing.JPanel Header;
+    private javax.swing.JLabel LogoutButton;
     private javax.swing.JPanel MainContent;
     private javax.swing.JPanel MainNav;
     private javax.swing.JPanel MaterialDataPanel;
@@ -349,5 +403,6 @@ public class RawMaterials extends javax.swing.JFrame {
     private javax.swing.JLabel UserName;
     private javax.swing.JLabel UserRole;
     private javax.swing.JSeparator jSeparator1;
+    private javax.swing.JSeparator jSeparator2;
     // End of variables declaration//GEN-END:variables
 }
