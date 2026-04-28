@@ -11,6 +11,8 @@ import java.sql.SQLException;
 import javax.swing.JOptionPane;
 import main.Session;
 
+import org.mindrot.jbcrypt.BCrypt;
+
 /**
  *
  * @author Omayr
@@ -68,11 +70,13 @@ public class LoginForm extends javax.swing.JFrame {
         HeaderLayout.setHorizontalGroup(
             HeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(HeaderLayout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap(120, Short.MAX_VALUE)
                 .addGroup(HeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel2)
-                    .addComponent(jLabel3))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(HeaderLayout.createSequentialGroup()
+                        .addGap(52, 52, 52)
+                        .addComponent(jLabel3)))
+                .addContainerGap(120, Short.MAX_VALUE))
         );
         HeaderLayout.setVerticalGroup(
             HeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -249,7 +253,7 @@ public class LoginForm extends javax.swing.JFrame {
     private void LoginButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LoginButtonActionPerformed
         String email = EmailField.getText();
         String password = new String(PasswordField.getPassword());
-
+        
         DBConnection db = new DBConnection();
         UserDB userDB = new UserDB(db);
         ResultSet rs = userDB.getUserByEmail(email);
@@ -257,8 +261,8 @@ public class LoginForm extends javax.swing.JFrame {
         try {
             if (rs != null && rs.next()) {
                 String dbPassword = rs.getString("password");
-
-                if (dbPassword.equals(password)) {
+                boolean isValid = BCrypt.checkpw(password, dbPassword);
+                if (isValid) {
                     Session.userId = rs.getInt("id");
                     Session.role = rs.getString("role");
                     Session.name = rs.getString("name");
