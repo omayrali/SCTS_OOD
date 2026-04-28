@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.Statement;
 import entities.User;
+import org.mindrot.jbcrypt.BCrypt;
 
 public class UserDB {
 
@@ -15,9 +16,11 @@ public class UserDB {
 
     public void addUser(User u, String role) {
         try {
+            String hashedPassword = BCrypt.hashpw(u.getPassword(), BCrypt.gensalt());
+            
             Statement stmt = conn.createStatement();
             stmt.executeUpdate("INSERT INTO user (name, email, password, role) VALUES ('"
-                    + u.getName() + "', '" + u.getEmail() + "', '" + u.getPassword() + "', '" + role + "')");
+                    + u.getName() + "', '" + u.getEmail() + "', '" + hashedPassword + "', '" + role + "')");
             System.out.println("User added");
         } catch (Exception e) {
             System.err.println("DATABASE INSERTION ERROR: " + e.toString());

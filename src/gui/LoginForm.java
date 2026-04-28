@@ -254,8 +254,7 @@ public class LoginForm extends javax.swing.JFrame {
         String email = EmailField.getText();
         String password = new String(PasswordField.getPassword());
         
-        DBConnection db = new DBConnection();
-        UserDB userDB = new UserDB(db);
+        UserDB userDB = new UserDB(Session.db);
         ResultSet rs = userDB.getUserByEmail(email);
 
         try {

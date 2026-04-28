@@ -28,10 +28,6 @@ public class AuditLog {
         return userId;
     }
 
-    public void setUserId(int userId) {
-        this.userId = userId;
-    }
-
     public String getAction() {
         return action;
     }
