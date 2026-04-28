@@ -1,1 +1,15 @@
 /build/
+/dist/
+/nbproject/private/
+/nbbuild/
+/nbdist/
+*.class
+*.jar
+*.war
+*.ear
+*.zip
+*.log
+*.tmp
+*.orig
+*.rej
+.DS_Store
