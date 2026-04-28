@@ -62,4 +62,17 @@ public class WarehouseDB {
         }
         return null;
     }
+
+    public int getWarehouseCount() {
+        try {
+            Statement stmt = conn.createStatement();
+            ResultSet rs = stmt.executeQuery("SELECT COUNT(*) AS total FROM warehouse");
+            if (rs.next()) {
+                return rs.getInt("total");
+            }
+        } catch (Exception e) {
+            System.err.println("DATABASE QUERY ERROR: " + e.toString());
+        }
+        return 0;
+    }
 }

@@ -95,4 +95,15 @@ public class ShipmentDB {
         }
         return null;
     }
+
+    public boolean existsShipment(int shipmentId) {
+        try {
+            Statement stmt = conn.createStatement();
+            ResultSet rs = stmt.executeQuery("SELECT id FROM shipment WHERE id = " + shipmentId);
+            return rs.next();
+        } catch (Exception e) {
+            System.err.println("DATABASE QUERY ERROR: " + e.toString());
+        }
+        return false;
+    }
 }
