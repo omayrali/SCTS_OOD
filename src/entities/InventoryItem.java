@@ -9,6 +9,13 @@ public class InventoryItem {
     private Good good;
     private InventoryLevel inventoryLevel;
 
+    public InventoryItem() {
+        this.itemId = 0;
+        this.quantity = 0;
+        this.good = new Good();
+        this.inventoryLevel = InventoryLevel.HIGH;
+    }
+
     public InventoryItem(int itemId, int quantity, Good good, InventoryLevel inventoryLevel) {
         this.itemId = itemId;
         this.quantity = quantity;
@@ -33,9 +40,21 @@ public class InventoryItem {
     }
 
     public void addItem(InventoryItem item) {
+        if (item == null) {
+            return;
+        }
+
+        if (good == null) {
+            good = item.getGood();
+        }
+
+        quantity += item.getQuantity();
     }
 
     public void removeItem(int itemID) {
+        if (this.itemId == itemID) {
+            quantity = 0;
+        }
     }
 
     public void setGood(Good good) {

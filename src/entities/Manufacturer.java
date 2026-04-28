@@ -4,6 +4,11 @@ public class Manufacturer extends User {
 
     private String factoryName;
 
+    public Manufacturer() {
+        super();
+        this.factoryName = "";
+    }
+
     public Manufacturer(String name, String email, String password, String factoryName) {
         super(name, email, password);
         this.factoryName = factoryName;

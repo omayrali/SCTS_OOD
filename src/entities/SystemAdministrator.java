@@ -4,6 +4,11 @@ public class SystemAdministrator extends User {
 
     private int accessLevel;
 
+    public SystemAdministrator() {
+        super();
+        this.accessLevel = 0;
+    }
+
     public SystemAdministrator(String name, String email, String password, int accessLevel) {
         super(name, email, password);
         this.accessLevel = accessLevel;

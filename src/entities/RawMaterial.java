@@ -7,6 +7,13 @@ public class RawMaterial {
     private float price;
     private int quantity;
 
+    public RawMaterial() {
+        this.materialId = 0;
+        this.name = "";
+        this.price = 0.0f;
+        this.quantity = 0;
+    }
+
     public RawMaterial(String name, float price, int quantity) {
         this.name = name;
         this.price = price;

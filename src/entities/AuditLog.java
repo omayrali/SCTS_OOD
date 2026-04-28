@@ -2,19 +2,26 @@ package entities;
 
 public class AuditLog {
 
-    private int logId;
+    private int id;
     private int userId;
     private String action;
     private String details;
 
-    public AuditLog(int logId, int userId, String action) {
-        this.logId = logId;
+    public AuditLog() {
+        this.id = 0;
+        this.userId = 0;
+        this.action = "";
+        this.details = "";
+    }
+
+    public AuditLog(int id, int userId, String action) {
+        this.id = id;
         this.userId = userId;
         this.action = action;
     }
 
-    public int getLogId() {
-        return logId;
+    public int getId() {
+        return id;
     }
 
     public int getUserId() {

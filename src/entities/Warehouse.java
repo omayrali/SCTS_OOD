@@ -8,6 +8,12 @@ public class Warehouse {
     private String location;
     private ArrayList<Inventory> inventories;
 
+    public Warehouse() {
+        this.warehouseId = 0;
+        this.location = "";
+        this.inventories = new ArrayList<>();
+    }
+
     public Warehouse(int warehouseId, String location) {
         this.inventories = new ArrayList<>();
         this.warehouseId = warehouseId;

@@ -8,6 +8,14 @@ public class Good {
     private String inspectionDate;
     private String inspectionResult;
 
+    public Good() {
+        this.goodId = 0;
+        this.name = "";
+        this.price = 0.0f;
+        this.inspectionDate = "";
+        this.inspectionResult = "";
+    }
+
     public Good(String name, float price) {
         this.name = name;
         this.price = price;

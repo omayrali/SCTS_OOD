@@ -13,6 +13,13 @@ public class Inventory implements Subject {
     private Warehouse warehouse;
     private List<Observer> observers;
 
+    public Inventory() {
+        this.inventoryId = 0;
+        this.items = new ArrayList<>();
+        this.warehouse = new Warehouse();
+        this.observers = new ArrayList<>();
+    }
+
     public Inventory(int inventoryId, ArrayList<InventoryItem> items, Warehouse warehouse, List<Observer> observers) {
         this.inventoryId = inventoryId;
         this.items = items;

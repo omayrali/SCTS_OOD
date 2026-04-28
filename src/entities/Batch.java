@@ -10,6 +10,14 @@ public class Batch {
     private Manufacturer manufacturer;
     private BatchStatus status;
 
+    public Batch() {
+        this.batchId = 0;
+        this.quantityProduced = 0;
+        this.productionDate = "";
+        this.manufacturer = new Manufacturer();
+        this.status = BatchStatus.PENDING;
+    }
+
     public Batch(int batchId, int quantityProduced, String productionDate, Manufacturer manufacturer, BatchStatus status) {
         this.batchId = batchId;
         this.quantityProduced = quantityProduced;

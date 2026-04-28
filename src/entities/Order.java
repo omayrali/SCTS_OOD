@@ -9,6 +9,13 @@ public class Order {
     private ArrayList<Good> goods;
     private Retailer retailer;
 
+    public Order() {
+        this.orderId = 0;
+        this.orderDate = "";
+        this.goods = new ArrayList<>();
+        this.retailer = new Retailer();
+    }
+
     public Order(String orderDate, ArrayList<Good> goods, Retailer retailer) {
         this.orderDate = orderDate;
         this.goods = goods;

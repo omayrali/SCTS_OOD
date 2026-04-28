@@ -16,6 +16,16 @@ public class Shipment {
     private ArrayList<ISupplyChainEvent> events;
     private ShippingStrategy shippingStrategy;
 
+    public Shipment() {
+        this.shipmentId = 0;
+        this.shipmentDate = "";
+        this.deliveryDate = "";
+        this.shipmentState = ShipmentState.IN_TRANSIT;
+        this.shipper = new Shipper();
+        this.events = new ArrayList<>();
+        this.shippingStrategy = null;
+    }
+
     public Shipment(String shipmentDate, String deliveryDate, ShipmentState shipmentState, Shipper shipper, ShippingStrategy shippingStrategy) {
         this.shipmentDate = shipmentDate;
         this.deliveryDate = deliveryDate;
