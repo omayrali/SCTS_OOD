@@ -622,7 +622,7 @@ public class Dashboard extends javax.swing.JFrame {
                 {null, null, null}
             },
             new String [] {
-                "Order Id", "Order Date", "Retailer"
+                "Order Id", "Order Date", "Status"
             }
         ) {
             boolean[] canEdit = new boolean [] {

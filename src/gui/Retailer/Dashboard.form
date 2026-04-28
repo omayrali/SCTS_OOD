@@ -1047,7 +1047,7 @@
                           <Table columnCount="3" rowCount="4">
                             <Column editable="false" title="Order Id" type="java.lang.Object"/>
                             <Column editable="false" title="Order Date" type="java.lang.Object"/>
-                            <Column editable="false" title="Retailer" type="java.lang.Object"/>
+                            <Column editable="false" title="Status" type="java.lang.Object"/>
                           </Table>
                         </Property>
                         <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
