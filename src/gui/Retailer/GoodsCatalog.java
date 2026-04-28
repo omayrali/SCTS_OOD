@@ -98,11 +98,25 @@ public class GoodsCatalog extends javax.swing.JFrame {
         DashboardNavButton.setForeground(new java.awt.Color(226, 226, 226));
         DashboardNavButton.setText("Dashboard");
         DashboardNavButton.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
+        DashboardNavButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        DashboardNavButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        DashboardNavButton.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                DashboardNavButtonMouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                DashboardNavButtonMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                DashboardNavButtonMouseExited(evt);
+            }
+        });
 
         PlaceOrderBTN.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         PlaceOrderBTN.setForeground(new java.awt.Color(226, 226, 226));
         PlaceOrderBTN.setText("Place Order");
         PlaceOrderBTN.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
+        PlaceOrderBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         PlaceOrderBTN.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 PlaceOrderBTNMouseClicked(evt);
@@ -119,17 +133,7 @@ public class GoodsCatalog extends javax.swing.JFrame {
         GoodsCatalogBTN.setForeground(new java.awt.Color(226, 226, 226));
         GoodsCatalogBTN.setText("Goods Catalog");
         GoodsCatalogBTN.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
-        GoodsCatalogBTN.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                GoodsCatalogBTNMouseClicked(evt);
-            }
-            public void mouseEntered(java.awt.event.MouseEvent evt) {
-                GoodsCatalogBTNMouseEntered(evt);
-            }
-            public void mouseExited(java.awt.event.MouseEvent evt) {
-                GoodsCatalogBTNMouseExited(evt);
-            }
-        });
+        GoodsCatalogBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
 
         jSeparator2.setBackground(new java.awt.Color(255, 255, 255));
         jSeparator2.setForeground(new java.awt.Color(255, 255, 255));
@@ -165,11 +169,11 @@ public class GoodsCatalog extends javax.swing.JFrame {
             .addGroup(MainNavLayout.createSequentialGroup()
                 .addGap(16, 16, 16)
                 .addComponent(DashboardNavButton, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, 0)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(PlaceOrderBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, 0)
                 .addComponent(GoodsCatalogBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 236, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 230, Short.MAX_VALUE)
                 .addComponent(jSeparator2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(LogoutButton, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -319,19 +323,6 @@ public class GoodsCatalog extends javax.swing.JFrame {
         PlaceOrderBTN.setBackground(new java.awt.Color(34, 151, 206));
     }//GEN-LAST:event_PlaceOrderBTNMouseExited
 
-    private void GoodsCatalogBTNMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_GoodsCatalogBTNMouseClicked
-        new GoodsCatalog().setVisible(true);
-        this.dispose();
-    }//GEN-LAST:event_GoodsCatalogBTNMouseClicked
-
-    private void GoodsCatalogBTNMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_GoodsCatalogBTNMouseEntered
-        GoodsCatalogBTN.setBackground(new java.awt.Color(30, 138, 190));
-    }//GEN-LAST:event_GoodsCatalogBTNMouseEntered
-
-    private void GoodsCatalogBTNMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_GoodsCatalogBTNMouseExited
-        GoodsCatalogBTN.setBackground(new java.awt.Color(34, 151, 206));
-    }//GEN-LAST:event_GoodsCatalogBTNMouseExited
-
     private void LogoutButtonMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_LogoutButtonMouseClicked
         Session.userId = -1;
         Session.name = null;
@@ -348,6 +339,20 @@ public class GoodsCatalog extends javax.swing.JFrame {
     private void LogoutButtonMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_LogoutButtonMouseExited
         LogoutButton.setForeground(new java.awt.Color(226, 226, 226));
     }//GEN-LAST:event_LogoutButtonMouseExited
+
+    private void DashboardNavButtonMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_DashboardNavButtonMouseEntered
+        DashboardNavButton.setBackground(new java.awt.Color(30, 138, 190));
+    }//GEN-LAST:event_DashboardNavButtonMouseEntered
+
+    private void DashboardNavButtonMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_DashboardNavButtonMouseExited
+        DashboardNavButton.setBackground(new java.awt.Color(34, 151, 206));
+    }//GEN-LAST:event_DashboardNavButtonMouseExited
+
+    private void DashboardNavButtonMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_DashboardNavButtonMouseClicked
+        new Dashboard().setVisible(true);
+        this.dispose();    }//GEN-LAST:event_DashboardNavButtonMouseClicked
+
+  
 
     /**
      * @param args the command line arguments

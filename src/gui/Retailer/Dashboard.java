@@ -360,16 +360,13 @@ public class Dashboard extends javax.swing.JFrame {
         DashboardNavButton.setForeground(new java.awt.Color(226, 226, 226));
         DashboardNavButton.setText("Dashboard");
         DashboardNavButton.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
-        DashboardNavButton.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseEntered(java.awt.event.MouseEvent evt) {
-                DashboardNavButtonMouseEntered(evt);
-            }
-        });
+        DashboardNavButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
 
         PlaceOrderBTN.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         PlaceOrderBTN.setForeground(new java.awt.Color(226, 226, 226));
         PlaceOrderBTN.setText("Place Order");
         PlaceOrderBTN.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
+        PlaceOrderBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         PlaceOrderBTN.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 PlaceOrderBTNMouseClicked(evt);
@@ -386,6 +383,7 @@ public class Dashboard extends javax.swing.JFrame {
         GoodsCatalogBTN.setForeground(new java.awt.Color(226, 226, 226));
         GoodsCatalogBTN.setText("Goods Catalog");
         GoodsCatalogBTN.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
+        GoodsCatalogBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         GoodsCatalogBTN.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 GoodsCatalogBTNMouseClicked(evt);
@@ -717,7 +715,8 @@ public class Dashboard extends javax.swing.JFrame {
     }//GEN-LAST:event_PlaceOrderBTNMouseClicked
 
     private void PlaceOrderBTNMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_PlaceOrderBTNMouseEntered
-        PlaceOrderBTN.setBackground(new java.awt.Color(3, 138, 190));
+    PlaceOrderBTN.setBackground(new java.awt.Color(25, 118, 163));
+
     }//GEN-LAST:event_PlaceOrderBTNMouseEntered
 
     private void PlaceOrderBTNMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_PlaceOrderBTNMouseExited
@@ -753,10 +752,6 @@ public class Dashboard extends javax.swing.JFrame {
     private void LogoutButtonMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_LogoutButtonMouseExited
         LogoutButton.setForeground(new java.awt.Color(226, 226, 226));
     }//GEN-LAST:event_LogoutButtonMouseExited
-
-    private void DashboardNavButtonMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_DashboardNavButtonMouseEntered
-        // TODO add your handling code here:
-    }//GEN-LAST:event_DashboardNavButtonMouseEntered
 
     /**
      * @param args the command line arguments
