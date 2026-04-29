@@ -4,7 +4,9 @@
  */
 package gui.SystemAdministrator;
 
+import database.AuditLogDB;
 import gui.LoginForm;
+import java.sql.ResultSet;
 import main.Session;
 
 /**
@@ -22,6 +24,31 @@ public class AuditLogs extends javax.swing.JFrame {
         initComponents();
         setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
         setTitle("Audit Logs - Admin");
+        
+        if (Session.name != null && !(Session.name.isEmpty())) {
+            UserName.setText(Session.name);
+            
+            loadAuditLogTable();
+        }
+    }
+
+    private void loadAuditLogTable() {
+        javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) Table.getModel();
+        model.setRowCount(0);
+        try {
+            AuditLogDB auditLogDB = new AuditLogDB(Session.db);
+            ResultSet rs = auditLogDB.getAllLogs();
+            while (rs != null && rs.next()) {
+                model.addRow(new Object[]{
+                    rs.getInt("id"),
+                    rs.getInt("user_id"),
+                    rs.getString("action"),
+                    rs.getString("details")
+                });
+            }
+        } catch (Exception e) {
+            System.err.println(e.toString());
+        }
     }
 
     /**

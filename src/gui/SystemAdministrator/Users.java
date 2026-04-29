@@ -4,6 +4,14 @@
  */
 package gui.SystemAdministrator;
 
+import database.UserDB;
+import entities.Manufacturer;
+import entities.Retailer;
+import entities.Shipper;
+import entities.SupplyChainManager;
+import entities.SystemAdministrator;
+import entities.User;
+import entities.WarehouseManager;
 import gui.LoginForm;
 import main.Session;
 
@@ -21,7 +29,28 @@ public class Users extends javax.swing.JFrame {
     public Users() {
         initComponents();
         setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
-        setTitle("Add User- Admin");
+        setTitle("Add User - Admin");
+
+        if (Session.name != null && !(Session.name.isEmpty())) {
+            UserName.setText(Session.name);
+
+            try {
+                UserDB udb = new UserDB(Session.db);
+                java.sql.ResultSet rs = udb.getUserById(Session.userId);
+
+                if (rs != null && rs.next()) {
+                    int accessLevel = rs.getInt("access_level");
+
+                    if (accessLevel == 2) {
+                        NavButton2.setVisible(true);
+                    } else {
+                        NavButton2.setVisible(false);
+                    }
+                }
+            } catch (Exception e) {
+                System.err.println(e.toString());
+            }
+        }
     }
 
     /**
@@ -531,8 +560,152 @@ public class Users extends javax.swing.JFrame {
     }//GEN-LAST:event_DashboardNavButtonMouseExited
 
     private void CreateUserButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CreateUserButtonActionPerformed
-        NewUser.setVisible(true);
+        {
+            String name = NameField.getText().trim();
+            String email = EmailField.getText().trim();
+            String password = new String(PasswordField.getPassword()).trim();
+            String role = (String) RoleComboBox.getSelectedItem();
+
+            if (name.isEmpty() || email.isEmpty() || password.isEmpty()) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Name, Email, and Password are required.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            if (role == null || role.equals("Select a role...")) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Please select a role.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            UserDB userDB = new UserDB(Session.db);
+            
+            try {
+                java.sql.ResultSet rs = userDB.getUserByEmail(email);
+                if (rs != null && rs.next()) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Email is already registered.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+            } catch (Exception e) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Error checking email.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            String dyn1 = DynamicField1.getText().trim();
+            String dyn2 = DynamicField2.getText().trim();
+
+            if (role.equals("Manufacturer") || role.equals("Shipper") || role.equals("Admin") || role.equals("Supply Chain Manager")) {
+                if (dyn1.isEmpty()) {
+                    javax.swing.JOptionPane.showMessageDialog(this, DynamicLabel1.getText() + " is required.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+            }
+
+            if (role.equals("Supply Chain Manager")) {
+                if (dyn2.isEmpty()) {
+                    javax.swing.JOptionPane.showMessageDialog(this, DynamicLabel2.getText() + " is required.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+            }
+
+            if (role.equals("Admin")) {
+                int level;
+                try {
+                    level = Integer.parseInt(dyn1);
+                } catch (NumberFormatException e) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Access Level must be a number (1 or 2).", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+                if (level != 1 && level != 2) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Access Level must be 1 (Admin) or 2 (Super Admin).", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+            }
+
+            User u;
+            String dbRole;
+            if (role.equals("Manufacturer")) {
+                u = new Manufacturer(name, email, password, dyn1);
+                dbRole = "Manufacturer";
+            } else if (role.equals("Shipper")) {
+                u = new Shipper(name, email, password, dyn1, new java.util.ArrayList<>());
+                dbRole = "Shipper";
+            } else if (role.equals("Admin")) {
+                u = new SystemAdministrator(name, email, password, Integer.parseInt(dyn1));
+                dbRole = "SystemAdministrator";
+            } else if (role.equals("Supply Chain Manager")) {
+                SupplyChainManager scm = new SupplyChainManager();
+                scm.setName(name);
+                scm.setEmail(email);
+                scm.setPassword(password);
+                scm.setDepartment(dyn1);
+                scm.setRegion(dyn2);
+                u = scm;
+                dbRole = "SupplyChainManager";
+            } else if (role.equals("Warehouse Manager")) {
+                u = new WarehouseManager(name, email, password, null);
+                dbRole = "WarehouseManager";
+            } else {
+                u = new Retailer(name, email, password, new java.util.ArrayList<>());
+                dbRole = "Retailer";
+            }
+            userDB.addUser(u, dbRole);
+
+            javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) NewUserDataTable.getModel();
+            model.setRowCount(0);
+
+            showColumn(0, true, "Name");
+            showColumn(1, true, "Email");
+            showColumn(2, true, "Role");
+
+            String col3Value = "";
+            String col4Value = "";
+
+            if (role.equals("Manufacturer")) {
+                showColumn(3, true, "Factory Name");
+                showColumn(4, false, "");
+                col3Value = dyn1;
+            } else if (role.equals("Shipper")) {
+                showColumn(3, true, "Company Name");
+                showColumn(4, false, "");
+                col3Value = dyn1;
+            } else if (role.equals("Admin")) {
+                showColumn(3, true, "Access Level");
+                showColumn(4, false, "");
+                col3Value = dyn1;
+            } else if (role.equals("Supply Chain Manager")) {
+                showColumn(3, true, "Department");
+                showColumn(4, true, "Region");
+                col3Value = dyn1;
+                col4Value = dyn2;
+            } else {
+                showColumn(3, false, "");
+                showColumn(4, false, "");
+            }
+
+            model.addRow(new Object[]{name, email, role, col3Value, col4Value});
+            NewUserDataTable.getTableHeader().repaint();
+            NewUser.setVisible(true);
+
+            NameField.setText("");
+            EmailField.setText("");
+            PasswordField.setText("");
+            DynamicField1.setText("");
+            DynamicField2.setText("");
+            RoleComboBox.setSelectedIndex(0);
+        }
     }//GEN-LAST:event_CreateUserButtonActionPerformed
+
+    private void showColumn(int idx, boolean visible, String header) {
+        javax.swing.table.TableColumn col = NewUserDataTable.getColumnModel().getColumn(idx);
+        if (visible) {
+            col.setMinWidth(15);
+            col.setMaxWidth(Integer.MAX_VALUE);
+            col.setPreferredWidth(100);
+            col.setHeaderValue(header);
+        } else {
+            col.setMinWidth(0);
+            col.setMaxWidth(0);
+            col.setPreferredWidth(0);
+        }
+    }
 
     /**
      * @param args the command line arguments

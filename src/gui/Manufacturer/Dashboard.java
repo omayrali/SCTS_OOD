@@ -35,10 +35,10 @@ public class Dashboard extends javax.swing.JFrame {
     private void initDashboard() {
         if (Session.name != null && !(Session.name.isEmpty())) {
             UserName.setText(Session.name);
-        }
 
-        loadStats();
-        loadBatchTable();
+            loadStats();
+            loadBatchTable();
+        }
     }
 
     private void loadStats() {

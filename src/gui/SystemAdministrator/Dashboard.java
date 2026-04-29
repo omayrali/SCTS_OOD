@@ -4,7 +4,10 @@
  */
 package gui.SystemAdministrator;
 
+import database.UserDB;
 import gui.LoginForm;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import main.Session;
 
 /**
@@ -12,7 +15,7 @@ import main.Session;
  * @author Omayr
  */
 public class Dashboard extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Dashboard.class.getName());
 
     /**
@@ -22,9 +25,32 @@ public class Dashboard extends javax.swing.JFrame {
         initComponents();
         setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
         setTitle("Dashboard - Admin");
-        
+
         if (Session.name != null && !(Session.name.isEmpty())) {
             UserName.setText(Session.name);
+
+            loadStats();
+            loadUserTable();
+
+            try {
+                UserDB udb = new UserDB(Session.db);
+                ResultSet rs = udb.getUserById(Session.userId);
+
+                if (rs != null && rs.next()) {
+                    int accessLevel = rs.getInt("access_level");
+
+                    if (accessLevel == 2) {
+                        DeleteUserPanel.setVisible(true);
+                        NavButton2.setVisible(true);
+                    } else {
+                        DeleteUserPanel.setVisible(false);
+                        NavButton2.setVisible(false);
+                    }
+                }
+            } catch (Exception e) {
+                System.err.println(e.toString());
+            }
+
         }
     }
 
@@ -288,7 +314,7 @@ public class Dashboard extends javax.swing.JFrame {
 
         Stat2Label.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
         Stat2Label.setForeground(new java.awt.Color(226, 226, 226));
-        Stat2Label.setText("Active");
+        Stat2Label.setText("Manufacturer");
 
         Stat2Number.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         Stat2Number.setForeground(new java.awt.Color(226, 226, 226));
@@ -320,7 +346,7 @@ public class Dashboard extends javax.swing.JFrame {
 
         Stat3Label.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
         Stat3Label.setForeground(new java.awt.Color(226, 226, 226));
-        Stat3Label.setText("Suspended");
+        Stat3Label.setText("Retailer");
 
         Stat3Number.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         Stat3Number.setForeground(new java.awt.Color(226, 226, 226));
@@ -560,12 +586,99 @@ public class Dashboard extends javax.swing.JFrame {
     }//GEN-LAST:event_LogoutButtonMouseExited
 
     private void DeleteButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DeleteButtonActionPerformed
-        // TODO add your handling code here:
+        if (Session.userId == -1 || Session.name == null) {
+            return;
+        }
+        String idStr = UserIdField.getText().trim();
+        if (idStr.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Enter a User ID.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        int userId;
+        try {
+            userId = Integer.parseInt(idStr);
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "User ID must be a number.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        if (userId == Session.userId) {
+            javax.swing.JOptionPane.showMessageDialog(this, "You cannot delete your own account.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        UserDB userDB = new UserDB(Session.db);
+        try {
+            ResultSet rs = userDB.getUserById(userId);
+            if (rs == null || !rs.next()) {
+                javax.swing.JOptionPane.showMessageDialog(this, "User ID " + userId + " does not exist.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Error checking User ID.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        new database.AuditLogDB(Session.db).deleteLogsByUser(userId);
+        new database.NotificationDB(Session.db).deleteByUser(userId);
+        new database.EventDB(Session.db).deleteEventsByUser(userId);
+        new database.BatchDB(Session.db).deleteBatchesByManufacturer(userId);
+        new database.ShipmentDB(Session.db).deleteShipmentsByShipper(userId);
+        new database.OrderDB(Session.db).deleteOrdersByRetailer(userId);
+        userDB.deleteUser(userId);
+        UserIdField.setText("");
+        loadUserTable();
+        loadStats();
+        javax.swing.JOptionPane.showMessageDialog(this, "User deleted.", "Success", javax.swing.JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_DeleteButtonActionPerformed
 
     private void UserIdFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UserIdFieldActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_UserIdFieldActionPerformed
+
+    private void loadStats() {
+        int total = 0;
+        int man = 0;
+        int retailer = 0;
+
+        try {
+            UserDB userDB = new UserDB(Session.db);
+            ResultSet rs = userDB.getAllUsers();
+            while (rs != null && rs.next()) {
+                total++;
+
+                String userRole = rs.getString("role");
+
+                if (userRole.equals("Manufacturer")) {
+                    man++;
+                } else if (userRole.equals("Retailer")) {
+                    retailer++;
+                }
+            }
+        } catch (Exception e) {
+            System.err.println(e.toString());
+        }
+
+        Stat1Number.setText(String.valueOf(total));
+        Stat2Number.setText(String.valueOf(man));
+        Stat3Number.setText(String.valueOf(retailer));
+    }
+
+    private void loadUserTable() {
+        javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) Table.getModel();
+        model.setRowCount(0);
+        try {
+            UserDB userDB = new UserDB(Session.db);
+            ResultSet rs = userDB.getAllUsers();
+            while (rs != null && rs.next()) {
+                model.addRow(new Object[]{
+                    rs.getInt("id"),
+                    rs.getString("name"),
+                    rs.getString("email"),
+                    rs.getString("role")
+                });
+            }
+        } catch (Exception e) {
+            System.err.println(e.toString());
+        }
+    }
 
     /**
      * @param args the command line arguments

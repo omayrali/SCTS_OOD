@@ -81,6 +81,16 @@ public class BatchDB {
         return null;
     }
 
+    public void deleteBatchesByManufacturer(int manufacturerId) {
+        try {
+            Statement stmt = conn.createStatement();
+            stmt.executeUpdate("DELETE FROM batch_good WHERE batch_id IN (SELECT id FROM batch WHERE manufacturer_id = " + manufacturerId + ")");
+            stmt.executeUpdate("DELETE FROM batch WHERE manufacturer_id = " + manufacturerId);
+        } catch (Exception e) {
+            System.err.println("DATABASE DELETION ERROR: " + e.toString());
+        }
+    }
+
     public ResultSet getBatchesByManufacturer(int manufacturerId) {
         try {
             Statement stmt = conn.createStatement();

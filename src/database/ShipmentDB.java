@@ -66,6 +66,16 @@ public class ShipmentDB {
         return null;
     }
 
+    public void deleteShipmentsByShipper(int shipperId) {
+        try {
+            Statement stmt = conn.createStatement();
+            stmt.executeUpdate("DELETE FROM shipment_good WHERE shipment_id IN (SELECT id FROM shipment WHERE shipper_id = " + shipperId + ")");
+            stmt.executeUpdate("DELETE FROM shipment WHERE shipper_id = " + shipperId);
+        } catch (Exception e) {
+            System.err.println("DATABASE DELETION ERROR: " + e.toString());
+        }
+    }
+
     public ResultSet getShipmentsByShipper(int shipperId) {
         try {
             Statement stmt = conn.createStatement();

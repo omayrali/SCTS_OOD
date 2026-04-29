@@ -65,6 +65,16 @@ public class OrderDB {
         return null;
     }
 
+    public void deleteOrdersByRetailer(int retailerId) {
+        try {
+            Statement stmt = conn.createStatement();
+            stmt.executeUpdate("DELETE FROM order_good WHERE order_id IN (SELECT id FROM orderr WHERE retailer_id = " + retailerId + ")");
+            stmt.executeUpdate("DELETE FROM orderr WHERE retailer_id = " + retailerId);
+        } catch (Exception e) {
+            System.err.println("DATABASE DELETION ERROR: " + e.toString());
+        }
+    }
+
     public ResultSet getOrdersByRetailer(int retailerId) {
         try {
             Statement stmt = conn.createStatement();

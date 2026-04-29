@@ -63,6 +63,15 @@ public class EventDB {
         return null;
     }
 
+    public void deleteEventsByUser(int userId) {
+        try {
+            Statement stmt = conn.createStatement();
+            stmt.executeUpdate("DELETE FROM supply_chain_event WHERE responsible_user_id = " + userId);
+        } catch (Exception e) {
+            System.err.println("DATABASE DELETION ERROR: " + e.toString());
+        }
+    }
+
     public ResultSet getEventsByUser(int userId) {
         try {
             Statement stmt = conn.createStatement();

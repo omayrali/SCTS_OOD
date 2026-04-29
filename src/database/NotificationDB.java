@@ -33,6 +33,15 @@ public class NotificationDB {
         return null;
     }
 
+    public void deleteByUser(int userId) {
+        try {
+            Statement stmt = conn.createStatement();
+            stmt.executeUpdate("DELETE FROM notification WHERE user_id = " + userId);
+        } catch (Exception e) {
+            System.err.println("DATABASE DELETION ERROR: " + e.toString());
+        }
+    }
+
     public void markAllSeenForUser(int userId) {
         try {
             Statement stmt = conn.createStatement();

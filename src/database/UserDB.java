@@ -4,6 +4,10 @@ import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.Statement;
 import entities.User;
+import entities.Manufacturer;
+import entities.Shipper;
+import entities.SystemAdministrator;
+import entities.SupplyChainManager;
 import org.mindrot.jbcrypt.BCrypt;
 
 public class UserDB {
@@ -17,10 +21,30 @@ public class UserDB {
     public void addUser(User u, String role) {
         try {
             String hashedPassword = BCrypt.hashpw(u.getPassword(), BCrypt.gensalt());
-            
+
+            String columns = "name, email, password, role";
+            String values = "'" + u.getName() + "', '" + u.getEmail() + "', '" + hashedPassword + "', '" + role + "'";
+
+            if (u instanceof Manufacturer) {
+                Manufacturer m = (Manufacturer) u;
+                columns += ", factory_name";
+                values += ", '" + m.getFactoryName() + "'";
+            } else if (u instanceof Shipper) {
+                Shipper s = (Shipper) u;
+                columns += ", company_name";
+                values += ", '" + s.getCompanyName() + "'";
+            } else if (u instanceof SystemAdministrator) {
+                SystemAdministrator a = (SystemAdministrator) u;
+                columns += ", access_level";
+                values += ", " + a.getAccessLevel();
+            } else if (u instanceof SupplyChainManager) {
+                SupplyChainManager scm = (SupplyChainManager) u;
+                columns += ", department, region";
+                values += ", '" + scm.getDepartment() + "', '" + scm.getRegion() + "'";
+            }
+
             Statement stmt = conn.createStatement();
-            stmt.executeUpdate("INSERT INTO user (name, email, password, role) VALUES ('"
-                    + u.getName() + "', '" + u.getEmail() + "', '" + hashedPassword + "', '" + role + "')");
+            stmt.executeUpdate("INSERT INTO user (" + columns + ") VALUES (" + values + ")");
             System.out.println("User added");
         } catch (Exception e) {
             System.err.println("DATABASE INSERTION ERROR: " + e.toString());
