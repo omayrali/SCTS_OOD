@@ -9,6 +9,8 @@ import entities.Batch;
 import gui.LoginForm;
 import main.Session;
 import java.sql.ResultSet;
+import java.time.LocalDateTime;
+import patterns.readOnlyInterface.EventService;
 
 /**
  *
@@ -159,6 +161,9 @@ public class Batches extends javax.swing.JFrame {
         NavButton3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         NavButton3.setForeground(new java.awt.Color(226, 226, 226));
         NavButton3.setText("Goods Catalog");
+        NavButton3.setBackground(new java.awt.Color(34, 151, 206));
+        NavButton3.setOpaque(true);
+        NavButton3.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         NavButton3.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
         NavButton3.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -559,12 +564,14 @@ public class Batches extends javax.swing.JFrame {
         }
 
         database.GoodDB goodDB = new database.GoodDB(Session.db);
+        String goodName = "";
         try {
             ResultSet rs = goodDB.getGoodById(goodId);
             if (rs == null || !rs.next()) {
                 javax.swing.JOptionPane.showMessageDialog(this, "Good ID " + goodId + " does not exist.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
                 return;
             }
+            goodName = rs.getString("name");
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error checking Good ID.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
             return;
@@ -584,6 +591,11 @@ public class Batches extends javax.swing.JFrame {
         }
 
         batchDB.addGoodToBatch(newBatchId, goodId);
+
+        EventService eventService = new EventService();
+        String timestamp = LocalDateTime.now().toString();
+        String description = "Produced batch #" + newBatchId + " of " + quantity + " units of good " + goodName + " (ID " + goodId + ")";
+        eventService.createProductionEvent(timestamp, description, new Batch(newBatchId));
 
         javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) CreatedBatchDataTable.getModel();
         model.setRowCount(0);

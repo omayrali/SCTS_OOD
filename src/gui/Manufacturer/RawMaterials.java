@@ -25,31 +25,30 @@ public class RawMaterials extends javax.swing.JFrame {
         initComponents();
         setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
         setTitle("Raw Materials - Manufacturer");
-        
+
         if (Session.name != null && !(Session.name.isEmpty())) {
             UserName.setText(Session.name);
+            getAllRawMaterials();
         }
-        
-        getAllRawMaterials();
     }
-    
-    private void getAllRawMaterials(){ 
+
+    private void getAllRawMaterials() {
         javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) RawMeterialsTable.getModel();
         model.setRowCount(0);
-       
+
         RawMaterialDB rawMaterialDB = new RawMaterialDB(Session.db);
         ResultSet rs = rawMaterialDB.getAllRawMaterials();
-        try{
-            while(rs != null && rs.next()){
+        try {
+            while (rs != null && rs.next()) {
                 model.addRow(new Object[]{
-                rs.getInt("id"),
-                rs.getString("name"),
-                rs.getFloat("price"),
-                rs.getInt("quantity")
+                    rs.getInt("id"),
+                    rs.getString("name"),
+                    rs.getFloat("price"),
+                    rs.getInt("quantity")
                 });
             }
-        }catch(Exception e){
-              System.err.println(e.toString());
+        } catch (Exception e) {
+            System.err.println(e.toString());
         }
     }
 
@@ -394,9 +393,9 @@ public class RawMaterials extends javax.swing.JFrame {
         Session.userId = -1;
         Session.name = null;
         Session.role = null;
-        
+
         new LoginForm().setVisible(true);
-        this.dispose();        
+        this.dispose();
     }//GEN-LAST:event_LogoutButtonMouseClicked
 
     private void LogoutButtonMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_LogoutButtonMouseEntered
@@ -413,11 +412,11 @@ public class RawMaterials extends javax.swing.JFrame {
     }//GEN-LAST:event_NavButton3MouseClicked
 
     private void NavButton3MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_NavButton3MouseEntered
-        NavButton3.setBackground(new java.awt.Color(34, 151, 206));
+        NavButton3.setBackground(new java.awt.Color(30, 138, 190));
     }//GEN-LAST:event_NavButton3MouseEntered
 
     private void NavButton3MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_NavButton3MouseExited
-        NavButton3.setBackground(new java.awt.Color(30, 138, 190));
+        NavButton3.setBackground(new java.awt.Color(34, 151, 206));
     }//GEN-LAST:event_NavButton3MouseExited
 
     /**

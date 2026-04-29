@@ -27,9 +27,8 @@ public class Goods extends javax.swing.JFrame {
 
         if (Session.name != null && !(Session.name.isEmpty())) {
             UserName.setText(Session.name);
+            loadGoodsCatalogTable();
         }
-
-        loadGoodsCatalogTable();
     }
 
     private void loadGoodsCatalogTable() {
@@ -124,6 +123,9 @@ public class Goods extends javax.swing.JFrame {
         DashboardNavButton.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         DashboardNavButton.setForeground(new java.awt.Color(226, 226, 226));
         DashboardNavButton.setText("Dashboard");
+        DashboardNavButton.setBackground(new java.awt.Color(34, 151, 206));
+        DashboardNavButton.setOpaque(true);
+        DashboardNavButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         DashboardNavButton.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
         DashboardNavButton.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -140,6 +142,9 @@ public class Goods extends javax.swing.JFrame {
         NavButton1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         NavButton1.setForeground(new java.awt.Color(226, 226, 226));
         NavButton1.setText("Batches");
+        NavButton1.setBackground(new java.awt.Color(34, 151, 206));
+        NavButton1.setOpaque(true);
+        NavButton1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         NavButton1.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
         NavButton1.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -156,23 +161,29 @@ public class Goods extends javax.swing.JFrame {
         NavButton2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         NavButton2.setForeground(new java.awt.Color(226, 226, 226));
         NavButton2.setText("Raw Materials");
+        NavButton2.setBackground(new java.awt.Color(34, 151, 206));
+        NavButton2.setOpaque(true);
+        NavButton2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         NavButton2.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
+        NavButton2.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                NavButton2MouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                NavButton2MouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                NavButton2MouseExited(evt);
+            }
+        });
 
         NavButton3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         NavButton3.setForeground(new java.awt.Color(226, 226, 226));
         NavButton3.setText("Goods Catalog");
+        NavButton3.setBackground(new java.awt.Color(30, 138, 190));
+        NavButton3.setOpaque(true);
+        NavButton3.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         NavButton3.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
-        NavButton3.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                NavButton3MouseClicked(evt);
-            }
-            public void mouseEntered(java.awt.event.MouseEvent evt) {
-                NavButton3MouseEntered(evt);
-            }
-            public void mouseExited(java.awt.event.MouseEvent evt) {
-                NavButton3MouseExited(evt);
-            }
-        });
 
         jSeparator2.setBackground(new java.awt.Color(255, 255, 255));
         jSeparator2.setForeground(new java.awt.Color(255, 255, 255));
@@ -378,19 +389,6 @@ public class Goods extends javax.swing.JFrame {
         NavButton1.setBackground(new java.awt.Color(34, 151, 206));
     }//GEN-LAST:event_NavButton1MouseExited
 
-    private void NavButton3MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_NavButton3MouseClicked
-        new Goods().setVisible(true);
-        this.dispose();
-    }//GEN-LAST:event_NavButton3MouseClicked
-
-    private void NavButton3MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_NavButton3MouseEntered
-        NavButton3.setBackground(new java.awt.Color(34, 151, 206));
-    }//GEN-LAST:event_NavButton3MouseEntered
-
-    private void NavButton3MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_NavButton3MouseExited
-        NavButton3.setBackground(new java.awt.Color(30, 138, 190));
-    }//GEN-LAST:event_NavButton3MouseExited
-
     private void LogoutButtonMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_LogoutButtonMouseClicked
         Session.userId = -1;
         Session.name = null;
@@ -407,6 +405,19 @@ public class Goods extends javax.swing.JFrame {
     private void LogoutButtonMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_LogoutButtonMouseExited
         LogoutButton.setForeground(new java.awt.Color(226, 226, 226));
     }//GEN-LAST:event_LogoutButtonMouseExited
+
+    private void NavButton2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_NavButton2MouseClicked
+        new RawMaterials().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_NavButton2MouseClicked
+
+    private void NavButton2MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_NavButton2MouseEntered
+        NavButton2.setBackground(new java.awt.Color(30, 138, 190));
+    }//GEN-LAST:event_NavButton2MouseEntered
+
+    private void NavButton2MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_NavButton2MouseExited
+        NavButton2.setBackground(new java.awt.Color(34, 151, 206));
+    }//GEN-LAST:event_NavButton2MouseExited
 
     /**
      * @param args the command line arguments
