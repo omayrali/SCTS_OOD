@@ -4,8 +4,12 @@
  */
 package gui.SupplyChainManager;
 
+import database.EventDB;
 import gui.LoginForm;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import main.Session;
+import services.ReportService;
 
 /**
  *
@@ -20,7 +24,7 @@ public class GenerateReport extends javax.swing.JFrame {
      */
     public GenerateReport() {
         initComponents();
-         setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
+        setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
         setTitle("Dashboard - SC Manager Generate Report");
 
         if (Session.name != null && !(Session.name.isEmpty())) {
@@ -416,12 +420,76 @@ new EventTimeline().setVisible(true);
     }//GEN-LAST:event_EventTimelineBTNMouseExited
 
     private void GenerateBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_GenerateBTNActionPerformed
-        // TODO add your handling code here:
+        String format = String.valueOf(jComboBox1.getSelectedItem()).trim();
+        String reportData;
+        try {
+            reportData = buildEventsReportData();
+        } catch (SQLException ex) {
+            jLabel2.setForeground(new java.awt.Color(231, 76, 60));
+            jLabel2.setText("Failed to load report data.");
+            GeneratedContent.setVisible(true);
+            jTextArea1.setText("");
+            return;
+        }
+
+        ReportService reportService = new ReportService();
+        String generatedReport;
+        if ("CSV".equals(format)) {
+            generatedReport = reportService.generateCsvReport(reportData);
+        } else if ("PDF".equals(format) || "PDF".equalsIgnoreCase(format)) {
+            generatedReport = reportService.exportReport(reportData);
+            jLabel2.setForeground(new java.awt.Color(245, 158, 11));
+            jLabel2.setText("PDF export is not implemented. Showing exported text report.");
+            jTextArea1.setText(generatedReport);
+            GeneratedContent.setVisible(true);
+            return;
+        } else {
+            generatedReport = reportService.generateTextReport(reportData);
+        }
+
+        jLabel2.setForeground(new java.awt.Color(34, 197, 94));
+        jLabel2.setText("Report Generated Successfully!");
+        jTextArea1.setText(generatedReport);
+        GeneratedContent.setVisible(true);
     }//GEN-LAST:event_GenerateBTNActionPerformed
 
     private void GenerateBTNMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_GenerateBTNMouseClicked
         GeneratedContent.setVisible(true);
     }//GEN-LAST:event_GenerateBTNMouseClicked
+
+    private String buildEventsReportData() throws SQLException {
+        EventDB eventDB = new EventDB(Session.db);
+        ResultSet rs = eventDB.getAllEvents();
+        if (rs == null) {
+            return "No event data available.";
+        }
+
+        StringBuilder data = new StringBuilder();
+        data.append("ID\tType\tTimestamp\tDescription\tShipment ID\tWarehouse ID")
+            .append(System.lineSeparator());
+
+        int count = 0;
+        while (rs.next() && count < 200) {
+            data.append(rs.getInt("id")).append('\t')
+                .append(safeValue(rs.getString("event_type"))).append('\t')
+                .append(safeValue(rs.getString("timestamp"))).append('\t')
+                .append(safeValue(rs.getString("description"))).append('\t')
+                .append(safeValue(rs.getString("shipment_id"))).append('\t')
+                .append(safeValue(rs.getString("warehouse_id")))
+                .append(System.lineSeparator());
+            count++;
+        }
+        rs.close();
+
+        if (count == 0) {
+            return "No events found.";
+        }
+        return data.toString();
+    }
+
+    private String safeValue(String value) {
+        return value == null ? "-" : value.replace("\r", " ").replace("\n", " ").trim();
+    }
 
                                         
 

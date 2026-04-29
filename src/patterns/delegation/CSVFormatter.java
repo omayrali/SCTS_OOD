@@ -1,24 +1,48 @@
 
 package patterns.delegation;
 
-
 public class CSVFormatter implements ReportFormatter {
 
     @Override
     public String format(String data) {
-        String safe = data == null ? "" : data;
+        if (data == null || data.trim().isEmpty()) {
+            return "report_data\nNo data available";
+        }
 
-        // Keep single-class CSV behavior simple but safer:
-        // normalize line endings, then convert lines to comma-separated values
-        safe = safe.replace("\r\n", "\n").replace("\r", "\n");
+        String[] lines = data.replace("\r\n", "\n").replace('\r', '\n').split("\n");
+        if (lines.length == 0) {
+            return "report_data\nNo data available";
+        }
 
-        // Escape quotes first
+        StringBuilder csv = new StringBuilder();
+        boolean hasTabularRows = lines[0].contains("\t");
+
+        if (!hasTabularRows) {
+            csv.append("report_data").append('\n');
+            for (String line : lines) {
+                csv.append(escapeCsv(line)).append('\n');
+            }
+            return csv.toString();
+        }
+
+        for (String line : lines) {
+            String[] cells = line.split("\t", -1);
+            for (int i = 0; i < cells.length; i++) {
+                csv.append(escapeCsv(cells[i]));
+                if (i < cells.length - 1) {
+                    csv.append(',');
+                }
+            }
+            csv.append('\n');
+        }
+
+        return csv.toString();
+    }
+
+    private String escapeCsv(String value) {
+        String safe = value == null ? "" : value;
+        boolean mustQuote = safe.contains(",") || safe.contains("\"") || safe.contains("\n");
         safe = safe.replace("\"", "\"\"");
-
-        // If original text has commas/newlines/quotes, wrap in quotes
-        boolean needsQuotes = safe.contains(",") || safe.contains("\n") || safe.contains("\"");
-        String csvValue = needsQuotes ? "\"" + safe.replace("\n", "\",\"") + "\"" : safe.replace("\n", ",");
-
-        return "report_data\n" + csvValue;
+        return mustQuote ? "\"" + safe + "\"" : safe;
     }
 }
