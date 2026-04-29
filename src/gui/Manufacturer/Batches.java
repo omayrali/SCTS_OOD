@@ -597,6 +597,8 @@ public class Batches extends javax.swing.JFrame {
         String description = "Produced batch #" + newBatchId + " of " + quantity + " units of good " + goodName + " (ID " + goodId + ")";
         eventService.createProductionEvent(timestamp, description, new Batch(newBatchId));
 
+        new database.AuditLogDB(Session.db).addLog(Session.userId, "CREATE_BATCH", "Batch #" + newBatchId + " (good ID " + goodId + ", qty " + quantity + ")");
+
         javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) CreatedBatchDataTable.getModel();
         model.setRowCount(0);
         model.addRow(new Object[]{newBatchId, dateStr, quantity, enums.BatchStatus.PENDING});

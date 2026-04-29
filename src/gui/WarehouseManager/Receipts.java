@@ -379,6 +379,7 @@ public class Receipts extends javax.swing.JFrame {
 
         EventDB eventDB = new EventDB(main.Session.db);
         eventDB.addEvent(event, main.Session.userId, goodId, shipmentId, null, null, warehouseId, null);
+        new database.AuditLogDB(main.Session.db).addLog(main.Session.userId, "RECEIVE_SHIPMENT", "Shipment #" + shipmentId);
 
         JOptionPane.showMessageDialog(this, "Receipt recorded successfully.");
         clearForm();

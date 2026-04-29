@@ -623,6 +623,7 @@ public class Dashboard extends javax.swing.JFrame {
         new database.ShipmentDB(Session.db).deleteShipmentsByShipper(userId);
         new database.OrderDB(Session.db).deleteOrdersByRetailer(userId);
         userDB.deleteUser(userId);
+        new database.AuditLogDB(Session.db).addLog(Session.userId, "DELETE_USER", "Deleted user ID " + userId);
         UserIdField.setText("");
         loadUserTable();
         loadStats();

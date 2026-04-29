@@ -647,6 +647,7 @@ public class Users extends javax.swing.JFrame {
                 dbRole = "Retailer";
             }
             userDB.addUser(u, dbRole);
+            new database.AuditLogDB(Session.db).addLog(Session.userId, "CREATE_USER", "Created " + dbRole + " (" + email + ")");
 
             javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) NewUserDataTable.getModel();
             model.setRowCount(0);

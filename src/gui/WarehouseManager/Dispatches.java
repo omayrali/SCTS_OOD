@@ -419,6 +419,7 @@ private void clearForm() {
         );
 
     new database.EventDB(main.Session.db).addEvent(event, main.Session.userId, goodId, shipmentId, null, null, warehouseId, null);
+    new database.AuditLogDB(main.Session.db).addLog(main.Session.userId, "DISPATCH_SHIPMENT", "Shipment #" + shipmentId);
 
     JOptionPane.showMessageDialog(this, "Dispatch recorded successfully.");
     clearForm();

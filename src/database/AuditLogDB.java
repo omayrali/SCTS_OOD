@@ -25,6 +25,12 @@ public class AuditLogDB {
         }
     }
 
+    public void addLog(int userId, String action, String details) {
+        AuditLog log = new AuditLog(0, userId, action);
+        log.setDetails(details);
+        addLog(log);
+    }
+
     public void deleteLog(int logId) {
         try {
             Statement stmt = conn.createStatement();

@@ -266,6 +266,7 @@ public class LoginForm extends javax.swing.JFrame {
                     Session.userId = rs.getInt("id");
                     Session.role = rs.getString("role");
                     Session.name = rs.getString("name");
+                    new database.AuditLogDB(Session.db).addLog(Session.userId, "LOGIN", Session.role + " logged in");
 
                     switch (Session.role) {
                         case "Manufacturer":

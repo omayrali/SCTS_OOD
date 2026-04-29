@@ -689,6 +689,7 @@ public class ManageShipment extends javax.swing.JFrame {
 
         Shipment shipment = new Shipment(shipmentDate, deliveryDate, ShipmentState.IN_TRANSIT, new Shipper(), strategy);
         new ShipmentDB(Session.db).addShipment(shipment, shipperId);
+        new database.AuditLogDB(Session.db).addLog(Session.userId, "CREATE_SHIPMENT", "Shipper ID " + shipperId + " via " + strategy.getClass().getSimpleName());
 
         int newShipmentId = 0;
         try {
@@ -771,6 +772,7 @@ public class ManageShipment extends javax.swing.JFrame {
         }
 
         new ShipmentDB(Session.db).updateShipmentState(shipmentId, dbState);
+        new database.AuditLogDB(Session.db).addLog(Session.userId, "UPDATE_SHIPMENT_STATE", "Shipment #" + shipmentId + " -> " + dbState);
 
         if ("DELIVERED".equals(dbState)) {
             String timestamp = java.time.LocalDateTime.now().toString();

@@ -651,6 +651,7 @@ public class PlaceOrder extends javax.swing.JFrame {
             new Retailer()
         );
         new OrderDB(Session.db).addOrder(order, Session.userId);
+        new database.AuditLogDB(Session.db).addLog(Session.userId, "PLACE_ORDER", "Retailer placed an order");
         int newOrderId = 0;
         try {
             ResultSet orderRs = new OrderDB(Session.db).getOrdersByRetailer(Session.userId);
