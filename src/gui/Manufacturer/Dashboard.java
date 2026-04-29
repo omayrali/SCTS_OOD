@@ -107,6 +107,7 @@ public class Dashboard extends javax.swing.JFrame {
         DashboardNavButton = new javax.swing.JLabel();
         NavButton1 = new javax.swing.JLabel();
         NavButton2 = new javax.swing.JLabel();
+        NavButton3 = new javax.swing.JLabel();
         jSeparator2 = new javax.swing.JSeparator();
         LogoutButton = new javax.swing.JLabel();
         MainContent = new javax.swing.JPanel();
@@ -212,6 +213,25 @@ public class Dashboard extends javax.swing.JFrame {
             }
         });
 
+        NavButton3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        NavButton3.setForeground(new java.awt.Color(226, 226, 226));
+        NavButton3.setText("Goods Catalog");
+        NavButton3.setBackground(new java.awt.Color(34, 151, 206));
+        NavButton3.setOpaque(true);
+        NavButton3.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        NavButton3.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
+        NavButton3.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                NavButton3MouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                NavButton3MouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                NavButton3MouseExited(evt);
+            }
+        });
+
         jSeparator2.setBackground(new java.awt.Color(255, 255, 255));
         jSeparator2.setForeground(new java.awt.Color(255, 255, 255));
 
@@ -241,6 +261,7 @@ public class Dashboard extends javax.swing.JFrame {
             .addComponent(NavButton2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 181, Short.MAX_VALUE)
             .addComponent(jSeparator2)
             .addComponent(LogoutButton, javax.swing.GroupLayout.DEFAULT_SIZE, 181, Short.MAX_VALUE)
+            .addComponent(NavButton3, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 181, Short.MAX_VALUE)
         );
         MainNavLayout.setVerticalGroup(
             MainNavLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -251,6 +272,8 @@ public class Dashboard extends javax.swing.JFrame {
                 .addComponent(NavButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, 0)
                 .addComponent(NavButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0)
+                .addComponent(NavButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jSeparator2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -337,7 +360,7 @@ public class Dashboard extends javax.swing.JFrame {
                 .addComponent(Stat1Label)
                 .addGap(18, 18, 18)
                 .addComponent(Stat1Number, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(8, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         Stat2.setBackground(new java.awt.Color(34, 151, 206));
@@ -569,6 +592,19 @@ public class Dashboard extends javax.swing.JFrame {
         LogoutButton.setForeground(new java.awt.Color(226, 226, 226));
     }//GEN-LAST:event_LogoutButtonMouseExited
 
+    private void NavButton3MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_NavButton3MouseClicked
+        new Goods().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_NavButton3MouseClicked
+
+    private void NavButton3MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_NavButton3MouseEntered
+        NavButton3.setBackground(new java.awt.Color(30, 138, 190));
+    }//GEN-LAST:event_NavButton3MouseEntered
+
+    private void NavButton3MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_NavButton3MouseExited
+        NavButton3.setBackground(new java.awt.Color(34, 151, 206));
+    }//GEN-LAST:event_NavButton3MouseExited
+
     /**
      * @param args the command line arguments
      */
@@ -603,6 +639,7 @@ public class Dashboard extends javax.swing.JFrame {
     private javax.swing.JPanel MainNav;
     private javax.swing.JLabel NavButton1;
     private javax.swing.JLabel NavButton2;
+    private javax.swing.JLabel NavButton3;
     private javax.swing.JLabel PageTitle;
     private javax.swing.JPanel QuickStats;
     private javax.swing.JPanel RecentData;
