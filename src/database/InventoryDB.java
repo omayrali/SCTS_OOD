@@ -97,6 +97,27 @@ public class InventoryDB {
         return null;
     }
 
+    public boolean existsInventoryItem(int itemId) {
+        try {
+            Statement stmt = conn.createStatement();
+            ResultSet rs = stmt.executeQuery("SELECT id FROM inventory_item WHERE id = " + itemId);
+            return rs.next();
+        } catch (Exception e) {
+            System.err.println("DATABASE QUERY ERROR: " + e.toString());
+        }
+        return false;
+    }
+
+    public ResultSet getAllInventoryItems() {
+        try {
+            Statement stmt = conn.createStatement();
+            return stmt.executeQuery("SELECT * FROM inventory_item ORDER BY id DESC");
+        } catch (Exception e) {
+            System.err.println("DATABASE QUERY ERROR: " + e.toString());
+        }
+        return null;
+    }
+
     public ResultSet getItemByGoodId(int goodId) {
         try {
             Statement stmt = conn.createStatement();

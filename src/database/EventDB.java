@@ -72,4 +72,41 @@ public class EventDB {
         }
         return null;
     }
+
+    public ResultSet getEventsByType(String eventType) {
+        try {
+            Statement stmt = conn.createStatement();
+            return stmt.executeQuery("SELECT * FROM supply_chain_event WHERE event_type = '" + eventType
+                    + "' ORDER BY id DESC");
+        } catch (Exception e) {
+            System.err.println("DATABASE QUERY ERROR: " + e.toString());
+        }
+        return null;
+    }
+
+    public ResultSet getRecentWarehouseEvents(int limit) {
+        try {
+            Statement stmt = conn.createStatement();
+            return stmt.executeQuery("SELECT id, event_type, timestamp, description, shipment_id, warehouse_id "
+                    + "FROM supply_chain_event WHERE event_type IN ('GoodsReceipt', 'Dispatch', 'Storage') "
+                    + "ORDER BY id DESC LIMIT " + limit);
+        } catch (Exception e) {
+            System.err.println("DATABASE QUERY ERROR: " + e.toString());
+        }
+        return null;
+    }
+
+    public int getEventCountByType(String eventType) {
+        try {
+            Statement stmt = conn.createStatement();
+            ResultSet rs = stmt.executeQuery("SELECT COUNT(*) AS total FROM supply_chain_event WHERE event_type = '"
+                    + eventType + "'");
+            if (rs.next()) {
+                return rs.getInt("total");
+            }
+        } catch (Exception e) {
+            System.err.println("DATABASE QUERY ERROR: " + e.toString());
+        }
+        return 0;
+    }
 }

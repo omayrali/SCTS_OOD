@@ -3,6 +3,17 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package gui.WarehouseManager;
+import database.EventDB;
+import database.InventoryDB;
+import entities.Warehouse;
+import enums.InventoryLevel;
+import java.sql.ResultSet;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+import patterns.readOnlyInterface.StorageEvent;
+import services.InventoryService;
 
 /**
  *
@@ -17,8 +28,88 @@ public class Storage extends javax.swing.JFrame {
      */
     public Storage() {
         initComponents();
+        setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
+        setTitle("Storage - Warehouse Manager");
+        if (main.Session.name != null && !main.Session.name.isEmpty()) {
+            UserName.setText(main.Session.name);
+        }
+        jLabel1.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                new gui.WarehouseManager.Dashboard().setVisible(true);
+                dispose();
+            }
+        });
+        loadStorageData();
     }
 
+    private void loadStorageData() {
+        DefaultTableModel model = (DefaultTableModel) StorageTable.getModel();
+        model.setColumnIdentifiers(new Object[]{"Item ID", "Inventory ID", "Good ID", "Quantity", "Level"});
+        model.setRowCount(0);
+
+        InventoryDB inventoryDB = new InventoryDB(main.Session.db);
+        try (ResultSet rs = inventoryDB.getAllInventoryItems()) {
+            if (rs == null) {
+                return;
+            }
+            while (rs.next()) {
+                model.addRow(new Object[]{
+                    rs.getInt("id"),
+                    rs.getInt("inventory_id"),
+                    rs.getObject("good_id"),
+                    rs.getInt("quantity"),
+                    rs.getString("inventory_level")
+                });
+            }
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Failed to load storage data.");
+        }
+    }
+
+    private InventoryLevel calculateInventoryLevel(int quantity) {
+        if (quantity < 30) {
+            return InventoryLevel.LOW;
+        }
+        if (quantity < 70) {
+            return InventoryLevel.INTERMEDIATE;
+        }
+        return InventoryLevel.HIGH;
+    }
+
+    private Integer parseRequiredInt(String value, String fieldName) {
+        try {
+            return Integer.parseInt(value.trim());
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, fieldName + " must be a valid integer.");
+            return null;
+        }
+    }
+
+    private Integer parseOptionalInt(String value, String fieldName) {
+        String v = value.trim();
+        if (v.isEmpty()) {
+            return null;
+        }
+        try {
+            return Integer.parseInt(v);
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, fieldName + " must be a valid integer.");
+            return null;
+        }
+    }
+
+    private String nowTimestamp() {
+        return LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+    }
+
+    private void clearForm() {
+        FieldItemID.setText("");
+        FieldQuantity.setText("");
+        FieldWarehouseId.setText("");
+        FieldGoodId.setText("");
+        FieldDescription.setText("");
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -28,21 +119,361 @@ public class Storage extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        Sidebar = new javax.swing.JPanel();
+        UserRole = new javax.swing.JLabel();
+        UserName = new javax.swing.JLabel();
+        jSeparator1 = new javax.swing.JSeparator();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
+        jSeparator2 = new javax.swing.JSeparator();
+        jPanel1 = new javax.swing.JPanel();
+        PageTitle = new javax.swing.JLabel();
+        SystemTitle = new javax.swing.JLabel();
+        FormPanel = new javax.swing.JPanel();
+        jLabel5 = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
+        FieldItemID = new javax.swing.JTextField();
+        FieldGoodId = new javax.swing.JTextField();
+        jLabel8 = new javax.swing.JLabel();
+        FieldQuantity = new javax.swing.JTextField();
+        jLabel9 = new javax.swing.JLabel();
+        FieldDescription = new javax.swing.JTextField();
+        UpdateStorageButton = new javax.swing.JButton();
+        jLabel10 = new javax.swing.JLabel();
+        FieldWarehouseId = new javax.swing.JTextField();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        StorageTable = new javax.swing.JTable();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Storage");
+
+        Sidebar.setBackground(new java.awt.Color(34, 151, 206));
+
+        UserRole.setForeground(new java.awt.Color(226, 226, 226));
+        UserRole.setText("Warehouse Manager");
+
+        UserName.setForeground(new java.awt.Color(226, 226, 226));
+        UserName.setText("Welcome Back");
+
+        jLabel1.setForeground(new java.awt.Color(226, 226, 226));
+        jLabel1.setText("Dashboard ");
+
+        jLabel2.setBackground(new java.awt.Color(34, 151, 206));
+        jLabel2.setForeground(new java.awt.Color(226, 226, 226));
+        jLabel2.setText("Receipts");
+        jLabel2.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jLabel2MouseClicked(evt);
+            }
+        });
+
+        jLabel3.setBackground(new java.awt.Color(34, 151, 206));
+        jLabel3.setForeground(new java.awt.Color(30, 138, 190));
+        jLabel3.setText("Dispatches");
+        jLabel3.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jLabel3MouseClicked(evt);
+            }
+        });
+
+        jLabel4.setBackground(new java.awt.Color(34, 151, 206));
+        jLabel4.setForeground(new java.awt.Color(226, 226, 226));
+        jLabel4.setText("Log out");
+        jLabel4.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jLabel4MouseClicked(evt);
+            }
+        });
+
+        jLabel6.setBackground(new java.awt.Color(34, 151, 206));
+        jLabel6.setForeground(new java.awt.Color(226, 226, 226));
+        jLabel6.setText("Storage");
+        jLabel6.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jLabel6NavStorageMouseClicked(evt);
+            }
+        });
+
+        javax.swing.GroupLayout SidebarLayout = new javax.swing.GroupLayout(Sidebar);
+        Sidebar.setLayout(SidebarLayout);
+        SidebarLayout.setHorizontalGroup(
+            SidebarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jSeparator1)
+            .addGroup(SidebarLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(SidebarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(UserRole)
+                    .addComponent(UserName)
+                    .addComponent(jLabel1)
+                    .addComponent(jLabel2)
+                    .addComponent(jLabel3)
+                    .addComponent(jLabel6)
+                    .addGroup(SidebarLayout.createSequentialGroup()
+                        .addGap(9, 9, 9)
+                        .addComponent(jLabel4)))
+                .addContainerGap(12, Short.MAX_VALUE))
+            .addComponent(jSeparator2, javax.swing.GroupLayout.Alignment.TRAILING)
+        );
+        SidebarLayout.setVerticalGroup(
+            SidebarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(SidebarLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(UserRole)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(UserName)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel2)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel6)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel3)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jSeparator2, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel4)
+                .addContainerGap())
+        );
+
+        PageTitle.setText("Storage");
+
+        SystemTitle.setText("Supply Chain Tracking System");
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(PageTitle)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 297, Short.MAX_VALUE)
+                .addComponent(SystemTitle)
+                .addContainerGap())
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(SystemTitle, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(PageTitle, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(38, Short.MAX_VALUE))
+        );
+
+        jLabel5.setText("Item ID");
+
+        jLabel7.setText("Good ID");
+
+        FieldGoodId.addActionListener(this::FieldGoodIdActionPerformed);
+
+        jLabel8.setText("Quantity");
+
+        FieldQuantity.addActionListener(this::FieldQuantityActionPerformed);
+
+        jLabel9.setText("Description ");
+
+        UpdateStorageButton.setText("Update Storage");
+        UpdateStorageButton.addActionListener(this::UpdateStorageButtonActionPerformed);
+
+        jLabel10.setText("Warehouse ID");
+
+        javax.swing.GroupLayout FormPanelLayout = new javax.swing.GroupLayout(FormPanel);
+        FormPanel.setLayout(FormPanelLayout);
+        FormPanelLayout.setHorizontalGroup(
+            FormPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(FormPanelLayout.createSequentialGroup()
+                .addGap(170, 170, 170)
+                .addComponent(UpdateStorageButton)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(FormPanelLayout.createSequentialGroup()
+                .addGap(32, 32, 32)
+                .addGroup(FormPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(FormPanelLayout.createSequentialGroup()
+                        .addComponent(jLabel10)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(FieldWarehouseId, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(FormPanelLayout.createSequentialGroup()
+                        .addGroup(FormPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel5)
+                            .addComponent(jLabel7))
+                        .addGroup(FormPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(FormPanelLayout.createSequentialGroup()
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(FieldItemID, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(104, 104, 104))
+                            .addGroup(FormPanelLayout.createSequentialGroup()
+                                .addGap(36, 36, 36)
+                                .addComponent(FieldGoodId, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                        .addGroup(FormPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel8)
+                            .addComponent(jLabel9))
+                        .addGap(18, 18, 18)
+                        .addGroup(FormPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(FieldQuantity, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(FieldDescription, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(69, 69, 69))))
+        );
+        FormPanelLayout.setVerticalGroup(
+            FormPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(FormPanelLayout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addGroup(FormPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel5)
+                    .addComponent(FieldItemID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel8)
+                    .addComponent(FieldQuantity, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(FormPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel7)
+                    .addComponent(FieldGoodId, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel9)
+                    .addComponent(FieldDescription, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(FormPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel10)
+                    .addComponent(FieldWarehouseId, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 17, Short.MAX_VALUE)
+                .addComponent(UpdateStorageButton)
+                .addContainerGap())
+        );
+
+        StorageTable.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane1.setViewportView(StorageTable);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(Sidebar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(FormPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jScrollPane1))
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addComponent(Sidebar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(FormPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 207, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 43, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jLabel2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel2MouseClicked
+        // TODO add your handling code here:
+        new gui.WarehouseManager.Receipts().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_jLabel2MouseClicked
+
+    private void jLabel3MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel3MouseClicked
+        // TODO add your handling code here:
+        new gui.WarehouseManager.Dispatches().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_jLabel3MouseClicked
+
+    private void jLabel4MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel4MouseClicked
+        // TODO add your handling code here:
+        main.Session.userId = -1;
+        main.Session.name = null;
+        main.Session.role = null;
+
+        new gui.LoginForm().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_jLabel4MouseClicked
+
+    private void jLabel6NavStorageMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel6NavStorageMouseClicked
+        // TODO add your handling code here:
+        new gui.WarehouseManager.Storage().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_jLabel6NavStorageMouseClicked
+
+    private void FieldGoodIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_FieldGoodIdActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_FieldGoodIdActionPerformed
+
+    private void FieldQuantityActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_FieldQuantityActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_FieldQuantityActionPerformed
+
+    private void UpdateStorageButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UpdateStorageButtonActionPerformed
+        Integer itemId = parseRequiredInt(FieldItemID.getText(), "Item ID");
+        Integer quantity = parseRequiredInt(FieldQuantity.getText(), "Quantity");
+        Integer warehouseId = parseRequiredInt(FieldWarehouseId.getText(), "Warehouse ID");
+        if (itemId == null || quantity == null || warehouseId == null) {
+            return;
+        }
+
+        if (quantity < 0) {
+            JOptionPane.showMessageDialog(this, "Quantity cannot be negative.");
+            return;
+        }
+
+        InventoryDB inventoryDB = new InventoryDB(main.Session.db);
+        if (!inventoryDB.existsInventoryItem(itemId)) {
+            JOptionPane.showMessageDialog(this, "Item ID not found.");
+            return;
+        }
+
+        Integer goodId = parseOptionalInt(FieldGoodId.getText(), "Good ID");
+        if (goodId == null && !FieldGoodId.getText().trim().isEmpty()) {
+            return;
+        }
+
+        InventoryLevel level = calculateInventoryLevel(quantity);
+        inventoryDB.updateInventoryItem(itemId, quantity, level.name());
+
+        if (goodId != null) {
+            new InventoryService().checkLowStock(goodId, quantity);
+        }
+
+        String description = FieldDescription.getText().trim();
+        if (description.isEmpty()) {
+            description = "Storage update for item " + itemId;
+        }
+
+        StorageEvent event = new StorageEvent(
+                0,
+                nowTimestamp(),
+                description,
+                main.Session.userId,
+                new Warehouse(warehouseId, "")
+        );
+
+        new EventDB(main.Session.db).addEvent(
+                event, main.Session.userId, goodId, null, null, null, warehouseId, null
+        );
+
+        JOptionPane.showMessageDialog(this, "Storage updated successfully.");
+        clearForm();
+        loadStorageData();
+    }//GEN-LAST:event_UpdateStorageButtonActionPerformed
 
     /**
      * @param args the command line arguments
@@ -70,5 +501,32 @@ public class Storage extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JTextField FieldDescription;
+    private javax.swing.JTextField FieldGoodId;
+    private javax.swing.JTextField FieldItemID;
+    private javax.swing.JTextField FieldQuantity;
+    private javax.swing.JTextField FieldWarehouseId;
+    private javax.swing.JPanel FormPanel;
+    private javax.swing.JLabel PageTitle;
+    private javax.swing.JPanel Sidebar;
+    private javax.swing.JTable StorageTable;
+    private javax.swing.JLabel SystemTitle;
+    private javax.swing.JButton UpdateStorageButton;
+    private javax.swing.JLabel UserName;
+    private javax.swing.JLabel UserRole;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JSeparator jSeparator1;
+    private javax.swing.JSeparator jSeparator2;
     // End of variables declaration//GEN-END:variables
 }
