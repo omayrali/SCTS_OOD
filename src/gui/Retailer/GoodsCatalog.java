@@ -14,7 +14,7 @@ import main.Session;
  * @author omarhashad
  */
 public class GoodsCatalog extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(GoodsCatalog.class.getName());
 
     /**
@@ -22,35 +22,34 @@ public class GoodsCatalog extends javax.swing.JFrame {
      */
     public GoodsCatalog() {
         initComponents();
-          setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
+        setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
         setTitle("Raw Materials - Retailer Goods Catalog");
-        
+
         if (Session.name != null && !(Session.name.isEmpty())) {
             UserName.setText(Session.name);
         }
         loadGoodsCatalogTable();
     }
-    
-    private void loadGoodsCatalogTable(){
-    javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) Table.getModel();
-    model.setRowCount(0);
-    
-    GoodDB goodDB = new GoodDB(Session.db);
-    ResultSet rs =goodDB.getAllGoods();
-    
-    try{
-        while(rs != null && rs.next()){
-            model.addRow(new Object[]{
-                rs.getInt("id"),
-                rs.getString("name"),
-                rs.getFloat("price")
-            });
+
+    private void loadGoodsCatalogTable() {
+        javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) Table.getModel();
+        model.setRowCount(0);
+
+        GoodDB goodDB = new GoodDB(Session.db);
+        ResultSet rs = goodDB.getAllGoods();
+
+        try {
+            while (rs != null && rs.next()) {
+                model.addRow(new Object[]{
+                    rs.getInt("id"),
+                    rs.getString("name"),
+                    rs.getFloat("price")
+                });
+            }
+
+        } catch (Exception e) {
+            System.err.println(e.toString());
         }
-        
-        
-    }catch(Exception e){
-        System.err.println(e.toString());
-    }
 
     }
 
@@ -384,8 +383,6 @@ public class GoodsCatalog extends javax.swing.JFrame {
     private void DashboardNavButtonMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_DashboardNavButtonMouseClicked
         new Dashboard().setVisible(true);
         this.dispose();    }//GEN-LAST:event_DashboardNavButtonMouseClicked
-
-  
 
     /**
      * @param args the command line arguments

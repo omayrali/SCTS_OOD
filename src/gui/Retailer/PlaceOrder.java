@@ -9,7 +9,7 @@ import main.Session;
 
 /**
  *
- * @author omarhashad
+ * @author Omayr
  */
 public class PlaceOrder extends javax.swing.JFrame {
     
@@ -20,9 +20,9 @@ public class PlaceOrder extends javax.swing.JFrame {
      */
     public PlaceOrder() {
         initComponents();
-         setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
-        setTitle("Raw Materials - Retailer Goods Catalog");
-        
+        setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
+        setTitle("Place Order - Retailer");
+
         if (Session.name != null && !(Session.name.isEmpty())) {
             UserName.setText(Session.name);
         }
@@ -37,22 +37,6 @@ public class PlaceOrder extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        Data = new javax.swing.JPanel();
-        DataEntry = new javax.swing.JPanel();
-        DataField1 = new javax.swing.JPanel();
-        Field1Label = new javax.swing.JLabel();
-        Field1 = new javax.swing.JTextField();
-        DataField4 = new javax.swing.JPanel();
-        Field1Label3 = new javax.swing.JLabel();
-        Field4 = new javax.swing.JTextField();
-        DataField5 = new javax.swing.JPanel();
-        Field1Label4 = new javax.swing.JLabel();
-        Field5 = new javax.swing.JTextField();
-        CreationButton = new javax.swing.JButton();
-        CreatedData = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
-        CreatedTable = new javax.swing.JScrollPane();
-        NewRecord = new javax.swing.JTable();
         Sidebar = new javax.swing.JPanel();
         UserInfo = new javax.swing.JPanel();
         UserRole = new javax.swing.JLabel();
@@ -68,6 +52,10 @@ public class PlaceOrder extends javax.swing.JFrame {
         PageTitle = new javax.swing.JLabel();
         SystemTitle = new javax.swing.JLabel();
         MainSection = new javax.swing.JPanel();
+        GoodsAdded = new javax.swing.JPanel();
+        jLabel2 = new javax.swing.JLabel();
+        GoodsAddedLabel = new javax.swing.JScrollPane();
+        GoodsAddedTable = new javax.swing.JTable();
         PlaceOrderForm = new javax.swing.JPanel();
         DataField2 = new javax.swing.JPanel();
         Field1Label1 = new javax.swing.JLabel();
@@ -75,194 +63,12 @@ public class PlaceOrder extends javax.swing.JFrame {
         DataField6 = new javax.swing.JPanel();
         Field1Label5 = new javax.swing.JLabel();
         Field6 = new javax.swing.JTextField();
-        CreateOrderBTN = new javax.swing.JButton();
-        CreatedOrder = new javax.swing.JPanel();
-        jLabel2 = new javax.swing.JLabel();
-        CreatedTable1 = new javax.swing.JScrollPane();
-        NewRecord1 = new javax.swing.JTable();
-
-        Data.setBackground(new java.awt.Color(226, 226, 226));
-
-        Field1Label.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        Field1Label.setText("Production Date");
-
-        Field1.addActionListener(this::Field1ActionPerformed);
-
-        javax.swing.GroupLayout DataField1Layout = new javax.swing.GroupLayout(DataField1);
-        DataField1.setLayout(DataField1Layout);
-        DataField1Layout.setHorizontalGroup(
-            DataField1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(DataField1Layout.createSequentialGroup()
-                .addGap(14, 14, 14)
-                .addComponent(Field1Label, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(Field1, javax.swing.GroupLayout.PREFERRED_SIZE, 424, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
-        );
-        DataField1Layout.setVerticalGroup(
-            DataField1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, DataField1Layout.createSequentialGroup()
-                .addContainerGap(20, Short.MAX_VALUE)
-                .addGroup(DataField1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(Field1Label)
-                    .addComponent(Field1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18))
-        );
-
-        Field1Label3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        Field1Label3.setText("Quantity Produced");
-
-        Field4.addActionListener(this::Field4ActionPerformed);
-
-        javax.swing.GroupLayout DataField4Layout = new javax.swing.GroupLayout(DataField4);
-        DataField4.setLayout(DataField4Layout);
-        DataField4Layout.setHorizontalGroup(
-            DataField4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(DataField4Layout.createSequentialGroup()
-                .addGap(14, 14, 14)
-                .addComponent(Field1Label3, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 26, Short.MAX_VALUE)
-                .addComponent(Field4, javax.swing.GroupLayout.PREFERRED_SIZE, 424, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
-        );
-        DataField4Layout.setVerticalGroup(
-            DataField4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, DataField4Layout.createSequentialGroup()
-                .addContainerGap(20, Short.MAX_VALUE)
-                .addGroup(DataField4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(Field1Label3)
-                    .addComponent(Field4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18))
-        );
-
-        Field1Label4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        Field1Label4.setText("Good Id");
-
-        Field5.addActionListener(this::Field5ActionPerformed);
-
-        javax.swing.GroupLayout DataField5Layout = new javax.swing.GroupLayout(DataField5);
-        DataField5.setLayout(DataField5Layout);
-        DataField5Layout.setHorizontalGroup(
-            DataField5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(DataField5Layout.createSequentialGroup()
-                .addGap(14, 14, 14)
-                .addComponent(Field1Label4, javax.swing.GroupLayout.DEFAULT_SIZE, 170, Short.MAX_VALUE)
-                .addGap(18, 18, 18)
-                .addComponent(Field5, javax.swing.GroupLayout.PREFERRED_SIZE, 424, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
-        );
-        DataField5Layout.setVerticalGroup(
-            DataField5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, DataField5Layout.createSequentialGroup()
-                .addContainerGap(20, Short.MAX_VALUE)
-                .addGroup(DataField5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(Field1Label4)
-                    .addComponent(Field5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18))
-        );
-
-        CreationButton.setBackground(new java.awt.Color(34, 151, 206));
-        CreationButton.setForeground(new java.awt.Color(226, 226, 226));
-        CreationButton.setText("Create Batch");
-        CreationButton.setBorder(null);
-        CreationButton.addActionListener(this::CreationButtonActionPerformed);
-
-        javax.swing.GroupLayout DataEntryLayout = new javax.swing.GroupLayout(DataEntry);
-        DataEntry.setLayout(DataEntryLayout);
-        DataEntryLayout.setHorizontalGroup(
-            DataEntryLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(DataEntryLayout.createSequentialGroup()
-                .addGroup(DataEntryLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(DataEntryLayout.createSequentialGroup()
-                        .addGap(18, 18, 18)
-                        .addGroup(DataEntryLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(DataField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(DataField4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(DataField5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(DataEntryLayout.createSequentialGroup()
-                        .addGap(24, 24, 24)
-                        .addComponent(CreationButton, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-        DataEntryLayout.setVerticalGroup(
-            DataEntryLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(DataEntryLayout.createSequentialGroup()
-                .addGap(21, 21, 21)
-                .addComponent(DataField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 20, Short.MAX_VALUE)
-                .addComponent(DataField4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 19, Short.MAX_VALUE)
-                .addComponent(DataField5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(CreationButton, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
-        );
-
-        CreatedData.setVisible(false);
-
-        jLabel1.setForeground(new java.awt.Color(34, 197, 94));
-        jLabel1.setText("Created Batch:");
-
-        NewRecord.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
-            },
-            new String [] {
-                "Batch Id", "Production Date", "Quantity Produced", "Status"
-            }
-        ) {
-            boolean[] canEdit = new boolean [] {
-                false, false, false, false
-            };
-
-            public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit [columnIndex];
-            }
-        });
-        NewRecord.getTableHeader().setReorderingAllowed(false);
-        CreatedTable.setViewportView(NewRecord);
-
-        javax.swing.GroupLayout CreatedDataLayout = new javax.swing.GroupLayout(CreatedData);
-        CreatedData.setLayout(CreatedDataLayout);
-        CreatedDataLayout.setHorizontalGroup(
-            CreatedDataLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(CreatedTable)
-            .addGroup(CreatedDataLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel1)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-        CreatedDataLayout.setVerticalGroup(
-            CreatedDataLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, CreatedDataLayout.createSequentialGroup()
-                .addComponent(jLabel1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 7, Short.MAX_VALUE)
-                .addComponent(CreatedTable, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
-        );
-
-        javax.swing.GroupLayout DataLayout = new javax.swing.GroupLayout(Data);
-        Data.setLayout(DataLayout);
-        DataLayout.setHorizontalGroup(
-            DataLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, DataLayout.createSequentialGroup()
-                .addGap(28, 28, 28)
-                .addGroup(DataLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(DataEntry, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(CreatedData, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(31, 31, 31))
-        );
-        DataLayout.setVerticalGroup(
-            DataLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, DataLayout.createSequentialGroup()
-                .addGap(50, 50, 50)
-                .addComponent(DataEntry, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(CreatedData, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(34, 34, 34))
-        );
+        AddGoodBTN1 = new javax.swing.JButton();
+        AddGoodBTN = new javax.swing.JButton();
+        CreatedOrder1 = new javax.swing.JPanel();
+        jLabel3 = new javax.swing.JLabel();
+        CreatedTable2 = new javax.swing.JScrollPane();
+        NewRecord2 = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -305,9 +111,6 @@ public class PlaceOrder extends javax.swing.JFrame {
         DashboardNavButton.setForeground(new java.awt.Color(226, 226, 226));
         DashboardNavButton.setText("Dashboard");
         DashboardNavButton.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
-        DashboardNavButton.setBackground(new java.awt.Color(34, 151, 206));
-        DashboardNavButton.setOpaque(true);
-        DashboardNavButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         DashboardNavButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         DashboardNavButton.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -324,9 +127,6 @@ public class PlaceOrder extends javax.swing.JFrame {
         PlaceOrderBTN.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         PlaceOrderBTN.setForeground(new java.awt.Color(226, 226, 226));
         PlaceOrderBTN.setText("Place Order");
-        PlaceOrderBTN.setBackground(new java.awt.Color(30, 138, 190));
-        PlaceOrderBTN.setOpaque(true);
-        PlaceOrderBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         PlaceOrderBTN.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
         PlaceOrderBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         PlaceOrderBTN.setBackground(new java.awt.Color(30, 138, 190));
@@ -336,9 +136,6 @@ public class PlaceOrder extends javax.swing.JFrame {
         GoodsCatalogBTN.setForeground(new java.awt.Color(226, 226, 226));
         GoodsCatalogBTN.setText("Goods Catalog");
         GoodsCatalogBTN.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
-        GoodsCatalogBTN.setBackground(new java.awt.Color(34, 151, 206));
-        GoodsCatalogBTN.setOpaque(true);
-        GoodsCatalogBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         GoodsCatalogBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         GoodsCatalogBTN.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -358,7 +155,6 @@ public class PlaceOrder extends javax.swing.JFrame {
         LogoutButton.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         LogoutButton.setForeground(new java.awt.Color(226, 226, 226));
         LogoutButton.setText("Logout");
-        LogoutButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         LogoutButton.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
         LogoutButton.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -413,7 +209,7 @@ public class PlaceOrder extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 4, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(MainNav, javax.swing.GroupLayout.DEFAULT_SIZE, 500, Short.MAX_VALUE))
+                .addComponent(MainNav, javax.swing.GroupLayout.DEFAULT_SIZE, 740, Short.MAX_VALUE))
         );
 
         PageTitle.setBackground(new java.awt.Color(0, 18, 11));
@@ -444,6 +240,48 @@ public class PlaceOrder extends javax.swing.JFrame {
         );
 
         MainSection.setBackground(new java.awt.Color(226, 226, 226));
+
+        jLabel2.setText("Goods Added");
+
+        GoodsAddedTable.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Order Id", "Good Name", "Quantity", "Price"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        GoodsAddedTable.getTableHeader().setReorderingAllowed(false);
+        GoodsAddedLabel.setViewportView(GoodsAddedTable);
+
+        javax.swing.GroupLayout GoodsAddedLayout = new javax.swing.GroupLayout(GoodsAdded);
+        GoodsAdded.setLayout(GoodsAddedLayout);
+        GoodsAddedLayout.setHorizontalGroup(
+            GoodsAddedLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(GoodsAddedLabel)
+            .addGroup(GoodsAddedLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel2)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        GoodsAddedLayout.setVerticalGroup(
+            GoodsAddedLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, GoodsAddedLayout.createSequentialGroup()
+                .addComponent(jLabel2)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(GoodsAddedLabel, javax.swing.GroupLayout.DEFAULT_SIZE, 101, Short.MAX_VALUE))
+        );
 
         Field1Label1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         Field1Label1.setText("Good ID");
@@ -497,27 +335,27 @@ public class PlaceOrder extends javax.swing.JFrame {
                 .addGap(18, 18, 18))
         );
 
-        CreateOrderBTN.setBackground(new java.awt.Color(34, 151, 206));
-        CreateOrderBTN.setForeground(new java.awt.Color(226, 226, 226));
-        CreateOrderBTN.setText("Place Order");
-        CreateOrderBTN.setBorder(null);
-        CreateOrderBTN.addActionListener(this::CreateOrderBTNActionPerformed);
+        AddGoodBTN1.setBackground(new java.awt.Color(34, 151, 206));
+        AddGoodBTN1.setForeground(new java.awt.Color(226, 226, 226));
+        AddGoodBTN1.setText("Add Good");
+        AddGoodBTN1.setBorder(null);
+        AddGoodBTN1.addActionListener(this::AddGoodBTN1ActionPerformed);
 
         javax.swing.GroupLayout PlaceOrderFormLayout = new javax.swing.GroupLayout(PlaceOrderForm);
         PlaceOrderForm.setLayout(PlaceOrderFormLayout);
         PlaceOrderFormLayout.setHorizontalGroup(
             PlaceOrderFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PlaceOrderFormLayout.createSequentialGroup()
+                .addGap(18, 18, 18)
                 .addGroup(PlaceOrderFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(PlaceOrderFormLayout.createSequentialGroup()
-                        .addGap(18, 18, 18)
-                        .addGroup(PlaceOrderFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(DataField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(DataField6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(PlaceOrderFormLayout.createSequentialGroup()
-                        .addGap(32, 32, 32)
-                        .addComponent(CreateOrderBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(164, Short.MAX_VALUE))
+                    .addComponent(DataField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(DataField6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(PlaceOrderFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(PlaceOrderFormLayout.createSequentialGroup()
+                    .addGap(42, 42, 42)
+                    .addComponent(AddGoodBTN1, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addContainerGap(664, Short.MAX_VALUE)))
         );
         PlaceOrderFormLayout.setVerticalGroup(
             PlaceOrderFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -526,17 +364,26 @@ public class PlaceOrder extends javax.swing.JFrame {
                 .addComponent(DataField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 29, Short.MAX_VALUE)
                 .addComponent(DataField6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(CreateOrderBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addGap(49, 49, 49))
+            .addGroup(PlaceOrderFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PlaceOrderFormLayout.createSequentialGroup()
+                    .addContainerGap(172, Short.MAX_VALUE)
+                    .addComponent(AddGoodBTN1, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(16, 16, 16)))
         );
 
-        CreatedOrder.setVisible(false);
+        AddGoodBTN.setBackground(new java.awt.Color(34, 151, 206));
+        AddGoodBTN.setForeground(new java.awt.Color(226, 226, 226));
+        AddGoodBTN.setText("Place Order");
+        AddGoodBTN.setBorder(null);
+        AddGoodBTN.addActionListener(this::AddGoodBTNActionPerformed);
 
-        jLabel2.setForeground(new java.awt.Color(34, 197, 94));
-        jLabel2.setText("Order Information:");
+        GoodsAdded.setVisible(false);
 
-        NewRecord1.setModel(new javax.swing.table.DefaultTableModel(
+        jLabel3.setForeground(new java.awt.Color(34, 197, 94));
+        jLabel3.setText("Order Information:");
+
+        NewRecord2.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -555,25 +402,25 @@ public class PlaceOrder extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        NewRecord1.getTableHeader().setReorderingAllowed(false);
-        CreatedTable1.setViewportView(NewRecord1);
+        NewRecord2.getTableHeader().setReorderingAllowed(false);
+        CreatedTable2.setViewportView(NewRecord2);
 
-        javax.swing.GroupLayout CreatedOrderLayout = new javax.swing.GroupLayout(CreatedOrder);
-        CreatedOrder.setLayout(CreatedOrderLayout);
-        CreatedOrderLayout.setHorizontalGroup(
-            CreatedOrderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(CreatedTable1)
-            .addGroup(CreatedOrderLayout.createSequentialGroup()
+        javax.swing.GroupLayout CreatedOrder1Layout = new javax.swing.GroupLayout(CreatedOrder1);
+        CreatedOrder1.setLayout(CreatedOrder1Layout);
+        CreatedOrder1Layout.setHorizontalGroup(
+            CreatedOrder1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(CreatedTable2)
+            .addGroup(CreatedOrder1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel2)
+                .addComponent(jLabel3)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
-        CreatedOrderLayout.setVerticalGroup(
-            CreatedOrderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, CreatedOrderLayout.createSequentialGroup()
-                .addComponent(jLabel2)
+        CreatedOrder1Layout.setVerticalGroup(
+            CreatedOrder1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, CreatedOrder1Layout.createSequentialGroup()
+                .addComponent(jLabel3)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 7, Short.MAX_VALUE)
-                .addComponent(CreatedTable1, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(CreatedTable2, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
         javax.swing.GroupLayout MainSectionLayout = new javax.swing.GroupLayout(MainSection);
@@ -583,8 +430,13 @@ public class PlaceOrder extends javax.swing.JFrame {
             .addGroup(MainSectionLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(MainSectionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(CreatedOrder, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(PlaceOrderForm, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(PlaceOrderForm, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(CreatedOrder1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(GoodsAdded, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(MainSectionLayout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(AddGoodBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
         MainSectionLayout.setVerticalGroup(
@@ -592,9 +444,13 @@ public class PlaceOrder extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, MainSectionLayout.createSequentialGroup()
                 .addGap(19, 19, 19)
                 .addComponent(PlaceOrderForm, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(25, 25, 25)
-                .addComponent(CreatedOrder, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, 0))
+                .addGap(46, 46, 46)
+                .addComponent(GoodsAdded, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(AddGoodBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(95, 95, 95)
+                .addComponent(CreatedOrder1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(67, 67, 67))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -619,6 +475,19 @@ public class PlaceOrder extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void DashboardNavButtonMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_DashboardNavButtonMouseClicked
+        new Dashboard().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_DashboardNavButtonMouseClicked
+
+    private void DashboardNavButtonMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_DashboardNavButtonMouseEntered
+        DashboardNavButton.setBackground(new java.awt.Color(30, 138, 190));
+    }//GEN-LAST:event_DashboardNavButtonMouseEntered
+
+    private void DashboardNavButtonMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_DashboardNavButtonMouseExited
+        DashboardNavButton.setBackground(new java.awt.Color(34, 151, 206));
+    }//GEN-LAST:event_DashboardNavButtonMouseExited
 
     private void GoodsCatalogBTNMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_GoodsCatalogBTNMouseClicked
         new GoodsCatalog().setVisible(true);
@@ -650,46 +519,21 @@ public class PlaceOrder extends javax.swing.JFrame {
         LogoutButton.setForeground(new java.awt.Color(226, 226, 226));
     }//GEN-LAST:event_LogoutButtonMouseExited
 
-    private void DashboardNavButtonMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_DashboardNavButtonMouseClicked
-        new Dashboard().setVisible(true);
-        this.dispose(); 
-    }//GEN-LAST:event_DashboardNavButtonMouseClicked
-
-    private void DashboardNavButtonMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_DashboardNavButtonMouseEntered
-        DashboardNavButton.setBackground(new java.awt.Color(30, 138, 190));
-    }//GEN-LAST:event_DashboardNavButtonMouseEntered
-
-    private void DashboardNavButtonMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_DashboardNavButtonMouseExited
-        DashboardNavButton.setBackground(new java.awt.Color(34, 151, 206));
-    }//GEN-LAST:event_DashboardNavButtonMouseExited
-
-    private void Field1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Field1ActionPerformed
+    private void Field2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Field2ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_Field1ActionPerformed
-
-    private void Field4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Field4ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_Field4ActionPerformed
-
-    private void Field5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Field5ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_Field5ActionPerformed
-
-    private void CreationButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CreationButtonActionPerformed
-        CreatedData.setVisible(true);
-    }//GEN-LAST:event_CreationButtonActionPerformed
-
-    private void CreateOrderBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CreateOrderBTNActionPerformed
-        CreatedOrder.setVisible(true);
-    }//GEN-LAST:event_CreateOrderBTNActionPerformed
+    }//GEN-LAST:event_Field2ActionPerformed
 
     private void Field6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Field6ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_Field6ActionPerformed
 
-    private void Field2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Field2ActionPerformed
+    private void AddGoodBTN1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddGoodBTN1ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_Field2ActionPerformed
+    }//GEN-LAST:event_AddGoodBTN1ActionPerformed
+
+    private void AddGoodBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddGoodBTNActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_AddGoodBTNActionPerformed
 
     /**
      * @param args the command line arguments
@@ -717,37 +561,26 @@ public class PlaceOrder extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton CreateOrderBTN;
-    private javax.swing.JPanel CreatedData;
-    private javax.swing.JPanel CreatedOrder;
-    private javax.swing.JScrollPane CreatedTable;
-    private javax.swing.JScrollPane CreatedTable1;
-    private javax.swing.JButton CreationButton;
+    private javax.swing.JButton AddGoodBTN;
+    private javax.swing.JButton AddGoodBTN1;
+    private javax.swing.JPanel CreatedOrder1;
+    private javax.swing.JScrollPane CreatedTable2;
     private javax.swing.JLabel DashboardNavButton;
-    private javax.swing.JPanel Data;
-    private javax.swing.JPanel DataEntry;
-    private javax.swing.JPanel DataField1;
     private javax.swing.JPanel DataField2;
-    private javax.swing.JPanel DataField4;
-    private javax.swing.JPanel DataField5;
     private javax.swing.JPanel DataField6;
-    private javax.swing.JTextField Field1;
-    private javax.swing.JLabel Field1Label;
     private javax.swing.JLabel Field1Label1;
-    private javax.swing.JLabel Field1Label3;
-    private javax.swing.JLabel Field1Label4;
     private javax.swing.JLabel Field1Label5;
     private javax.swing.JTextField Field2;
-    private javax.swing.JTextField Field4;
-    private javax.swing.JTextField Field5;
     private javax.swing.JTextField Field6;
+    private javax.swing.JPanel GoodsAdded;
+    private javax.swing.JScrollPane GoodsAddedLabel;
+    private javax.swing.JTable GoodsAddedTable;
     private javax.swing.JLabel GoodsCatalogBTN;
     private javax.swing.JPanel Header;
     private javax.swing.JLabel LogoutButton;
     private javax.swing.JPanel MainNav;
     private javax.swing.JPanel MainSection;
-    private javax.swing.JTable NewRecord;
-    private javax.swing.JTable NewRecord1;
+    private javax.swing.JTable NewRecord2;
     private javax.swing.JLabel PageTitle;
     private javax.swing.JLabel PlaceOrderBTN;
     private javax.swing.JPanel PlaceOrderForm;
@@ -756,8 +589,8 @@ public class PlaceOrder extends javax.swing.JFrame {
     private javax.swing.JPanel UserInfo;
     private javax.swing.JLabel UserName;
     private javax.swing.JLabel UserRole;
-    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator2;
     // End of variables declaration//GEN-END:variables
