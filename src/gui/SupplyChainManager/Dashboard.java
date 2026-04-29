@@ -4,7 +4,11 @@
  */
 package gui.SupplyChainManager;
 
+import database.NotificationDB;
+import database.ShipmentDB;
 import gui.LoginForm;
+import java.sql.ResultSet;
+import javax.swing.JOptionPane;
 import main.Session;
 
 /**
@@ -25,6 +29,66 @@ public class Dashboard extends javax.swing.JFrame {
 
         if (Session.name != null && !(Session.name.isEmpty())) {
             UserName.setText(Session.name);
+        }
+        loadStats();
+        loadShipmentTable();
+        loadNotifications();
+    }
+
+    private void loadNotifications() {
+        try {
+            NotificationDB ndb = new NotificationDB(Session.db);
+            ResultSet rs = ndb.getUnseenByUser(Session.userId);
+            StringBuilder msgs = new StringBuilder();
+            while (rs != null && rs.next()) {
+                msgs.append("• ").append(rs.getString("message")).append("\n");
+            }
+            if (msgs.length() > 0) {
+                ndb.markAllSeenForUser(Session.userId);
+                JOptionPane.showMessageDialog(null, msgs.toString(), "Notifications", JOptionPane.INFORMATION_MESSAGE);
+            }
+        } catch (Exception e) {
+            System.err.println("Notification load error: " + e.getMessage());
+        }
+    }
+
+    private void loadStats() {
+        int total = 0, inTransit = 0, delivered = 0;
+        try {
+            ResultSet rs = new ShipmentDB(Session.db).getAllShipments();
+            while (rs != null && rs.next()) {
+                total++;
+                String state = rs.getString("state");
+                if ("IN_TRANSIT".equals(state)) {
+                    inTransit++;
+                } else if ("DELIVERED".equals(state)) {
+                    delivered++;
+                }
+            }
+        } catch (Exception e) {
+            System.err.println(e.toString());
+        }
+        Stat1Number2.setText(String.valueOf(total));
+        Stat2Number2.setText(String.valueOf(inTransit));
+        Stat3Number2.setText(String.valueOf(delivered));
+    }
+
+    private void loadShipmentTable() {
+        javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) Table2.getModel();
+        model.setRowCount(0);
+        try {
+            ResultSet rs = new ShipmentDB(Session.db).getAllShipments();
+            while (rs != null && rs.next()) {
+                model.addRow(new Object[]{
+                    rs.getInt("id"),
+                    rs.getString("shipment_date"),
+                    rs.getString("state"),
+                    rs.getString("shipping_strategy"),
+                    rs.getInt("shipper_id")
+                });
+            }
+        } catch (Exception e) {
+            System.err.println(e.toString());
         }
     }
 

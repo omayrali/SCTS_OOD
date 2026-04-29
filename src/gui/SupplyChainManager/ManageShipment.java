@@ -4,8 +4,22 @@
  */
 package gui.SupplyChainManager;
 
+import database.ShipmentDB;
+import database.UserDB;
+import entities.Shipment;
+import entities.Shipper;
+import enums.ShipmentState;
 import gui.LoginForm;
+import java.sql.ResultSet;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+import javax.swing.JOptionPane;
 import main.Session;
+import patterns.readOnlyInterface.EventService;
+import patterns.strategy.AirShipping;
+import patterns.strategy.LandShipping;
+import patterns.strategy.SeaShipping;
+import patterns.strategy.ShippingStrategy;
 
 /**
  *
@@ -616,6 +630,85 @@ public class ManageShipment extends javax.swing.JFrame {
     }//GEN-LAST:event_GenerateReportBTNMouseExited
 
     private void CreationButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CreationButtonActionPerformed
+        if (Session.userId == -1 || Session.role == null || !Session.role.equals("SupplyChainManager")) {
+            JOptionPane.showMessageDialog(null, "You must be logged in as a Supply Chain Manager to perform this action.", "Access Denied", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        String shipmentDate = ShipmentDateField.getText().trim();
+        String deliveryDate = DeliveryDateField.getText().trim();
+        String shipperIdStr = ShipperIDField.getText().trim();
+
+        if (shipmentDate.isEmpty() || deliveryDate.isEmpty() || shipperIdStr.isEmpty()) {
+            JOptionPane.showMessageDialog(null, "All fields are required.", "Validation Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        try {
+            LocalDate sd = LocalDate.parse(shipmentDate);
+            LocalDate dd = LocalDate.parse(deliveryDate);
+            if (!dd.isAfter(sd)) {
+                JOptionPane.showMessageDialog(null, "Delivery date must be after the shipment date.", "Invalid Date", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+        } catch (DateTimeParseException ex) {
+            JOptionPane.showMessageDialog(null, "Invalid date format. Use YYYY-MM-DD.", "Invalid Date", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        int shipperId;
+        try {
+            shipperId = Integer.parseInt(shipperIdStr);
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(null, "Shipper ID must be a number.", "Invalid Input", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        try {
+            ResultSet shipperRs = new UserDB(Session.db).getUserById(shipperId);
+            if (shipperRs == null || !shipperRs.next()) {
+                JOptionPane.showMessageDialog(null, "Shipper ID " + shipperId + " does not exist.", "Invalid Shipper", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            if (!"Shipper".equals(shipperRs.getString("role"))) {
+                JOptionPane.showMessageDialog(null, "User ID " + shipperId + " is not a Shipper.", "Invalid Shipper", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+        } catch (Exception ex) {
+            System.err.println("Shipper validation error: " + ex.getMessage());
+            return;
+        }
+
+        String strategyStr = StrategyValue.getSelectedItem().toString();
+        ShippingStrategy strategy;
+        switch (strategyStr) {
+            case "Air": strategy = new AirShipping(); break;
+            case "Sea": strategy = new SeaShipping(); break;
+            default:    strategy = new LandShipping(); break;
+        }
+
+        Shipment shipment = new Shipment(shipmentDate, deliveryDate, ShipmentState.IN_TRANSIT, new Shipper(), strategy);
+        new ShipmentDB(Session.db).addShipment(shipment, shipperId);
+
+        int newShipmentId = 0;
+        try {
+            ResultSet rs = Session.db.getConnection().createStatement().executeQuery("SELECT MAX(id) FROM shipment");
+            if (rs.next()) {
+                newShipmentId = rs.getInt(1);
+            }
+        } catch (Exception ex) {
+            System.err.println("Error fetching new shipment ID: " + ex.getMessage());
+        }
+
+        String timestamp = java.time.LocalDateTime.now().toString();
+        new EventService().createDispatchEvent(timestamp,
+                "Shipment dispatched via " + strategyStr + " shipping by SC Manager " + Session.name + ".",
+                new Shipment(newShipmentId));
+
+        JOptionPane.showMessageDialog(null, "Shipment created successfully! (ID: " + newShipmentId + ")", "Success", JOptionPane.INFORMATION_MESSAGE);
+        ShipmentDateField.setText("");
+        DeliveryDateField.setText("");
+        ShipperIDField.setText("");
     }//GEN-LAST:event_CreationButtonActionPerformed
 
     private void DeliveryDateFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DeliveryDateFieldActionPerformed
@@ -635,7 +728,59 @@ public class ManageShipment extends javax.swing.JFrame {
     }//GEN-LAST:event_ShipperIDField1ActionPerformed
 
     private void CreationButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CreationButton1ActionPerformed
-        // TODO add your handling code here:
+        if (Session.userId == -1 || Session.role == null || !Session.role.equals("SupplyChainManager")) {
+            JOptionPane.showMessageDialog(null, "You must be logged in as a Supply Chain Manager to perform this action.", "Access Denied", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        String shipmentIdStr = ShipperIDField1.getText().trim();
+
+        if (shipmentIdStr.isEmpty()) {
+            JOptionPane.showMessageDialog(null, "Shipment ID is required.", "Validation Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        int shipmentId;
+        try {
+            shipmentId = Integer.parseInt(shipmentIdStr);
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(null, "Shipment ID must be a number.", "Invalid Input", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        try {
+            ResultSet rs = new ShipmentDB(Session.db).getShipmentById(shipmentId);
+            if (rs == null || !rs.next()) {
+                JOptionPane.showMessageDialog(null, "Shipment ID " + shipmentId + " does not exist.", "Not Found", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+        } catch (Exception ex) {
+            System.err.println("Shipment lookup error: " + ex.getMessage());
+            return;
+        }
+
+        String selected = jComboBox1.getSelectedItem().toString().trim();
+        String dbState;
+        switch (selected) {
+            case "In Tranist":  dbState = "IN_TRANSIT"; break;
+            case "Deliverd":    dbState = "DELIVERED";  break;
+            case "Cancelled":   dbState = "CANCELLED";  break;
+            default:
+                JOptionPane.showMessageDialog(null, "Please select a valid state.", "Validation Error", JOptionPane.ERROR_MESSAGE);
+                return;
+        }
+
+        new ShipmentDB(Session.db).updateShipmentState(shipmentId, dbState);
+
+        if ("DELIVERED".equals(dbState)) {
+            String timestamp = java.time.LocalDateTime.now().toString();
+            new EventService().createDeliveryEvent(timestamp,
+                    "Shipment " + shipmentId + " marked as delivered by SC Manager " + Session.name + ".",
+                    new Shipment(shipmentId));
+        }
+
+        JOptionPane.showMessageDialog(null, "Shipment " + shipmentId + " updated to " + selected + ".", "Success", JOptionPane.INFORMATION_MESSAGE);
+        ShipperIDField1.setText("");
     }//GEN-LAST:event_CreationButton1ActionPerformed
 
     /**

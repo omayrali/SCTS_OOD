@@ -1,6 +1,8 @@
 package entities;
 
-public class WarehouseManager extends User {
+import patterns.observer.Observer;
+
+public class WarehouseManager extends User implements Observer {
 
     private Warehouse warehouse;
 
@@ -20,5 +22,10 @@ public class WarehouseManager extends User {
 
     void setWarehouse(Warehouse warehouse) {
         this.warehouse = warehouse;
+    }
+
+    @Override
+    public void update(String eventMessage) {
+        System.out.println(eventMessage);
     }
 }
