@@ -4,7 +4,13 @@
  */
 package gui.Manufacturer;
 
+import java.sql.Statement;
+import database.BatchDB;
+import database.UserDB;
+import enums.BatchStatus;
 import gui.LoginForm;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import main.Session;
 
 /**
@@ -23,8 +29,63 @@ public class Dashboard extends javax.swing.JFrame {
         setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
         setTitle("Dashboard - Manufacturer");
 
+        initDashboard();
+    }
+
+    private void initDashboard() {
         if (Session.name != null && !(Session.name.isEmpty())) {
             UserName.setText(Session.name);
+        }
+
+        loadStats();
+        loadBatchTable();
+    }
+
+    private void loadStats() {
+        int total = 0;
+        int completed = 0;
+        int inProduction = 0;
+
+        BatchDB batchDB = new BatchDB(Session.db);
+        ResultSet rs = batchDB.getBatchesByManufacturer(Session.userId);
+
+        try {
+            while (rs != null && rs.next()) {
+                total++;
+                BatchStatus status = BatchStatus.valueOf(rs.getString("status"));
+                if (status == BatchStatus.COMPLETED) {
+                    completed++;
+                } else if (status == BatchStatus.IN_PRODUCTION) {
+                    inProduction++;
+                }
+            }
+        } catch (SQLException ex) {
+            System.err.println(ex.toString());
+        }
+
+        Stat1Number.setText(String.valueOf(total));
+        Stat2Number.setText(String.valueOf(completed));
+        Stat3Number.setText(String.valueOf(inProduction));
+    }
+
+    private void loadBatchTable() {
+        javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) Table.getModel();
+        model.setRowCount(0);
+
+        BatchDB batchDB = new BatchDB(Session.db);
+        ResultSet rs = batchDB.getBatchesByManufacturer(Session.userId);
+
+        try {
+            while (rs != null && rs.next()) {
+                model.addRow(new Object[]{
+                    rs.getInt("id"),
+                    rs.getString("production_date"),
+                    rs.getInt("quantity_produced"),
+                    rs.getString("status")
+                });
+            }
+        } catch (SQLException ex) {
+            System.err.println(ex.toString());
         }
     }
 
@@ -256,7 +317,7 @@ public class Dashboard extends javax.swing.JFrame {
 
         Stat1Number.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         Stat1Number.setForeground(new java.awt.Color(226, 226, 226));
-        Stat1Number.setText("12");
+        Stat1Number.setText("0");
 
         javax.swing.GroupLayout Stat1Layout = new javax.swing.GroupLayout(Stat1);
         Stat1.setLayout(Stat1Layout);
@@ -288,7 +349,7 @@ public class Dashboard extends javax.swing.JFrame {
 
         Stat2Number.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         Stat2Number.setForeground(new java.awt.Color(226, 226, 226));
-        Stat2Number.setText("8");
+        Stat2Number.setText("0");
 
         javax.swing.GroupLayout Stat2Layout = new javax.swing.GroupLayout(Stat2);
         Stat2.setLayout(Stat2Layout);
@@ -320,7 +381,7 @@ public class Dashboard extends javax.swing.JFrame {
 
         Stat3Number.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         Stat3Number.setForeground(new java.awt.Color(226, 226, 226));
-        Stat3Number.setText("4");
+        Stat3Number.setText("0");
 
         javax.swing.GroupLayout Stat3Layout = new javax.swing.GroupLayout(Stat3);
         Stat3.setLayout(Stat3Layout);
@@ -495,9 +556,9 @@ public class Dashboard extends javax.swing.JFrame {
         Session.userId = -1;
         Session.name = null;
         Session.role = null;
-        
+
         new LoginForm().setVisible(true);
-        this.dispose();        
+        this.dispose();
     }//GEN-LAST:event_LogoutButtonMouseClicked
 
     private void LogoutButtonMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_LogoutButtonMouseEntered
