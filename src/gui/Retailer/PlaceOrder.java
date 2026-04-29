@@ -7,9 +7,11 @@ package gui.Retailer;
 import database.GoodDB;
 import database.InventoryDB;
 import database.OrderDB;
+import database.UserDB;
 import entities.Inventory;
 import entities.Order;
 import entities.Retailer;
+import entities.WarehouseManager;
 import gui.LoginForm;
 import java.sql.ResultSet;
 import javax.swing.JOptionPane;
@@ -614,10 +616,20 @@ public class PlaceOrder extends javax.swing.JFrame {
                     JOptionPane.showMessageDialog(this,
                         "Insufficient stock for Good ID: " + goodId +
                         ". Order not placed. You will be notified when restocked.");
-                    Inventory inv = new Inventory();
-                    Retailer retailerObs = new Retailer();
-                    inv.registerObserver(retailerObs, Session.userId);
-                    inv.updateStorage(goodId, "Warehouse");
+                    try {
+                        Inventory inv = new Inventory();
+                        inv.registerObserver(new Retailer(), Session.userId);
+                        ResultSet wmRs = new UserDB(Session.db).getAllUsers();
+                        while (wmRs != null && wmRs.next()) {
+                            if ("WarehouseManager".equals(wmRs.getString("role"))) {
+                                inv.registerObserver(new WarehouseManager(), wmRs.getInt("id"));
+                            }
+                        }
+                        inv.notifyObservers("Restock needed: Good ID " + goodId
+                                + ". Retailer requested " + requestedQty + " units but stock is insufficient.");
+                    } catch (Exception ex) {
+                        System.err.println("Observer notification error: " + ex.getMessage());
+                    }
                     new EventService().createRequestOrderEvent(
                         new java.util.Date().toString(),
                         "Order FAILED - insufficient stock for Good ID: " + goodId,

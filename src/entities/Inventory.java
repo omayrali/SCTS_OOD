@@ -100,7 +100,7 @@ public class Inventory implements Subject {
             Observer observer = entry.getKey();
             int userId = entry.getValue();
             observer.update(eventMessage);
-            if (observer instanceof Retailer || observer instanceof SupplyChainManager) {
+            if (observer instanceof Retailer || observer instanceof SupplyChainManager || observer instanceof WarehouseManager) {
                 ndb.addNotification(userId, eventMessage);
             }
         }
