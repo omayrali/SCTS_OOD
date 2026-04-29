@@ -5,6 +5,7 @@
 package gui.WarehouseManager;
 import database.EventDB;
 import database.ShipmentDB;
+import entities.Shipment;
 import enums.ShipmentState;
 import java.sql.ResultSet;
 import java.time.LocalDateTime;
@@ -368,9 +369,13 @@ public class Receipts extends javax.swing.JFrame {
 
         shipmentDB.updateShipmentState(shipmentId, ShipmentState.DELIVERED.name());
 
-        GoodsReceiptEvent event = new GoodsReceiptEvent();
-        event.setTimestamp(nowTimestamp());
-        event.setDescription(description);
+        GoodsReceiptEvent event = new GoodsReceiptEvent(
+                0,
+                nowTimestamp(),
+                description,
+                main.Session.userId,
+                new Shipment(shipmentId)
+        );
 
         EventDB eventDB = new EventDB(main.Session.db);
         eventDB.addEvent(event, main.Session.userId, goodId, shipmentId, null, null, warehouseId, null);
