@@ -11,6 +11,7 @@ import database.UserDB;
 import entities.Inventory;
 import entities.Order;
 import entities.Retailer;
+import entities.SupplyChainManager;
 import entities.WarehouseManager;
 import gui.LoginForm;
 import java.sql.ResultSet;
@@ -621,8 +622,11 @@ public class PlaceOrder extends javax.swing.JFrame {
                         inv.registerObserver(new Retailer(), Session.userId);
                         ResultSet wmRs = new UserDB(Session.db).getAllUsers();
                         while (wmRs != null && wmRs.next()) {
-                            if ("WarehouseManager".equals(wmRs.getString("role"))) {
+                            String role = wmRs.getString("role");
+                            if ("WarehouseManager".equals(role)) {
                                 inv.registerObserver(new WarehouseManager(), wmRs.getInt("id"));
+                            } else if ("SupplyChainManager".equals(role)) {
+                                inv.registerObserver(new SupplyChainManager(), wmRs.getInt("id"));
                             }
                         }
                         inv.notifyObservers("Restock needed: Good ID " + goodId

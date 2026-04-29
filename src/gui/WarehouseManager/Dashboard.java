@@ -4,6 +4,7 @@
  */
 package gui.WarehouseManager;
 import database.EventDB;
+import database.NotificationDB;
 import database.WarehouseDB;
 import java.sql.ResultSet;
 import javax.swing.JOptionPane;
@@ -27,6 +28,24 @@ public class Dashboard extends javax.swing.JFrame {
             UserName.setText(main.Session.name);
         }
         loadDashboardData();
+        loadNotifications();
+    }
+
+    private void loadNotifications() {
+        try {
+            NotificationDB ndb = new NotificationDB(main.Session.db);
+            ResultSet rs = ndb.getUnseenByUser(main.Session.userId);
+            StringBuilder msgs = new StringBuilder();
+            while (rs != null && rs.next()) {
+                msgs.append("• ").append(rs.getString("message")).append("\n");
+            }
+            if (msgs.length() > 0) {
+                ndb.markAllSeenForUser(main.Session.userId);
+                JOptionPane.showMessageDialog(null, msgs.toString(), "Notifications", JOptionPane.INFORMATION_MESSAGE);
+            }
+        } catch (Exception e) {
+            System.err.println("Notification load error: " + e.getMessage());
+        }
     }
 
     private void loadDashboardData() {
