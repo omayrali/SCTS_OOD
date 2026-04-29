@@ -4,17 +4,11 @@ import entities.Good;
 
 public class InspectionEvent extends SupplyChainEvent {
 
-    private Good good;
+    private final Good good;
 
-    public InspectionEvent() {
-        super();
-        setEventType("Inspection");
-    }
-    
     public InspectionEvent(int eventId, String timestamp, String description, int responsibleUserId, Good good) {
-        super(eventId, timestamp, description, responsibleUserId);
+        super(eventId, timestamp, description, responsibleUserId, "Inspection");
         this.good = good;
-        setEventType("Inspection");
     }
 
     public Good getGood() {

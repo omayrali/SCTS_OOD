@@ -4,7 +4,13 @@
  */
 package gui.Manufacturer;
 
+import java.sql.Statement;
+import database.BatchDB;
+import database.UserDB;
+import enums.BatchStatus;
 import gui.LoginForm;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import main.Session;
 
 /**
@@ -23,8 +29,63 @@ public class Dashboard extends javax.swing.JFrame {
         setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
         setTitle("Dashboard - Manufacturer");
 
+        initDashboard();
+    }
+
+    private void initDashboard() {
         if (Session.name != null && !(Session.name.isEmpty())) {
             UserName.setText(Session.name);
+        }
+
+        loadStats();
+        loadBatchTable();
+    }
+
+    private void loadStats() {
+        int total = 0;
+        int completed = 0;
+        int inProduction = 0;
+
+        BatchDB batchDB = new BatchDB(Session.db);
+        ResultSet rs = batchDB.getBatchesByManufacturer(Session.userId);
+
+        try {
+            while (rs != null && rs.next()) {
+                total++;
+                BatchStatus status = BatchStatus.valueOf(rs.getString("status"));
+                if (status == BatchStatus.COMPLETED) {
+                    completed++;
+                } else if (status == BatchStatus.IN_PRODUCTION) {
+                    inProduction++;
+                }
+            }
+        } catch (SQLException ex) {
+            System.err.println(ex.toString());
+        }
+
+        Stat1Number.setText(String.valueOf(total));
+        Stat2Number.setText(String.valueOf(completed));
+        Stat3Number.setText(String.valueOf(inProduction));
+    }
+
+    private void loadBatchTable() {
+        javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) Table.getModel();
+        model.setRowCount(0);
+
+        BatchDB batchDB = new BatchDB(Session.db);
+        ResultSet rs = batchDB.getBatchesByManufacturer(Session.userId);
+
+        try {
+            while (rs != null && rs.next()) {
+                model.addRow(new Object[]{
+                    rs.getInt("id"),
+                    rs.getString("production_date"),
+                    rs.getInt("quantity_produced"),
+                    rs.getString("status")
+                });
+            }
+        } catch (SQLException ex) {
+            System.err.println(ex.toString());
         }
     }
 
@@ -46,6 +107,7 @@ public class Dashboard extends javax.swing.JFrame {
         DashboardNavButton = new javax.swing.JLabel();
         NavButton1 = new javax.swing.JLabel();
         NavButton2 = new javax.swing.JLabel();
+        NavButton3 = new javax.swing.JLabel();
         jSeparator2 = new javax.swing.JSeparator();
         LogoutButton = new javax.swing.JLabel();
         MainContent = new javax.swing.JPanel();
@@ -151,6 +213,25 @@ public class Dashboard extends javax.swing.JFrame {
             }
         });
 
+        NavButton3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        NavButton3.setForeground(new java.awt.Color(226, 226, 226));
+        NavButton3.setText("Goods Catalog");
+        NavButton3.setBackground(new java.awt.Color(34, 151, 206));
+        NavButton3.setOpaque(true);
+        NavButton3.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        NavButton3.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
+        NavButton3.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                NavButton3MouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                NavButton3MouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                NavButton3MouseExited(evt);
+            }
+        });
+
         jSeparator2.setBackground(new java.awt.Color(255, 255, 255));
         jSeparator2.setForeground(new java.awt.Color(255, 255, 255));
 
@@ -180,6 +261,7 @@ public class Dashboard extends javax.swing.JFrame {
             .addComponent(NavButton2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 181, Short.MAX_VALUE)
             .addComponent(jSeparator2)
             .addComponent(LogoutButton, javax.swing.GroupLayout.DEFAULT_SIZE, 181, Short.MAX_VALUE)
+            .addComponent(NavButton3, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 181, Short.MAX_VALUE)
         );
         MainNavLayout.setVerticalGroup(
             MainNavLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -190,6 +272,8 @@ public class Dashboard extends javax.swing.JFrame {
                 .addComponent(NavButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, 0)
                 .addComponent(NavButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0)
+                .addComponent(NavButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jSeparator2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -256,7 +340,7 @@ public class Dashboard extends javax.swing.JFrame {
 
         Stat1Number.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         Stat1Number.setForeground(new java.awt.Color(226, 226, 226));
-        Stat1Number.setText("12");
+        Stat1Number.setText("0");
 
         javax.swing.GroupLayout Stat1Layout = new javax.swing.GroupLayout(Stat1);
         Stat1.setLayout(Stat1Layout);
@@ -288,7 +372,7 @@ public class Dashboard extends javax.swing.JFrame {
 
         Stat2Number.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         Stat2Number.setForeground(new java.awt.Color(226, 226, 226));
-        Stat2Number.setText("8");
+        Stat2Number.setText("0");
 
         javax.swing.GroupLayout Stat2Layout = new javax.swing.GroupLayout(Stat2);
         Stat2.setLayout(Stat2Layout);
@@ -320,7 +404,7 @@ public class Dashboard extends javax.swing.JFrame {
 
         Stat3Number.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         Stat3Number.setForeground(new java.awt.Color(226, 226, 226));
-        Stat3Number.setText("4");
+        Stat3Number.setText("0");
 
         javax.swing.GroupLayout Stat3Layout = new javax.swing.GroupLayout(Stat3);
         Stat3.setLayout(Stat3Layout);
@@ -495,9 +579,9 @@ public class Dashboard extends javax.swing.JFrame {
         Session.userId = -1;
         Session.name = null;
         Session.role = null;
-        
+
         new LoginForm().setVisible(true);
-        this.dispose();        
+        this.dispose();
     }//GEN-LAST:event_LogoutButtonMouseClicked
 
     private void LogoutButtonMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_LogoutButtonMouseEntered
@@ -507,6 +591,19 @@ public class Dashboard extends javax.swing.JFrame {
     private void LogoutButtonMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_LogoutButtonMouseExited
         LogoutButton.setForeground(new java.awt.Color(226, 226, 226));
     }//GEN-LAST:event_LogoutButtonMouseExited
+
+    private void NavButton3MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_NavButton3MouseClicked
+        new Goods().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_NavButton3MouseClicked
+
+    private void NavButton3MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_NavButton3MouseEntered
+        NavButton3.setBackground(new java.awt.Color(30, 138, 190));
+    }//GEN-LAST:event_NavButton3MouseEntered
+
+    private void NavButton3MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_NavButton3MouseExited
+        NavButton3.setBackground(new java.awt.Color(34, 151, 206));
+    }//GEN-LAST:event_NavButton3MouseExited
 
     /**
      * @param args the command line arguments
@@ -542,6 +639,7 @@ public class Dashboard extends javax.swing.JFrame {
     private javax.swing.JPanel MainNav;
     private javax.swing.JLabel NavButton1;
     private javax.swing.JLabel NavButton2;
+    private javax.swing.JLabel NavButton3;
     private javax.swing.JLabel PageTitle;
     private javax.swing.JPanel QuickStats;
     private javax.swing.JPanel RecentData;

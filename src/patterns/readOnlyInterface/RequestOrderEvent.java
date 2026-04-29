@@ -1,27 +1,21 @@
 package patterns.readOnlyInterface;
 
-import entities.Order;
-
 public class RequestOrderEvent extends SupplyChainEvent {
 
-    private Order order;
+    private final Integer orderId;
+    private final boolean fulfilled;
 
-    public RequestOrderEvent() {
-        super();
-        setEventType("RequestOrder");
+    public RequestOrderEvent(int eventId, String timestamp, String description, int responsibleUserId, Integer orderId, boolean fulfilled) {
+        super(eventId, timestamp, description, responsibleUserId, "RequestOrder");
+        this.orderId = orderId;
+        this.fulfilled = fulfilled;
     }
 
-    public RequestOrderEvent(int eventId, String timestamp, String description, int responsibleUserId, Order order) {
-        super(eventId, timestamp, description, responsibleUserId);
-        this.order = order;
-        setEventType("RequestOrder");
+    public Integer getOrderId() {
+        return orderId;
     }
 
-    public Order getOrder() {
-        return order;
-    }
-
-    public void setOrder(Order order) {
-        this.order = order;
+    public boolean isFulfilled() {
+        return fulfilled;
     }
 }
