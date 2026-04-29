@@ -4,24 +4,14 @@ import entities.Shipment;
 
 public class DispatchEvent extends SupplyChainEvent {
 
-    private Shipment shipment;
-
-    public DispatchEvent() {
-        super();
-        setEventType("Dispatch");
-    }
+    private final Shipment shipment;
 
     public DispatchEvent(int eventId, String timestamp, String description, int responsibleUserId, Shipment shipment) {
-        super(eventId, timestamp, description, responsibleUserId);
+        super(eventId, timestamp, description, responsibleUserId, "Dispatch");
         this.shipment = shipment;
-        setEventType("Dispatch");
     }
 
     public Shipment getShipment() {
         return shipment;
-    }
-
-    public void setShipment(Shipment shipment) {
-        this.shipment = shipment;
     }
 }
