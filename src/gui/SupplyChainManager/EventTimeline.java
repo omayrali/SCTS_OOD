@@ -4,7 +4,11 @@
  */
 package gui.SupplyChainManager;
 
+import database.EventDB;
 import gui.LoginForm;
+import java.sql.ResultSet;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 import main.Session;
 
 /**
@@ -25,6 +29,51 @@ public class EventTimeline extends javax.swing.JFrame {
 
         if (Session.name != null && !(Session.name.isEmpty())) {
             UserName.setText(Session.name);
+        }
+
+        ((DefaultTableModel) Table3.getModel()).setRowCount(0);
+        LoadTimelineBTN.addActionListener(e -> loadTimeline());
+    }
+
+    private void loadTimeline() {
+        if (Session.userId == -1 || Session.role == null || !Session.role.equals("SupplyChainManager")) {
+            JOptionPane.showMessageDialog(null, "You must be logged in as a Supply Chain Manager to view the event timeline.", "Access Denied", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        String input = Field2.getText().trim();
+        if (input.isEmpty()) {
+            JOptionPane.showMessageDialog(null, "Please enter a Shipment ID.", "Input Required", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        int shipmentId;
+        try {
+            shipmentId = Integer.parseInt(input);
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(null, "Shipment ID must be a number.", "Invalid Input", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        DefaultTableModel model = (DefaultTableModel) Table3.getModel();
+        model.setRowCount(0);
+
+        try {
+            ResultSet rs = new EventDB(Session.db).getEventsByShipment(shipmentId);
+            boolean hasRows = false;
+            while (rs != null && rs.next()) {
+                hasRows = true;
+                model.addRow(new Object[]{
+                    rs.getInt("id"),
+                    rs.getString("event_type"),
+                    rs.getTimestamp("timestamp"),
+                    rs.getString("description")
+                });
+            }
+            if (!hasRows) {
+                JOptionPane.showMessageDialog(null, "No events found for Shipment ID " + shipmentId + ".", "No Results", JOptionPane.INFORMATION_MESSAGE);
+            }
+        } catch (Exception ex) {
+            System.err.println("Error loading timeline: " + ex.getMessage());
         }
     }
 
@@ -436,7 +485,7 @@ public class EventTimeline extends javax.swing.JFrame {
     }//GEN-LAST:event_GenerateReportBTNMouseExited
 
     private void Field2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Field2ActionPerformed
-        // TODO add your handling code here:
+        loadTimeline();
     }//GEN-LAST:event_Field2ActionPerformed
 
     private void DashboardNavButtonMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_DashboardNavButtonMouseClicked

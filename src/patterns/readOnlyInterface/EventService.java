@@ -43,7 +43,7 @@ public class EventService {
 
     public ISupplyChainEvent createRequestOrderEvent(String timestamp, String description, Integer orderId, boolean fulfilled) {
         SupplyChainEvent e = new RequestOrderEvent(0, timestamp, description, Session.userId, orderId, fulfilled);
-        eventDB.addEvent(e, Session.userId, null, null, null, null, orderId, null);
+        eventDB.addEvent(e, Session.userId, null, null, null, orderId, null, null);
         return e;
     }
 

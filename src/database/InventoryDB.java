@@ -117,4 +117,14 @@ public class InventoryDB {
         }
         return null;
     }
+
+    public ResultSet getItemByGoodId(int goodId) {
+        try {
+            Statement stmt = conn.createStatement();
+            return stmt.executeQuery("SELECT * FROM inventory_item WHERE good_id = " + goodId + " LIMIT 1");
+        } catch (Exception e) {
+            System.err.println("DATABASE QUERY ERROR: " + e.toString());
+        }
+        return null;
+    }
 }
