@@ -263,7 +263,8 @@ public class GenerateReport extends javax.swing.JFrame {
         Field1Label1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         Field1Label1.setText("Format:");
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Text File", "PDF ", "CSV", " " }));
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Text File ", "CSV", " " }));
+        jComboBox1.addActionListener(this::jComboBox1ActionPerformed);
 
         GenerateBTN.setBackground(new java.awt.Color(34, 151, 206));
         GenerateBTN.setForeground(new java.awt.Color(226, 226, 226));
@@ -456,6 +457,10 @@ new EventTimeline().setVisible(true);
     private void GenerateBTNMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_GenerateBTNMouseClicked
         GeneratedContent.setVisible(true);
     }//GEN-LAST:event_GenerateBTNMouseClicked
+
+    private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jComboBox1ActionPerformed
 
     private String buildEventsReportData() throws SQLException {
         EventDB eventDB = new EventDB(Session.db);
