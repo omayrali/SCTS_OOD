@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 
-<Form version="1.3" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JFrameFormInfo">
+<Form version="1.5" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JFrameFormInfo">
   <NonVisualComponents>
     <Container class="javax.swing.JPanel" name="Data">
       <Properties>
@@ -327,7 +327,6 @@
               <Component id="Header" min="-2" max="-2" attributes="0"/>
               <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
               <Component id="MainSection" max="32767" attributes="0"/>
-              <EmptySpace min="0" pref="0" max="-2" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -478,7 +477,7 @@
                   <Color blue="e2" green="e2" red="e2" type="rgb"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="Dashboard"/>
-                <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor" postCode="GoodsCatalogBTN.setBackground(new java.awt.Color(34, 151, 206));&#xa;GoodsCatalogBTN.setOpaque(true);">
                   <Border info="org.netbeans.modules.form.compat2.border.EmptyBorderInfo">
                     <EmptyBorder bottom="0" left="4" right="0" top="0"/>
                   </Border>
@@ -511,6 +510,9 @@
                   <Color id="Default Cursor"/>
                 </Property>
               </Properties>
+              <AuxValues>
+                <AuxValue name="JavaCodeGenerator_InitCodePost" type="java.lang.String" value="PlaceOrderBTN.setBackground(new java.awt.Color(30, 138, 190));&#xa;PlaceOrderBTN.setOpaque(true);"/>
+              </AuxValues>
             </Component>
             <Component class="javax.swing.JLabel" name="GoodsCatalogBTN">
               <Properties>
@@ -521,7 +523,7 @@
                   <Color blue="e2" green="e2" red="e2" type="rgb"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="Goods Catalog"/>
-                <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor" postCode="GoodsCatalogBTN.setBackground(new java.awt.Color(34, 151, 206));&#xa;GoodsCatalogBTN.setOpaque(true);">
                   <Border info="org.netbeans.modules.form.compat2.border.EmptyBorderInfo">
                     <EmptyBorder bottom="0" left="4" right="0" top="0"/>
                   </Border>

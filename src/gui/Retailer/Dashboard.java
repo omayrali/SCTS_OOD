@@ -361,12 +361,16 @@ public class Dashboard extends javax.swing.JFrame {
         DashboardNavButton.setText("Dashboard");
         DashboardNavButton.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
         DashboardNavButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        DashboardNavButton.setBackground(new java.awt.Color(30, 138, 190));
+        DashboardNavButton.setOpaque(true);
 
         PlaceOrderBTN.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         PlaceOrderBTN.setForeground(new java.awt.Color(226, 226, 226));
         PlaceOrderBTN.setText("Place Order");
         PlaceOrderBTN.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
         PlaceOrderBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        PlaceOrderBTN.setBackground(new java.awt.Color(34, 151, 206));
+        PlaceOrderBTN.setOpaque(true);
         PlaceOrderBTN.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 PlaceOrderBTNMouseClicked(evt);
@@ -384,6 +388,8 @@ public class Dashboard extends javax.swing.JFrame {
         GoodsCatalogBTN.setText("Goods Catalog");
         GoodsCatalogBTN.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
         GoodsCatalogBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        GoodsCatalogBTN.setBackground(new java.awt.Color(34, 151, 206));
+        GoodsCatalogBTN.setOpaque(true);
         GoodsCatalogBTN.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 GoodsCatalogBTNMouseClicked(evt);

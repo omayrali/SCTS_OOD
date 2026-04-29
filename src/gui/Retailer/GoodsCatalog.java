@@ -98,6 +98,8 @@ public class GoodsCatalog extends javax.swing.JFrame {
         DashboardNavButton.setForeground(new java.awt.Color(226, 226, 226));
         DashboardNavButton.setText("Dashboard");
         DashboardNavButton.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
+        DashboardNavButton.setBackground(new java.awt.Color(34, 151, 206));
+        DashboardNavButton.setOpaque(true);
         DashboardNavButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         DashboardNavButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         DashboardNavButton.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -116,6 +118,8 @@ public class GoodsCatalog extends javax.swing.JFrame {
         PlaceOrderBTN.setForeground(new java.awt.Color(226, 226, 226));
         PlaceOrderBTN.setText("Place Order");
         PlaceOrderBTN.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
+        PlaceOrderBTN.setBackground(new java.awt.Color(34, 151, 206));
+        PlaceOrderBTN.setOpaque(true);
         PlaceOrderBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         PlaceOrderBTN.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -133,6 +137,8 @@ public class GoodsCatalog extends javax.swing.JFrame {
         GoodsCatalogBTN.setForeground(new java.awt.Color(226, 226, 226));
         GoodsCatalogBTN.setText("Goods Catalog");
         GoodsCatalogBTN.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
+        GoodsCatalogBTN.setBackground(new java.awt.Color(30, 138, 190));
+        GoodsCatalogBTN.setOpaque(true);
         GoodsCatalogBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
 
         jSeparator2.setBackground(new java.awt.Color(255, 255, 255));

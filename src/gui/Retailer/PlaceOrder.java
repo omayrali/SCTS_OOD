@@ -305,6 +305,8 @@ public class PlaceOrder extends javax.swing.JFrame {
         DashboardNavButton.setForeground(new java.awt.Color(226, 226, 226));
         DashboardNavButton.setText("Dashboard");
         DashboardNavButton.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
+        GoodsCatalogBTN.setBackground(new java.awt.Color(34, 151, 206));
+        GoodsCatalogBTN.setOpaque(true);
         DashboardNavButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         DashboardNavButton.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -323,11 +325,15 @@ public class PlaceOrder extends javax.swing.JFrame {
         PlaceOrderBTN.setText("Place Order");
         PlaceOrderBTN.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
         PlaceOrderBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        PlaceOrderBTN.setBackground(new java.awt.Color(30, 138, 190));
+        PlaceOrderBTN.setOpaque(true);
 
         GoodsCatalogBTN.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         GoodsCatalogBTN.setForeground(new java.awt.Color(226, 226, 226));
         GoodsCatalogBTN.setText("Goods Catalog");
         GoodsCatalogBTN.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
+        GoodsCatalogBTN.setBackground(new java.awt.Color(34, 151, 206));
+        GoodsCatalogBTN.setOpaque(true);
         GoodsCatalogBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         GoodsCatalogBTN.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -602,8 +608,7 @@ public class PlaceOrder extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addComponent(Header, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(12, 12, 12)
-                .addComponent(MainSection, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGap(0, 0, 0))
+                .addComponent(MainSection, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();

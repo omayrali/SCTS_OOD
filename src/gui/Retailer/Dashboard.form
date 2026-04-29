@@ -585,6 +585,9 @@
                   <Color id="Hand Cursor"/>
                 </Property>
               </Properties>
+              <AuxValues>
+                <AuxValue name="JavaCodeGenerator_InitCodePost" type="java.lang.String" value="DashboardNavButton.setBackground(new java.awt.Color(30, 138, 190));&#xa;DashboardNavButton.setOpaque(true);"/>
+              </AuxValues>
             </Component>
             <Component class="javax.swing.JLabel" name="PlaceOrderBTN">
               <Properties>
@@ -609,6 +612,9 @@
                 <EventHandler event="mouseEntered" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="PlaceOrderBTNMouseEntered"/>
                 <EventHandler event="mouseExited" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="PlaceOrderBTNMouseExited"/>
               </Events>
+              <AuxValues>
+                <AuxValue name="JavaCodeGenerator_InitCodePost" type="java.lang.String" value="PlaceOrderBTN.setBackground(new java.awt.Color(34, 151, 206));&#xa;PlaceOrderBTN.setOpaque(true);"/>
+              </AuxValues>
             </Component>
             <Component class="javax.swing.JLabel" name="GoodsCatalogBTN">
               <Properties>
@@ -633,6 +639,9 @@
                 <EventHandler event="mouseEntered" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="GoodsCatalogBTNMouseEntered"/>
                 <EventHandler event="mouseExited" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="GoodsCatalogBTNMouseExited"/>
               </Events>
+              <AuxValues>
+                <AuxValue name="JavaCodeGenerator_InitCodePost" type="java.lang.String" value="GoodsCatalogBTN.setBackground(new java.awt.Color(34, 151, 206));&#xa;GoodsCatalogBTN.setOpaque(true);"/>
+              </AuxValues>
             </Component>
             <Component class="javax.swing.JSeparator" name="jSeparator2">
               <Properties>
