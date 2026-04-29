@@ -4,8 +4,17 @@
  */
 package gui.Retailer;
 
+import database.GoodDB;
+import database.InventoryDB;
+import database.OrderDB;
+import entities.Inventory;
+import entities.Order;
+import entities.Retailer;
 import gui.LoginForm;
+import java.sql.ResultSet;
+import javax.swing.JOptionPane;
 import main.Session;
+import patterns.readOnlyInterface.EventService;
 
 /**
  *
@@ -26,6 +35,7 @@ public class PlaceOrder extends javax.swing.JFrame {
         if (Session.name != null && !(Session.name.isEmpty())) {
             UserName.setText(Session.name);
         }
+        ((javax.swing.table.DefaultTableModel) GoodsAddedTable.getModel()).setRowCount(0);
     }
 
     /**
@@ -52,10 +62,6 @@ public class PlaceOrder extends javax.swing.JFrame {
         PageTitle = new javax.swing.JLabel();
         SystemTitle = new javax.swing.JLabel();
         MainSection = new javax.swing.JPanel();
-        GoodsAdded = new javax.swing.JPanel();
-        jLabel2 = new javax.swing.JLabel();
-        GoodsAddedLabel = new javax.swing.JScrollPane();
-        GoodsAddedTable = new javax.swing.JTable();
         PlaceOrderForm = new javax.swing.JPanel();
         DataField2 = new javax.swing.JPanel();
         Field1Label1 = new javax.swing.JLabel();
@@ -64,11 +70,18 @@ public class PlaceOrder extends javax.swing.JFrame {
         Field1Label5 = new javax.swing.JLabel();
         Field6 = new javax.swing.JTextField();
         AddGoodBTN1 = new javax.swing.JButton();
+        GoodsAdded = new javax.swing.JPanel();
+        jLabel2 = new javax.swing.JLabel();
+        GoodsAddedLabel = new javax.swing.JScrollPane();
+        GoodsAddedTable = new javax.swing.JTable();
         AddGoodBTN = new javax.swing.JButton();
-        CreatedOrder1 = new javax.swing.JPanel();
+        OrderInformation = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
         CreatedTable2 = new javax.swing.JScrollPane();
         NewRecord2 = new javax.swing.JTable();
+        DeleteLabel = new javax.swing.JLabel();
+        UserIdField = new javax.swing.JTextField();
+        DeleteButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -241,48 +254,6 @@ public class PlaceOrder extends javax.swing.JFrame {
 
         MainSection.setBackground(new java.awt.Color(226, 226, 226));
 
-        jLabel2.setText("Goods Added");
-
-        GoodsAddedTable.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
-            },
-            new String [] {
-                "Order Id", "Good Name", "Quantity", "Price"
-            }
-        ) {
-            boolean[] canEdit = new boolean [] {
-                false, false, false, false
-            };
-
-            public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit [columnIndex];
-            }
-        });
-        GoodsAddedTable.getTableHeader().setReorderingAllowed(false);
-        GoodsAddedLabel.setViewportView(GoodsAddedTable);
-
-        javax.swing.GroupLayout GoodsAddedLayout = new javax.swing.GroupLayout(GoodsAdded);
-        GoodsAdded.setLayout(GoodsAddedLayout);
-        GoodsAddedLayout.setHorizontalGroup(
-            GoodsAddedLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(GoodsAddedLabel)
-            .addGroup(GoodsAddedLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel2)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-        GoodsAddedLayout.setVerticalGroup(
-            GoodsAddedLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, GoodsAddedLayout.createSequentialGroup()
-                .addComponent(jLabel2)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(GoodsAddedLabel, javax.swing.GroupLayout.DEFAULT_SIZE, 101, Short.MAX_VALUE))
-        );
-
         Field1Label1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         Field1Label1.setText("Good ID");
 
@@ -350,7 +321,7 @@ public class PlaceOrder extends javax.swing.JFrame {
                 .addGroup(PlaceOrderFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(DataField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(DataField6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(164, Short.MAX_VALUE))
             .addGroup(PlaceOrderFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(PlaceOrderFormLayout.createSequentialGroup()
                     .addGap(42, 42, 42)
@@ -372,18 +343,9 @@ public class PlaceOrder extends javax.swing.JFrame {
                     .addGap(16, 16, 16)))
         );
 
-        AddGoodBTN.setBackground(new java.awt.Color(34, 151, 206));
-        AddGoodBTN.setForeground(new java.awt.Color(226, 226, 226));
-        AddGoodBTN.setText("Place Order");
-        AddGoodBTN.setBorder(null);
-        AddGoodBTN.addActionListener(this::AddGoodBTNActionPerformed);
+        jLabel2.setText("Goods Added");
 
-        GoodsAdded.setVisible(false);
-
-        jLabel3.setForeground(new java.awt.Color(34, 197, 94));
-        jLabel3.setText("Order Information:");
-
-        NewRecord2.setModel(new javax.swing.table.DefaultTableModel(
+        GoodsAddedTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -391,7 +353,7 @@ public class PlaceOrder extends javax.swing.JFrame {
                 {null, null, null, null}
             },
             new String [] {
-                "Order Id", "Good Name", "Quantity", "Price"
+                "Good Id", "Good Name", "Quantity", "Price"
             }
         ) {
             boolean[] canEdit = new boolean [] {
@@ -402,26 +364,87 @@ public class PlaceOrder extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
+        GoodsAddedTable.getTableHeader().setReorderingAllowed(false);
+        GoodsAddedLabel.setViewportView(GoodsAddedTable);
+
+        javax.swing.GroupLayout GoodsAddedLayout = new javax.swing.GroupLayout(GoodsAdded);
+        GoodsAdded.setLayout(GoodsAddedLayout);
+        GoodsAddedLayout.setHorizontalGroup(
+            GoodsAddedLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(GoodsAddedLabel)
+            .addGroup(GoodsAddedLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel2)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        GoodsAddedLayout.setVerticalGroup(
+            GoodsAddedLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, GoodsAddedLayout.createSequentialGroup()
+                .addComponent(jLabel2)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(GoodsAddedLabel, javax.swing.GroupLayout.DEFAULT_SIZE, 101, Short.MAX_VALUE))
+        );
+
+        AddGoodBTN.setBackground(new java.awt.Color(34, 151, 206));
+        AddGoodBTN.setForeground(new java.awt.Color(226, 226, 226));
+        AddGoodBTN.setText("Place Order");
+        AddGoodBTN.setBorder(null);
+        AddGoodBTN.addActionListener(this::AddGoodBTNActionPerformed);
+
+        OrderInformation.setVisible(false);
+
+        jLabel3.setForeground(new java.awt.Color(34, 197, 94));
+        jLabel3.setText("Order Information:");
+
+        NewRecord2.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null},
+                {null, null},
+                {null, null},
+                {null, null}
+            },
+            new String [] {
+                "Order Id", "Price"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, true
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
         NewRecord2.getTableHeader().setReorderingAllowed(false);
         CreatedTable2.setViewportView(NewRecord2);
 
-        javax.swing.GroupLayout CreatedOrder1Layout = new javax.swing.GroupLayout(CreatedOrder1);
-        CreatedOrder1.setLayout(CreatedOrder1Layout);
-        CreatedOrder1Layout.setHorizontalGroup(
-            CreatedOrder1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        javax.swing.GroupLayout OrderInformationLayout = new javax.swing.GroupLayout(OrderInformation);
+        OrderInformation.setLayout(OrderInformationLayout);
+        OrderInformationLayout.setHorizontalGroup(
+            OrderInformationLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(CreatedTable2)
-            .addGroup(CreatedOrder1Layout.createSequentialGroup()
+            .addGroup(OrderInformationLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel3)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
-        CreatedOrder1Layout.setVerticalGroup(
-            CreatedOrder1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, CreatedOrder1Layout.createSequentialGroup()
+        OrderInformationLayout.setVerticalGroup(
+            OrderInformationLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, OrderInformationLayout.createSequentialGroup()
                 .addComponent(jLabel3)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 7, Short.MAX_VALUE)
                 .addComponent(CreatedTable2, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
+
+        DeleteLabel.setBackground(new java.awt.Color(0, 18, 11));
+        DeleteLabel.setText("Delete Good ID:");
+
+        UserIdField.addActionListener(this::UserIdFieldActionPerformed);
+
+        DeleteButton.setBackground(new java.awt.Color(34, 151, 206));
+        DeleteButton.setForeground(new java.awt.Color(255, 255, 255));
+        DeleteButton.setText("Remove");
+        DeleteButton.addActionListener(this::DeleteButtonActionPerformed);
 
         javax.swing.GroupLayout MainSectionLayout = new javax.swing.GroupLayout(MainSection);
         MainSection.setLayout(MainSectionLayout);
@@ -431,11 +454,18 @@ public class PlaceOrder extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(MainSectionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(PlaceOrderForm, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(CreatedOrder1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(OrderInformation, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(GoodsAdded, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(MainSectionLayout.createSequentialGroup()
                         .addGap(0, 0, Short.MAX_VALUE)
                         .addComponent(AddGoodBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(MainSectionLayout.createSequentialGroup()
+                        .addComponent(DeleteLabel)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(UserIdField, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(DeleteButton)
                         .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
@@ -444,13 +474,18 @@ public class PlaceOrder extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, MainSectionLayout.createSequentialGroup()
                 .addGap(19, 19, 19)
                 .addComponent(PlaceOrderForm, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(46, 46, 46)
+                .addGap(58, 58, 58)
+                .addGroup(MainSectionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(DeleteLabel)
+                    .addComponent(DeleteButton)
+                    .addComponent(UserIdField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(GoodsAdded, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(AddGoodBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(95, 95, 95)
-                .addComponent(CreatedOrder1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(67, 67, 67))
+                .addGap(31, 31, 31)
+                .addComponent(OrderInformation, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(91, 91, 91))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -528,12 +563,158 @@ public class PlaceOrder extends javax.swing.JFrame {
     }//GEN-LAST:event_Field6ActionPerformed
 
     private void AddGoodBTN1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddGoodBTN1ActionPerformed
-        // TODO add your handling code here:
+        String goodIdText = Field2.getText().trim();
+        String qtyText = Field6.getText().trim();
+        if (goodIdText.isEmpty() || qtyText.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Enter a valid Good ID and quantity.");
+            return;
+        }
+        int goodId;
+        int qty;
+        try {
+            goodId = Integer.parseInt(goodIdText);
+            qty = Integer.parseInt(qtyText);
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Enter a valid Good ID and quantity.");
+            return;
+        }
+        if (qty <= 0) {
+            JOptionPane.showMessageDialog(this, "Enter a valid Good ID and quantity.");
+            return;
+        }
+        try {
+            ResultSet goodRs = new GoodDB(Session.db).getGoodById(goodId);
+            if (goodRs == null || !goodRs.next()) {
+                JOptionPane.showMessageDialog(this, "Good ID not found.");
+                return;
+            }
+            String goodName = goodRs.getString("name");
+            float price = goodRs.getFloat("price");
+            javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) GoodsAddedTable.getModel();
+            model.addRow(new Object[]{goodId, goodName, qty, price});
+            Field2.setText("");
+            Field6.setText("");
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
+        }
     }//GEN-LAST:event_AddGoodBTN1ActionPerformed
 
     private void AddGoodBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddGoodBTNActionPerformed
-        // TODO add your handling code here:
+        javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) GoodsAddedTable.getModel();
+        if (model.getRowCount() == 0) {
+            JOptionPane.showMessageDialog(this, "Add at least one good before placing order.");
+            return;
+        }
+        for (int i = 0; i < model.getRowCount(); i++) {
+            int goodId = (int) model.getValueAt(i, 0);
+            int requestedQty = (int) model.getValueAt(i, 2);
+            try {
+                ResultSet itemRs = new InventoryDB(Session.db).getItemByGoodId(goodId);
+                if (itemRs == null || !itemRs.next() || itemRs.getInt("quantity") < requestedQty) {
+                    JOptionPane.showMessageDialog(this,
+                        "Insufficient stock for Good ID: " + goodId +
+                        ". Order not placed. You will be notified when restocked.");
+                    Inventory inv = new Inventory();
+                    Retailer retailerObs = new Retailer();
+                    inv.registerObserver(retailerObs, Session.userId);
+                    inv.updateStorage(goodId, "Warehouse");
+                    new EventService().createRequestOrderEvent(
+                        new java.util.Date().toString(),
+                        "Order FAILED - insufficient stock for Good ID: " + goodId,
+                        null, false);
+                    return;
+                }
+            } catch (Exception e) {
+                JOptionPane.showMessageDialog(this, "Error checking inventory: " + e.getMessage());
+                return;
+            }
+        }
+        Order order = new Order(
+            new java.text.SimpleDateFormat("yyyy-MM-dd").format(new java.util.Date()),
+            new java.util.ArrayList<>(),
+            new Retailer()
+        );
+        new OrderDB(Session.db).addOrder(order, Session.userId);
+        int newOrderId = 0;
+        try {
+            ResultSet orderRs = new OrderDB(Session.db).getOrdersByRetailer(Session.userId);
+            while (orderRs.next()) {
+                newOrderId = orderRs.getInt("id");
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Error retrieving order: " + e.getMessage());
+            return;
+        }
+        for (int i = 0; i < model.getRowCount(); i++) {
+            int goodId = (int) model.getValueAt(i, 0);
+            int requestedQty = (int) model.getValueAt(i, 2);
+            new OrderDB(Session.db).addGoodToOrder(newOrderId, goodId);
+            try {
+                ResultSet itemRs2 = new InventoryDB(Session.db).getItemByGoodId(goodId);
+                itemRs2.next();
+                int currentQty = itemRs2.getInt("quantity");
+                int itemId = itemRs2.getInt("id");
+                int newQty = currentQty - requestedQty;
+                String newLevel;
+                if (newQty >= 100) {
+                    newLevel = "HIGH";
+                } else if (newQty >= 30) {
+                    newLevel = "INTERMEDIATE";
+                } else {
+                    newLevel = "LOW";
+                }
+                new InventoryDB(Session.db).updateInventoryItem(itemId, newQty, newLevel);
+            } catch (Exception e) {
+                JOptionPane.showMessageDialog(this, "Error updating inventory: " + e.getMessage());
+                return;
+            }
+        }
+        new EventService().createRequestOrderEvent(
+            new java.text.SimpleDateFormat("yyyy-MM-dd").format(new java.util.Date()),
+            "Order " + newOrderId + " placed successfully.",
+            newOrderId, true);
+        NewRecord2.setModel(new javax.swing.table.DefaultTableModel(
+            new String[]{"Order Id", "Good Name", "Quantity", "Price"}, 0
+        ) {
+            @Override
+            public boolean isCellEditable(int row, int col) {
+                return false;
+            }
+        });
+        javax.swing.table.DefaultTableModel resultModel = (javax.swing.table.DefaultTableModel) NewRecord2.getModel();
+        for (int i = 0; i < model.getRowCount(); i++) {
+            resultModel.addRow(new Object[]{
+                newOrderId,
+                model.getValueAt(i, 1),
+                model.getValueAt(i, 2),
+                model.getValueAt(i, 3)
+            });
+        }
+        OrderInformation.setVisible(true);
+        model.setRowCount(0);
+        JOptionPane.showMessageDialog(this, "Order placed successfully! Order ID: " + newOrderId);
     }//GEN-LAST:event_AddGoodBTNActionPerformed
+
+    private void UserIdFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UserIdFieldActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_UserIdFieldActionPerformed
+
+    private void DeleteButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DeleteButtonActionPerformed
+        javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) GoodsAddedTable.getModel();
+        String rowText = UserIdField.getText().trim();
+        int rowIndex;
+        try {
+            rowIndex = Integer.parseInt(rowText);
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Enter a valid row number.");
+            return;
+        }
+        if (rowIndex < 0 || rowIndex >= model.getRowCount()) {
+            JOptionPane.showMessageDialog(this, "Row not found.");
+            return;
+        }
+        model.removeRow(rowIndex);
+    }//GEN-LAST:event_DeleteButtonActionPerformed
 
     /**
      * @param args the command line arguments
@@ -563,11 +744,12 @@ public class PlaceOrder extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton AddGoodBTN;
     private javax.swing.JButton AddGoodBTN1;
-    private javax.swing.JPanel CreatedOrder1;
     private javax.swing.JScrollPane CreatedTable2;
     private javax.swing.JLabel DashboardNavButton;
     private javax.swing.JPanel DataField2;
     private javax.swing.JPanel DataField6;
+    private javax.swing.JButton DeleteButton;
+    private javax.swing.JLabel DeleteLabel;
     private javax.swing.JLabel Field1Label1;
     private javax.swing.JLabel Field1Label5;
     private javax.swing.JTextField Field2;
@@ -581,11 +763,13 @@ public class PlaceOrder extends javax.swing.JFrame {
     private javax.swing.JPanel MainNav;
     private javax.swing.JPanel MainSection;
     private javax.swing.JTable NewRecord2;
+    private javax.swing.JPanel OrderInformation;
     private javax.swing.JLabel PageTitle;
     private javax.swing.JLabel PlaceOrderBTN;
     private javax.swing.JPanel PlaceOrderForm;
     private javax.swing.JPanel Sidebar;
     private javax.swing.JLabel SystemTitle;
+    private javax.swing.JTextField UserIdField;
     private javax.swing.JPanel UserInfo;
     private javax.swing.JLabel UserName;
     private javax.swing.JLabel UserRole;

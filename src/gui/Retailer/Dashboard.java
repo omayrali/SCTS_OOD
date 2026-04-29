@@ -4,10 +4,12 @@
  */
 package gui.Retailer;
 
+import database.NotificationDB;
 import database.OrderDB;
 import enums.OrderStatus;
 import gui.LoginForm;
 import java.sql.ResultSet;
+import javax.swing.JOptionPane;
 import main.Session;
 
 /**
@@ -30,8 +32,26 @@ public class Dashboard extends javax.swing.JFrame {
             UserName.setText(Session.name);
         }
         setupDashboard();
+        loadNotifications();
     }
     
+    private void loadNotifications() {
+        try {
+            NotificationDB ndb = new NotificationDB(Session.db);
+            ResultSet rs = ndb.getUnseenByUser(Session.userId);
+            StringBuilder msgs = new StringBuilder();
+            while (rs != null && rs.next()) {
+                msgs.append("• ").append(rs.getString("message")).append("\n");
+            }
+            if (msgs.length() > 0) {
+                ndb.markAllSeenForUser(Session.userId);
+                JOptionPane.showMessageDialog(this, msgs.toString(), "Notifications", JOptionPane.INFORMATION_MESSAGE);
+            }
+        } catch (Exception e) {
+            System.err.println("Notification load error: " + e.getMessage());
+        }
+    }
+
     private void setupDashboard(){
         if(Session.name != null && !(Session.name.isEmpty())){
             UserName.setText(Session.name);
