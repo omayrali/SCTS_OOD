@@ -4,12 +4,15 @@
  */
 package gui.SystemAdministrator;
 
+import gui.LoginForm;
+import main.Session;
+
 /**
  *
  * @author Omayr
  */
 public class Users extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Users.class.getName());
 
     /**
@@ -17,6 +20,8 @@ public class Users extends javax.swing.JFrame {
      */
     public Users() {
         initComponents();
+        setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
+        setTitle("Add User- Admin");
     }
 
     /**
@@ -28,21 +33,506 @@ public class Users extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        Sidebar = new javax.swing.JPanel();
+        UserInfo = new javax.swing.JPanel();
+        UserRole = new javax.swing.JLabel();
+        UserName = new javax.swing.JLabel();
+        jSeparator1 = new javax.swing.JSeparator();
+        MainNav = new javax.swing.JPanel();
+        DashboardNavButton = new javax.swing.JLabel();
+        NavButton1 = new javax.swing.JLabel();
+        NavButton2 = new javax.swing.JLabel();
+        jSeparator2 = new javax.swing.JSeparator();
+        LogoutButton = new javax.swing.JLabel();
+        MainContent = new javax.swing.JPanel();
+        Header = new javax.swing.JPanel();
+        PageTitle = new javax.swing.JLabel();
+        SystemTitle = new javax.swing.JLabel();
+        Data = new javax.swing.JPanel();
+        Form = new javax.swing.JPanel();
+        NameLabel = new javax.swing.JLabel();
+        NameField = new javax.swing.JTextField();
+        EmailLabel = new javax.swing.JLabel();
+        EmailField = new javax.swing.JTextField();
+        PasswordLabel = new javax.swing.JLabel();
+        PasswordField = new javax.swing.JPasswordField();
+        RoleLabel = new javax.swing.JLabel();
+        RoleComboBox = new javax.swing.JComboBox<>();
+        DynamicLabel1 = new javax.swing.JLabel();
+        DynamicField1 = new javax.swing.JTextField();
+        DynamicLabel2 = new javax.swing.JLabel();
+        DynamicField2 = new javax.swing.JTextField();
+        CreateUserButton = new javax.swing.JButton();
+        NewUser = new javax.swing.JPanel();
+        UserCreatedLabel = new javax.swing.JLabel();
+        NewUserData = new javax.swing.JScrollPane();
+        NewUserDataTable = new javax.swing.JTable();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        Sidebar.setBackground(new java.awt.Color(34, 151, 206));
+
+        UserInfo.setBackground(new java.awt.Color(34, 151, 206));
+
+        UserRole.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        UserRole.setForeground(new java.awt.Color(226, 226, 226));
+        UserRole.setText("Admin");
+        UserRole.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
+
+        UserName.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        UserName.setForeground(new java.awt.Color(226, 226, 226));
+        UserName.setText("Welcome Back");
+        UserName.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
+
+        javax.swing.GroupLayout UserInfoLayout = new javax.swing.GroupLayout(UserInfo);
+        UserInfo.setLayout(UserInfoLayout);
+        UserInfoLayout.setHorizontalGroup(
+            UserInfoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(UserRole, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(UserName, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
+        UserInfoLayout.setVerticalGroup(
+            UserInfoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(UserInfoLayout.createSequentialGroup()
+                .addComponent(UserRole, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(UserName))
+        );
+
+        jSeparator1.setBackground(new java.awt.Color(255, 255, 255));
+        jSeparator1.setForeground(new java.awt.Color(255, 255, 255));
+
+        MainNav.setBackground(new java.awt.Color(34, 151, 206));
+        MainNav.setPreferredSize(new java.awt.Dimension(38, 430));
+
+        DashboardNavButton.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        DashboardNavButton.setForeground(new java.awt.Color(226, 226, 226));
+        DashboardNavButton.setText("Dashboard");
+        DashboardNavButton.setBackground(new java.awt.Color(34, 151, 206));
+        DashboardNavButton.setOpaque(true);
+        DashboardNavButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        DashboardNavButton.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
+        DashboardNavButton.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                DashboardNavButtonMouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                DashboardNavButtonMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                DashboardNavButtonMouseExited(evt);
+            }
+        });
+
+        NavButton1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        NavButton1.setForeground(new java.awt.Color(226, 226, 226));
+        NavButton1.setText("Add User");
+        NavButton1.setBackground(new java.awt.Color(30, 138, 190));
+        NavButton1.setOpaque(true);
+        NavButton1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        NavButton1.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
+
+        NavButton2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        NavButton2.setForeground(new java.awt.Color(226, 226, 226));
+        NavButton2.setText("Audit Logs");
+        NavButton2.setBackground(new java.awt.Color(34, 151, 206));
+        NavButton2.setOpaque(true);
+        NavButton2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        NavButton2.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
+        NavButton2.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                NavButton2MouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                NavButton2MouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                NavButton2MouseExited(evt);
+            }
+        });
+
+        jSeparator2.setBackground(new java.awt.Color(255, 255, 255));
+        jSeparator2.setForeground(new java.awt.Color(255, 255, 255));
+
+        LogoutButton.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        LogoutButton.setForeground(new java.awt.Color(226, 226, 226));
+        LogoutButton.setText("Logout");
+        LogoutButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        LogoutButton.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
+        LogoutButton.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                LogoutButtonMouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                LogoutButtonMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                LogoutButtonMouseExited(evt);
+            }
+        });
+
+        javax.swing.GroupLayout MainNavLayout = new javax.swing.GroupLayout(MainNav);
+        MainNav.setLayout(MainNavLayout);
+        MainNavLayout.setHorizontalGroup(
+            MainNavLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(DashboardNavButton, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(NavButton1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(NavButton2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 181, Short.MAX_VALUE)
+            .addComponent(jSeparator2)
+            .addComponent(LogoutButton, javax.swing.GroupLayout.DEFAULT_SIZE, 181, Short.MAX_VALUE)
+        );
+        MainNavLayout.setVerticalGroup(
+            MainNavLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(MainNavLayout.createSequentialGroup()
+                .addGap(16, 16, 16)
+                .addComponent(DashboardNavButton, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0)
+                .addComponent(NavButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0)
+                .addComponent(NavButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 236, Short.MAX_VALUE)
+                .addComponent(jSeparator2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(LogoutButton, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18))
+        );
+
+        javax.swing.GroupLayout SidebarLayout = new javax.swing.GroupLayout(Sidebar);
+        Sidebar.setLayout(SidebarLayout);
+        SidebarLayout.setHorizontalGroup(
+            SidebarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(UserInfo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jSeparator1)
+            .addComponent(MainNav, javax.swing.GroupLayout.DEFAULT_SIZE, 181, Short.MAX_VALUE)
+        );
+        SidebarLayout.setVerticalGroup(
+            SidebarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(SidebarLayout.createSequentialGroup()
+                .addComponent(UserInfo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 4, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(MainNav, javax.swing.GroupLayout.DEFAULT_SIZE, 435, Short.MAX_VALUE))
+        );
+
+        PageTitle.setBackground(new java.awt.Color(0, 18, 11));
+        PageTitle.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        PageTitle.setText("Create a User");
+
+        SystemTitle.setText("Supply Chain Tracking System");
+
+        javax.swing.GroupLayout HeaderLayout = new javax.swing.GroupLayout(Header);
+        Header.setLayout(HeaderLayout);
+        HeaderLayout.setHorizontalGroup(
+            HeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(HeaderLayout.createSequentialGroup()
+                .addGap(37, 37, 37)
+                .addComponent(PageTitle)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 348, Short.MAX_VALUE)
+                .addComponent(SystemTitle)
+                .addGap(19, 19, 19))
+        );
+        HeaderLayout.setVerticalGroup(
+            HeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(HeaderLayout.createSequentialGroup()
+                .addGap(21, 21, 21)
+                .addGroup(HeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(PageTitle)
+                    .addComponent(SystemTitle))
+                .addContainerGap(11, Short.MAX_VALUE))
+        );
+
+        Data.setBackground(new java.awt.Color(226, 226, 226));
+
+        NameLabel.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        NameLabel.setText("Name");
+
+        EmailLabel.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        EmailLabel.setText("Email");
+
+        PasswordLabel.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        PasswordLabel.setText("Password");
+
+        RoleLabel.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        RoleLabel.setText("Role");
+
+        RoleComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select a role...", "Manufacturer", "Retialer", "Shipper", "Admin", "Supply Chain Manager", "Warehouse Manager" }));
+        RoleComboBox.addActionListener(this::RoleComboBoxActionPerformed);
+
+        DynamicLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        DynamicLabel1.setText("Department");
+        DynamicLabel1.setVisible(false);
+
+        DynamicField1.setVisible(false);
+
+        DynamicLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        DynamicLabel2.setText("Region");
+        DynamicLabel2.setVisible(false);
+
+        DynamicField2.setVisible(false);
+
+        CreateUserButton.setBackground(new java.awt.Color(34, 151, 206));
+        CreateUserButton.setText("Create User");
+        CreateUserButton.addActionListener(this::CreateUserButtonActionPerformed);
+
+        javax.swing.GroupLayout FormLayout = new javax.swing.GroupLayout(Form);
+        Form.setLayout(FormLayout);
+        FormLayout.setHorizontalGroup(
+            FormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 567, Short.MAX_VALUE)
+            .addGroup(FormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(FormLayout.createSequentialGroup()
+                    .addGap(66, 66, 66)
+                    .addGroup(FormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addComponent(CreateUserButton)
+                        .addGroup(FormLayout.createSequentialGroup()
+                            .addGroup(FormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(EmailLabel)
+                                .addComponent(NameLabel)
+                                .addComponent(PasswordLabel)
+                                .addComponent(RoleLabel)
+                                .addComponent(DynamicLabel1)
+                                .addComponent(DynamicLabel2))
+                            .addGap(62, 62, 62)
+                            .addGroup(FormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(NameField)
+                                .addComponent(EmailField)
+                                .addComponent(PasswordField)
+                                .addComponent(DynamicField1)
+                                .addComponent(DynamicField2, javax.swing.GroupLayout.PREFERRED_SIZE, 273, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(RoleComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                    .addContainerGap(68, Short.MAX_VALUE)))
+        );
+        FormLayout.setVerticalGroup(
+            FormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 336, Short.MAX_VALUE)
+            .addGroup(FormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(FormLayout.createSequentialGroup()
+                    .addGap(33, 33, 33)
+                    .addGroup(FormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(NameLabel)
+                        .addComponent(NameField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGap(18, 18, 18)
+                    .addGroup(FormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(EmailLabel)
+                        .addComponent(EmailField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGap(18, 18, 18)
+                    .addGroup(FormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(PasswordLabel)
+                        .addComponent(PasswordField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGap(18, 18, 18)
+                    .addGroup(FormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(RoleLabel)
+                        .addComponent(RoleComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                    .addGroup(FormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(DynamicLabel1)
+                        .addComponent(DynamicField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                    .addGroup(FormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(DynamicLabel2)
+                        .addComponent(DynamicField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                    .addComponent(CreateUserButton)
+                    .addContainerGap(34, Short.MAX_VALUE)))
+        );
+
+        NewUser.setVisible(false);
+
+        UserCreatedLabel.setForeground(new java.awt.Color(34, 197, 94));
+        UserCreatedLabel.setText("User Created Successfully");
+
+        NewUserDataTable.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null}
+            },
+            new String [] {
+                "Name", "Email", "Role", "Department", "Region"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        NewUserData.setViewportView(NewUserDataTable);
+
+        javax.swing.GroupLayout NewUserLayout = new javax.swing.GroupLayout(NewUser);
+        NewUser.setLayout(NewUserLayout);
+        NewUserLayout.setHorizontalGroup(
+            NewUserLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(NewUserLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(UserCreatedLabel)
+                .addContainerGap(429, Short.MAX_VALUE))
+            .addGroup(NewUserLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addComponent(NewUserData, javax.swing.GroupLayout.DEFAULT_SIZE, 569, Short.MAX_VALUE))
+        );
+        NewUserLayout.setVerticalGroup(
+            NewUserLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(NewUserLayout.createSequentialGroup()
+                .addComponent(UserCreatedLabel)
+                .addGap(0, 54, Short.MAX_VALUE))
+            .addGroup(NewUserLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, NewUserLayout.createSequentialGroup()
+                    .addGap(0, 18, Short.MAX_VALUE)
+                    .addComponent(NewUserData, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)))
+        );
+
+        javax.swing.GroupLayout DataLayout = new javax.swing.GroupLayout(Data);
+        Data.setLayout(DataLayout);
+        DataLayout.setHorizontalGroup(
+            DataLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 674, Short.MAX_VALUE)
+            .addGroup(DataLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, DataLayout.createSequentialGroup()
+                    .addGap(54, 54, 54)
+                    .addComponent(Form, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGap(53, 53, 53)))
+            .addGroup(DataLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(DataLayout.createSequentialGroup()
+                    .addGap(53, 53, 53)
+                    .addComponent(NewUser, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addContainerGap(52, Short.MAX_VALUE)))
+        );
+        DataLayout.setVerticalGroup(
+            DataLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 444, Short.MAX_VALUE)
+            .addGroup(DataLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, DataLayout.createSequentialGroup()
+                    .addGap(27, 27, 27)
+                    .addComponent(Form, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(81, 81, 81)))
+            .addGroup(DataLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, DataLayout.createSequentialGroup()
+                    .addContainerGap(368, Short.MAX_VALUE)
+                    .addComponent(NewUser, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+        );
+
+        javax.swing.GroupLayout MainContentLayout = new javax.swing.GroupLayout(MainContent);
+        MainContent.setLayout(MainContentLayout);
+        MainContentLayout.setHorizontalGroup(
+            MainContentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(Header, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(Data, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
+        MainContentLayout.setVerticalGroup(
+            MainContentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(MainContentLayout.createSequentialGroup()
+                .addComponent(Header, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(Data, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(Sidebar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0)
+                .addComponent(MainContent, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addComponent(Sidebar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(MainContent, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void NavButton2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_NavButton2MouseClicked
+        new AuditLogs().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_NavButton2MouseClicked
+
+    private void NavButton2MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_NavButton2MouseEntered
+        NavButton2.setBackground(new java.awt.Color(30, 138, 190));
+    }//GEN-LAST:event_NavButton2MouseEntered
+
+    private void NavButton2MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_NavButton2MouseExited
+        NavButton2.setBackground(new java.awt.Color(34, 151, 206));
+    }//GEN-LAST:event_NavButton2MouseExited
+
+    private void LogoutButtonMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_LogoutButtonMouseClicked
+        Session.userId = -1;
+        Session.name = null;
+        Session.role = null;
+
+        new LoginForm().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_LogoutButtonMouseClicked
+
+    private void LogoutButtonMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_LogoutButtonMouseEntered
+        LogoutButton.setForeground(new java.awt.Color(231, 76, 60));
+    }//GEN-LAST:event_LogoutButtonMouseEntered
+
+    private void LogoutButtonMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_LogoutButtonMouseExited
+        LogoutButton.setForeground(new java.awt.Color(226, 226, 226));
+    }//GEN-LAST:event_LogoutButtonMouseExited
+
+    private void RoleComboBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RoleComboBoxActionPerformed
+        String role = (String) RoleComboBox.getSelectedItem();
+
+        switch (role) {
+            case "Manufacturer":
+                DynamicLabel1.setText("Factory Name");
+                DynamicLabel1.setVisible(true);
+                DynamicField1.setVisible(true);
+                DynamicLabel2.setVisible(false);
+                DynamicField2.setVisible(false);
+                break;
+            case "Admin":
+                DynamicLabel1.setText("Access Level");
+                DynamicLabel1.setVisible(true);
+                DynamicField1.setVisible(true);
+                DynamicLabel2.setVisible(false);
+                DynamicField2.setVisible(false);
+                break;
+            case "Shipper":
+                DynamicLabel1.setText("Company Name");
+                DynamicLabel1.setVisible(true);
+                DynamicField1.setVisible(true);
+                DynamicLabel2.setVisible(false);
+                DynamicField2.setVisible(false);
+                break;
+            case "Supply Chain Manager":
+                DynamicLabel1.setText("Department");
+                DynamicLabel1.setVisible(true);
+                DynamicField1.setVisible(true);
+                DynamicLabel2.setText("Region");
+                DynamicLabel2.setVisible(true);
+                DynamicField2.setVisible(true);
+                break;
+            default:
+                DynamicLabel1.setVisible(false);
+                DynamicField1.setVisible(false);
+                DynamicLabel2.setVisible(false);
+                DynamicField2.setVisible(false);
+        }
+    }//GEN-LAST:event_RoleComboBoxActionPerformed
+
+    private void DashboardNavButtonMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_DashboardNavButtonMouseClicked
+        new Dashboard().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_DashboardNavButtonMouseClicked
+
+    private void DashboardNavButtonMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_DashboardNavButtonMouseEntered
+        DashboardNavButton.setBackground(new java.awt.Color(30, 138, 190));
+    }//GEN-LAST:event_DashboardNavButtonMouseEntered
+
+    private void DashboardNavButtonMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_DashboardNavButtonMouseExited
+        DashboardNavButton.setBackground(new java.awt.Color(34, 151, 206));
+    }//GEN-LAST:event_DashboardNavButtonMouseExited
+
+    private void CreateUserButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CreateUserButtonActionPerformed
+        NewUser.setVisible(true);
+    }//GEN-LAST:event_CreateUserButtonActionPerformed
 
     /**
      * @param args the command line arguments
@@ -70,5 +560,39 @@ public class Users extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton CreateUserButton;
+    private javax.swing.JLabel DashboardNavButton;
+    private javax.swing.JPanel Data;
+    private javax.swing.JTextField DynamicField1;
+    private javax.swing.JTextField DynamicField2;
+    private javax.swing.JLabel DynamicLabel1;
+    private javax.swing.JLabel DynamicLabel2;
+    private javax.swing.JTextField EmailField;
+    private javax.swing.JLabel EmailLabel;
+    private javax.swing.JPanel Form;
+    private javax.swing.JPanel Header;
+    private javax.swing.JLabel LogoutButton;
+    private javax.swing.JPanel MainContent;
+    private javax.swing.JPanel MainNav;
+    private javax.swing.JTextField NameField;
+    private javax.swing.JLabel NameLabel;
+    private javax.swing.JLabel NavButton1;
+    private javax.swing.JLabel NavButton2;
+    private javax.swing.JPanel NewUser;
+    private javax.swing.JScrollPane NewUserData;
+    private javax.swing.JTable NewUserDataTable;
+    private javax.swing.JLabel PageTitle;
+    private javax.swing.JPasswordField PasswordField;
+    private javax.swing.JLabel PasswordLabel;
+    private javax.swing.JComboBox<String> RoleComboBox;
+    private javax.swing.JLabel RoleLabel;
+    private javax.swing.JPanel Sidebar;
+    private javax.swing.JLabel SystemTitle;
+    private javax.swing.JLabel UserCreatedLabel;
+    private javax.swing.JPanel UserInfo;
+    private javax.swing.JLabel UserName;
+    private javax.swing.JLabel UserRole;
+    private javax.swing.JSeparator jSeparator1;
+    private javax.swing.JSeparator jSeparator2;
     // End of variables declaration//GEN-END:variables
 }

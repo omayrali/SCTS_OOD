@@ -25,6 +25,22 @@ public class BatchDB {
         }
     }
 
+    public int addBatchReturnId(Batch b, int manufacturerId) {
+        try {
+            Statement stmt = conn.createStatement();
+            stmt.executeUpdate("INSERT INTO batch (quantity_produced, production_date, manufacturer_id, status) VALUES ("
+                    + b.getQuantityProduced() + ", '" + b.getProductionDate() + "', "
+                    + manufacturerId + ", '" + b.getStatus() + "')", Statement.RETURN_GENERATED_KEYS);
+            ResultSet rs = stmt.getGeneratedKeys();
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        } catch (Exception e) {
+            System.err.println("DATABASE INSERTION ERROR: " + e.toString());
+        }
+        return -1;
+    }
+
     public void deleteBatch(int batchId) {
         try {
             Statement stmt = conn.createStatement();

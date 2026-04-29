@@ -1,8 +1,11 @@
 package entities;
 
+import database.NotificationDB;
 import enums.InventoryLevel;
 import java.util.ArrayList;
-import java.util.List;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import main.Session;
 import patterns.observer.Observer;
 import patterns.observer.Subject;
 
@@ -11,20 +14,20 @@ public class Inventory implements Subject {
     private int inventoryId;
     private ArrayList<InventoryItem> items;
     private Warehouse warehouse;
-    private List<Observer> observers;
+    private Map<Observer, Integer> observers;
 
     public Inventory() {
         this.inventoryId = 0;
         this.items = new ArrayList<>();
         this.warehouse = new Warehouse();
-        this.observers = new ArrayList<>();
+        this.observers = new LinkedHashMap<>();
     }
 
-    public Inventory(int inventoryId, ArrayList<InventoryItem> items, Warehouse warehouse, List<Observer> observers) {
+    public Inventory(int inventoryId, ArrayList<InventoryItem> items, Warehouse warehouse, Map<Observer, Integer> observers) {
         this.inventoryId = inventoryId;
         this.items = items;
         this.warehouse = warehouse;
-        this.observers = (observers != null) ? observers : new ArrayList<>();
+        this.observers = (observers != null) ? observers : new LinkedHashMap<Observer, Integer>();
     }
 
     public int getInventoryId() {
@@ -76,13 +79,12 @@ public class Inventory implements Subject {
     }
 
     @Override
-    public void registerObserver(Observer observer) {
+    public void registerObserver(Observer observer, int userId) {
         if (observer == null) {
             return;
         }
-
-        if (!observers.contains(observer)) {
-            observers.add(observer);
+        if (!observers.containsKey(observer)) {
+            observers.put(observer, userId);
         }
     }
 
@@ -93,8 +95,14 @@ public class Inventory implements Subject {
 
     @Override
     public void notifyObservers(String eventMessage) {
-        for (Observer observer : observers) {
+        NotificationDB ndb = new NotificationDB(Session.db);
+        for (Map.Entry<Observer, Integer> entry : observers.entrySet()) {
+            Observer observer = entry.getKey();
+            int userId = entry.getValue();
             observer.update(eventMessage);
+            if (observer instanceof Retailer || observer instanceof SupplyChainManager) {
+                ndb.addNotification(userId, eventMessage);
+            }
         }
     }
 
