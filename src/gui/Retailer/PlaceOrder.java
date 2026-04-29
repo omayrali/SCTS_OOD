@@ -305,8 +305,9 @@ public class PlaceOrder extends javax.swing.JFrame {
         DashboardNavButton.setForeground(new java.awt.Color(226, 226, 226));
         DashboardNavButton.setText("Dashboard");
         DashboardNavButton.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
-        GoodsCatalogBTN.setBackground(new java.awt.Color(34, 151, 206));
-        GoodsCatalogBTN.setOpaque(true);
+        DashboardNavButton.setBackground(new java.awt.Color(34, 151, 206));
+        DashboardNavButton.setOpaque(true);
+        DashboardNavButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         DashboardNavButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         DashboardNavButton.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -323,6 +324,9 @@ public class PlaceOrder extends javax.swing.JFrame {
         PlaceOrderBTN.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         PlaceOrderBTN.setForeground(new java.awt.Color(226, 226, 226));
         PlaceOrderBTN.setText("Place Order");
+        PlaceOrderBTN.setBackground(new java.awt.Color(30, 138, 190));
+        PlaceOrderBTN.setOpaque(true);
+        PlaceOrderBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         PlaceOrderBTN.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
         PlaceOrderBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         PlaceOrderBTN.setBackground(new java.awt.Color(30, 138, 190));
@@ -334,6 +338,7 @@ public class PlaceOrder extends javax.swing.JFrame {
         GoodsCatalogBTN.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
         GoodsCatalogBTN.setBackground(new java.awt.Color(34, 151, 206));
         GoodsCatalogBTN.setOpaque(true);
+        GoodsCatalogBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         GoodsCatalogBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         GoodsCatalogBTN.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -353,6 +358,7 @@ public class PlaceOrder extends javax.swing.JFrame {
         LogoutButton.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         LogoutButton.setForeground(new java.awt.Color(226, 226, 226));
         LogoutButton.setText("Logout");
+        LogoutButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         LogoutButton.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
         LogoutButton.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {

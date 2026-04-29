@@ -575,7 +575,7 @@
                 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="e2" green="e2" red="e2" type="rgb"/>
                 </Property>
-                <Property name="text" type="java.lang.String" value="Dashboard"/>
+                <Property name="text" type="java.lang.String" value="Dashboard" postCode="DashboardNavButton.setBackground(new java.awt.Color(30, 138, 190));&#xa;DashboardNavButton.setOpaque(true);&#xa;DashboardNavButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));"/>
                 <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                   <Border info="org.netbeans.modules.form.compat2.border.EmptyBorderInfo">
                     <EmptyBorder bottom="0" left="4" right="0" top="0"/>
@@ -613,7 +613,7 @@
                 <EventHandler event="mouseExited" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="PlaceOrderBTNMouseExited"/>
               </Events>
               <AuxValues>
-                <AuxValue name="JavaCodeGenerator_InitCodePost" type="java.lang.String" value="PlaceOrderBTN.setBackground(new java.awt.Color(34, 151, 206));&#xa;PlaceOrderBTN.setOpaque(true);"/>
+                <AuxValue name="JavaCodeGenerator_InitCodePost" type="java.lang.String" value="PlaceOrderBTN.setBackground(new java.awt.Color(34, 151, 206));&#xa;PlaceOrderBTN.setOpaque(true);&#xa;PlaceOrderBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));"/>
               </AuxValues>
             </Component>
             <Component class="javax.swing.JLabel" name="GoodsCatalogBTN">
@@ -640,7 +640,7 @@
                 <EventHandler event="mouseExited" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="GoodsCatalogBTNMouseExited"/>
               </Events>
               <AuxValues>
-                <AuxValue name="JavaCodeGenerator_InitCodePost" type="java.lang.String" value="GoodsCatalogBTN.setBackground(new java.awt.Color(34, 151, 206));&#xa;GoodsCatalogBTN.setOpaque(true);"/>
+                <AuxValue name="JavaCodeGenerator_InitCodePost" type="java.lang.String" value="GoodsCatalogBTN.setBackground(new java.awt.Color(34, 151, 206));&#xa;GoodsCatalogBTN.setOpaque(true);&#xa;GoodsCatalogBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));"/>
               </AuxValues>
             </Component>
             <Component class="javax.swing.JSeparator" name="jSeparator2">
@@ -661,7 +661,7 @@
                 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="e2" green="e2" red="e2" type="rgb"/>
                 </Property>
-                <Property name="text" type="java.lang.String" value="Logout"/>
+                <Property name="text" type="java.lang.String" value="Logout" postCode="LogoutButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));"/>
                 <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                   <Border info="org.netbeans.modules.form.compat2.border.EmptyBorderInfo">
                     <EmptyBorder bottom="0" left="4" right="0" top="0"/>
@@ -850,7 +850,7 @@
                               <Component id="Stat1Label2" min="-2" max="-2" attributes="0"/>
                               <EmptySpace type="separate" max="-2" attributes="0"/>
                               <Component id="Stat1Number2" min="-2" pref="46" max="-2" attributes="0"/>
-                              <EmptySpace pref="8" max="32767" attributes="0"/>
+                              <EmptySpace max="32767" attributes="0"/>
                           </Group>
                       </Group>
                     </DimensionLayout>

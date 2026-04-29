@@ -359,6 +359,9 @@ public class Dashboard extends javax.swing.JFrame {
         DashboardNavButton.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         DashboardNavButton.setForeground(new java.awt.Color(226, 226, 226));
         DashboardNavButton.setText("Dashboard");
+        DashboardNavButton.setBackground(new java.awt.Color(30, 138, 190));
+        DashboardNavButton.setOpaque(true);
+        DashboardNavButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         DashboardNavButton.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
         DashboardNavButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         DashboardNavButton.setBackground(new java.awt.Color(30, 138, 190));
@@ -371,6 +374,7 @@ public class Dashboard extends javax.swing.JFrame {
         PlaceOrderBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         PlaceOrderBTN.setBackground(new java.awt.Color(34, 151, 206));
         PlaceOrderBTN.setOpaque(true);
+        PlaceOrderBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         PlaceOrderBTN.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 PlaceOrderBTNMouseClicked(evt);
@@ -390,6 +394,7 @@ public class Dashboard extends javax.swing.JFrame {
         GoodsCatalogBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         GoodsCatalogBTN.setBackground(new java.awt.Color(34, 151, 206));
         GoodsCatalogBTN.setOpaque(true);
+        GoodsCatalogBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         GoodsCatalogBTN.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 GoodsCatalogBTNMouseClicked(evt);
@@ -408,6 +413,7 @@ public class Dashboard extends javax.swing.JFrame {
         LogoutButton.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         LogoutButton.setForeground(new java.awt.Color(226, 226, 226));
         LogoutButton.setText("Logout");
+        LogoutButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         LogoutButton.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
         LogoutButton.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -526,7 +532,7 @@ public class Dashboard extends javax.swing.JFrame {
                 .addComponent(Stat1Label2)
                 .addGap(18, 18, 18)
                 .addComponent(Stat1Number2, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(8, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         Stat8.setBackground(new java.awt.Color(34, 151, 206));
@@ -721,7 +727,7 @@ public class Dashboard extends javax.swing.JFrame {
     }//GEN-LAST:event_PlaceOrderBTNMouseClicked
 
     private void PlaceOrderBTNMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_PlaceOrderBTNMouseEntered
-    PlaceOrderBTN.setBackground(new java.awt.Color(25, 118, 163));
+    PlaceOrderBTN.setBackground(new java.awt.Color(30, 138, 190));
 
     }//GEN-LAST:event_PlaceOrderBTNMouseEntered
 
