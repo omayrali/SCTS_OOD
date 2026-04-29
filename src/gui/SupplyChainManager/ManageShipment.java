@@ -53,8 +53,32 @@ public class ManageShipment extends javax.swing.JFrame {
         PageTitle = new javax.swing.JLabel();
         SystemTitle = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
+        CreateShipmentForm = new javax.swing.JPanel();
+        DataField1 = new javax.swing.JPanel();
+        ShipmentDateLabel = new javax.swing.JLabel();
+        ShipmentDateField = new javax.swing.JTextField();
+        DataField4 = new javax.swing.JPanel();
+        DeliveryDateLabel = new javax.swing.JLabel();
+        DeliveryDateField = new javax.swing.JTextField();
+        DataField5 = new javax.swing.JPanel();
+        ShipperIDLabel = new javax.swing.JLabel();
+        ShipperIDField = new javax.swing.JTextField();
+        DataField6 = new javax.swing.JPanel();
+        StrategyLabel = new javax.swing.JLabel();
+        StrategyValue = new javax.swing.JComboBox<>();
+        CreationButton = new javax.swing.JButton();
+        jLabel2 = new javax.swing.JLabel();
+        jPanel1 = new javax.swing.JPanel();
+        CreationButton1 = new javax.swing.JButton();
+        DataField7 = new javax.swing.JPanel();
+        ShipperIDLabel1 = new javax.swing.JLabel();
+        ShipperIDField1 = new javax.swing.JTextField();
+        DataField8 = new javax.swing.JPanel();
+        ShipperIDLabel2 = new javax.swing.JLabel();
+        jComboBox1 = new javax.swing.JComboBox<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setBackground(new java.awt.Color(226, 226, 226));
 
         Sidebar.setBackground(new java.awt.Color(34, 151, 206));
 
@@ -197,7 +221,7 @@ public class ManageShipment extends javax.swing.JFrame {
                 .addComponent(GenerateReportBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(ManageShipmentBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 207, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 389, Short.MAX_VALUE)
                 .addComponent(jSeparator2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(LogoutButton, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -219,7 +243,7 @@ public class ManageShipment extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 4, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(MainNav, javax.swing.GroupLayout.DEFAULT_SIZE, 454, Short.MAX_VALUE))
+                .addComponent(MainNav, javax.swing.GroupLayout.DEFAULT_SIZE, 636, Short.MAX_VALUE))
         );
 
         PageTitle.setBackground(new java.awt.Color(0, 18, 11));
@@ -235,7 +259,7 @@ public class ManageShipment extends javax.swing.JFrame {
             .addGroup(HeaderLayout.createSequentialGroup()
                 .addGap(37, 37, 37)
                 .addComponent(PageTitle)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 294, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(SystemTitle)
                 .addGap(19, 19, 19))
         );
@@ -252,6 +276,245 @@ public class ManageShipment extends javax.swing.JFrame {
         jLabel1.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
         jLabel1.setText("Create New Shipment");
 
+        ShipmentDateLabel.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        ShipmentDateLabel.setText("Shipment Date");
+
+        ShipmentDateField.addActionListener(this::ShipmentDateFieldActionPerformed);
+
+        javax.swing.GroupLayout DataField1Layout = new javax.swing.GroupLayout(DataField1);
+        DataField1.setLayout(DataField1Layout);
+        DataField1Layout.setHorizontalGroup(
+            DataField1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(DataField1Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addComponent(ShipmentDateLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(ShipmentDateField, javax.swing.GroupLayout.PREFERRED_SIZE, 290, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
+        DataField1Layout.setVerticalGroup(
+            DataField1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, DataField1Layout.createSequentialGroup()
+                .addContainerGap(20, Short.MAX_VALUE)
+                .addGroup(DataField1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(ShipmentDateLabel)
+                    .addComponent(ShipmentDateField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(15, 15, 15))
+        );
+
+        DeliveryDateLabel.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        DeliveryDateLabel.setText("Delivery Date");
+
+        DeliveryDateField.addActionListener(this::DeliveryDateFieldActionPerformed);
+
+        javax.swing.GroupLayout DataField4Layout = new javax.swing.GroupLayout(DataField4);
+        DataField4.setLayout(DataField4Layout);
+        DataField4Layout.setHorizontalGroup(
+            DataField4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(DataField4Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addComponent(DeliveryDateLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(DeliveryDateField, javax.swing.GroupLayout.PREFERRED_SIZE, 290, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(134, Short.MAX_VALUE))
+        );
+        DataField4Layout.setVerticalGroup(
+            DataField4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, DataField4Layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addGroup(DataField4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(DeliveryDateLabel)
+                    .addComponent(DeliveryDateField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18))
+        );
+
+        ShipperIDLabel.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        ShipperIDLabel.setText("Shipper ID");
+
+        ShipperIDField.addActionListener(this::ShipperIDFieldActionPerformed);
+
+        javax.swing.GroupLayout DataField5Layout = new javax.swing.GroupLayout(DataField5);
+        DataField5.setLayout(DataField5Layout);
+        DataField5Layout.setHorizontalGroup(
+            DataField5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(DataField5Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addComponent(ShipperIDLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(ShipperIDField, javax.swing.GroupLayout.PREFERRED_SIZE, 290, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(134, Short.MAX_VALUE))
+        );
+        DataField5Layout.setVerticalGroup(
+            DataField5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, DataField5Layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addGroup(DataField5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(ShipperIDLabel)
+                    .addComponent(ShipperIDField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18))
+        );
+
+        StrategyLabel.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        StrategyLabel.setText("Strategy");
+
+        StrategyValue.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Land", "Air", "Sea", "Item 4" }));
+
+        javax.swing.GroupLayout DataField6Layout = new javax.swing.GroupLayout(DataField6);
+        DataField6.setLayout(DataField6Layout);
+        DataField6Layout.setHorizontalGroup(
+            DataField6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(DataField6Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addComponent(StrategyLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(StrategyValue, javax.swing.GroupLayout.PREFERRED_SIZE, 289, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(135, Short.MAX_VALUE))
+        );
+        DataField6Layout.setVerticalGroup(
+            DataField6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, DataField6Layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addGroup(DataField6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(StrategyLabel)
+                    .addComponent(StrategyValue, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18))
+        );
+
+        CreationButton.setBackground(new java.awt.Color(34, 151, 206));
+        CreationButton.setForeground(new java.awt.Color(226, 226, 226));
+        CreationButton.setText("Create Shipment");
+        CreationButton.setBorder(null);
+        CreationButton.addActionListener(this::CreationButtonActionPerformed);
+
+        javax.swing.GroupLayout CreateShipmentFormLayout = new javax.swing.GroupLayout(CreateShipmentForm);
+        CreateShipmentForm.setLayout(CreateShipmentFormLayout);
+        CreateShipmentFormLayout.setHorizontalGroup(
+            CreateShipmentFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(CreateShipmentFormLayout.createSequentialGroup()
+                .addGroup(CreateShipmentFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(CreateShipmentFormLayout.createSequentialGroup()
+                        .addGap(18, 18, 18)
+                        .addGroup(CreateShipmentFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(DataField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(DataField4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(DataField5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(DataField6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(CreateShipmentFormLayout.createSequentialGroup()
+                        .addGap(35, 35, 35)
+                        .addComponent(CreationButton, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        CreateShipmentFormLayout.setVerticalGroup(
+            CreateShipmentFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(CreateShipmentFormLayout.createSequentialGroup()
+                .addGap(0, 0, 0)
+                .addComponent(DataField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0)
+                .addComponent(DataField4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0)
+                .addComponent(DataField5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0)
+                .addComponent(DataField6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(CreationButton, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(19, Short.MAX_VALUE))
+        );
+
+        jLabel2.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
+        jLabel2.setText("Update Exisiting Shipment");
+
+        CreationButton1.setBackground(new java.awt.Color(34, 151, 206));
+        CreationButton1.setForeground(new java.awt.Color(226, 226, 226));
+        CreationButton1.setText("Update Shipment");
+        CreationButton1.setBorder(null);
+        CreationButton1.addActionListener(this::CreationButton1ActionPerformed);
+
+        ShipperIDLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        ShipperIDLabel1.setText("Shipper ID");
+
+        ShipperIDField1.addActionListener(this::ShipperIDField1ActionPerformed);
+
+        javax.swing.GroupLayout DataField7Layout = new javax.swing.GroupLayout(DataField7);
+        DataField7.setLayout(DataField7Layout);
+        DataField7Layout.setHorizontalGroup(
+            DataField7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(DataField7Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addComponent(ShipperIDLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(ShipperIDField1, javax.swing.GroupLayout.PREFERRED_SIZE, 290, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(134, Short.MAX_VALUE))
+        );
+        DataField7Layout.setVerticalGroup(
+            DataField7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, DataField7Layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addGroup(DataField7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(ShipperIDLabel1)
+                    .addComponent(ShipperIDField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18))
+        );
+
+        ShipperIDLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        ShipperIDLabel2.setText("New State");
+
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "In Tranist", "Deliverd", "Cancelled", " " }));
+
+        javax.swing.GroupLayout DataField8Layout = new javax.swing.GroupLayout(DataField8);
+        DataField8.setLayout(DataField8Layout);
+        DataField8Layout.setHorizontalGroup(
+            DataField8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(DataField8Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addComponent(ShipperIDLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 288, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(136, Short.MAX_VALUE))
+        );
+        DataField8Layout.setVerticalGroup(
+            DataField8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, DataField8Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(DataField8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jComboBox1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(ShipperIDLabel2, javax.swing.GroupLayout.Alignment.TRAILING))
+                .addGap(18, 18, 18))
+        );
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(DataField8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(20, 20, 20)
+                        .addComponent(CreationButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel1Layout.createSequentialGroup()
+                    .addContainerGap()
+                    .addComponent(DataField7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addContainerGap(72, Short.MAX_VALUE)
+                .addComponent(DataField8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(CreationButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(9, 9, 9))
+            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel1Layout.createSequentialGroup()
+                    .addGap(28, 28, 28)
+                    .addComponent(DataField7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addContainerGap(100, Short.MAX_VALUE)))
+        );
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -261,8 +524,22 @@ public class ManageShipment extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(Header, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(33, 33, 33)
-                        .addComponent(jLabel1)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(CreateShipmentForm, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGap(33, 33, 33)
+                                        .addComponent(jLabel1))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGap(26, 26, 26)
+                                        .addComponent(jLabel2))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGap(26, 26, 26)
+                                        .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addGap(0, 45, Short.MAX_VALUE)))
                         .addContainerGap())))
         );
         layout.setVerticalGroup(
@@ -272,7 +549,13 @@ public class ManageShipment extends javax.swing.JFrame {
                 .addComponent(Header, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jLabel1)
-                .addGap(0, 0, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(CreateShipmentForm, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(30, 30, 30)
+                .addComponent(jLabel2)
+                .addGap(18, 18, 18)
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
@@ -332,6 +615,29 @@ public class ManageShipment extends javax.swing.JFrame {
         GenerateReportBTN.setBackground(new java.awt.Color(34, 151, 206));
     }//GEN-LAST:event_GenerateReportBTNMouseExited
 
+    private void CreationButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CreationButtonActionPerformed
+    }//GEN-LAST:event_CreationButtonActionPerformed
+
+    private void DeliveryDateFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DeliveryDateFieldActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_DeliveryDateFieldActionPerformed
+
+    private void ShipmentDateFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ShipmentDateFieldActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_ShipmentDateFieldActionPerformed
+
+    private void ShipperIDFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ShipperIDFieldActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_ShipperIDFieldActionPerformed
+
+    private void ShipperIDField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ShipperIDField1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_ShipperIDField1ActionPerformed
+
+    private void CreationButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CreationButton1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_CreationButton1ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -358,7 +664,18 @@ public class ManageShipment extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel CreateShipmentForm;
+    private javax.swing.JButton CreationButton;
+    private javax.swing.JButton CreationButton1;
     private javax.swing.JLabel DashboardNavButton;
+    private javax.swing.JPanel DataField1;
+    private javax.swing.JPanel DataField4;
+    private javax.swing.JPanel DataField5;
+    private javax.swing.JPanel DataField6;
+    private javax.swing.JPanel DataField7;
+    private javax.swing.JPanel DataField8;
+    private javax.swing.JTextField DeliveryDateField;
+    private javax.swing.JLabel DeliveryDateLabel;
     private javax.swing.JLabel EventTimelineBTN;
     private javax.swing.JLabel GenerateReportBTN;
     private javax.swing.JPanel Header;
@@ -366,12 +683,24 @@ public class ManageShipment extends javax.swing.JFrame {
     private javax.swing.JPanel MainNav;
     private javax.swing.JLabel ManageShipmentBTN;
     private javax.swing.JLabel PageTitle;
+    private javax.swing.JTextField ShipmentDateField;
+    private javax.swing.JLabel ShipmentDateLabel;
+    private javax.swing.JTextField ShipperIDField;
+    private javax.swing.JTextField ShipperIDField1;
+    private javax.swing.JLabel ShipperIDLabel;
+    private javax.swing.JLabel ShipperIDLabel1;
+    private javax.swing.JLabel ShipperIDLabel2;
     private javax.swing.JPanel Sidebar;
+    private javax.swing.JLabel StrategyLabel;
+    private javax.swing.JComboBox<String> StrategyValue;
     private javax.swing.JLabel SystemTitle;
     private javax.swing.JPanel UserInfo;
     private javax.swing.JLabel UserName;
     private javax.swing.JLabel UserRole;
+    private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JPanel jPanel1;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator2;
     // End of variables declaration//GEN-END:variables
