@@ -147,6 +147,7 @@ public class GoodsCatalog extends javax.swing.JFrame {
         LogoutButton.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         LogoutButton.setForeground(new java.awt.Color(226, 226, 226));
         LogoutButton.setText("Logout");
+        LogoutButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         LogoutButton.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
         LogoutButton.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
