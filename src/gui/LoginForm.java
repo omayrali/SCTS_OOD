@@ -27,6 +27,7 @@ public class LoginForm extends javax.swing.JFrame {
     public LoginForm() {
         initComponents();
         setLocationRelativeTo(null);
+        setTitle("Login");
     }
 
     /**
@@ -253,7 +254,7 @@ public class LoginForm extends javax.swing.JFrame {
     private void LoginButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LoginButtonActionPerformed
         String email = EmailField.getText();
         String password = new String(PasswordField.getPassword());
-        
+
         UserDB userDB = new UserDB(Session.db);
         ResultSet rs = userDB.getUserByEmail(email);
 
@@ -291,6 +292,8 @@ public class LoginForm extends javax.swing.JFrame {
                             new gui.SystemAdministrator.Dashboard().setVisible(true);
                             this.dispose();
                             break;
+                        default:
+                            JOptionPane.showMessageDialog(this, "Something went wrong, please try again later", "Login Failed", JOptionPane.WARNING_MESSAGE);
                     }
                 } else {
                     JOptionPane.showMessageDialog(this, "Invalid email or password", "Login Failed", JOptionPane.ERROR_MESSAGE);
