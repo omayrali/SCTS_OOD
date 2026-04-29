@@ -276,7 +276,7 @@ public class Dashboard extends javax.swing.JFrame {
                 .addComponent(Stat1Label)
                 .addGap(18, 18, 18)
                 .addComponent(Stat1Number, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(8, Short.MAX_VALUE))
         );
 
         Stat2.setBackground(new java.awt.Color(34, 151, 206));

@@ -14,7 +14,9 @@ public class DBConnection {
     public DBConnection() {
         try {
             Class.forName("com.mysql.cj.jdbc.Driver").newInstance();
-            conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/" + dbName, userName, password);
+            conn = DriverManager.getConnection(  "jdbc:mysql://localhost:3306/" + dbName + "?serverTimezone=Africa/Cairo&useSSL=false&allowPublicKeyRetrieval=true",
+                userName,
+                password);
         } catch (Exception e) {
             System.err.println("DATABASE CONNECTION ERROR: " + e.toString());
         }
