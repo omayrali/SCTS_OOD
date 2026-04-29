@@ -4,6 +4,9 @@
  */
 package gui.Manufacturer;
 
+import database.RawMaterialDB;
+import java.sql.ResultSet;
+
 import gui.LoginForm;
 import main.Session;
 
@@ -25,6 +28,28 @@ public class RawMaterials extends javax.swing.JFrame {
         
         if (Session.name != null && !(Session.name.isEmpty())) {
             UserName.setText(Session.name);
+        }
+        
+        getAllRawMaterials();
+    }
+    
+    private void getAllRawMaterials(){ 
+        javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) RawMeterialsTable.getModel();
+        model.setRowCount(0);
+       
+        RawMaterialDB rawMaterialDB = new RawMaterialDB(Session.db);
+        ResultSet rs = rawMaterialDB.getAllRawMaterials();
+        try{
+            while(rs != null && rs.next()){
+                model.addRow(new Object[]{
+                rs.getInt("id"),
+                rs.getString("name"),
+                rs.getFloat("price"),
+                rs.getInt("quantity")
+                });
+            }
+        }catch(Exception e){
+              System.err.println(e.toString());
         }
     }
 
@@ -55,7 +80,7 @@ public class RawMaterials extends javax.swing.JFrame {
         Data = new javax.swing.JPanel();
         MaterialDataPanel = new javax.swing.JPanel();
         MaterialTable = new javax.swing.JScrollPane();
-        Table = new javax.swing.JTable();
+        RawMeterialsTable = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -233,7 +258,7 @@ public class RawMaterials extends javax.swing.JFrame {
 
         Data.setBackground(new java.awt.Color(226, 226, 226));
 
-        Table.setModel(new javax.swing.table.DefaultTableModel(
+        RawMeterialsTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -241,7 +266,7 @@ public class RawMaterials extends javax.swing.JFrame {
                 {null, null, null, null}
             },
             new String [] {
-                "Batch Id", "Production Date", "Quantity Produced", "Status"
+                "Material ID", "name", "Price", "quantity"
             }
         ) {
             boolean[] canEdit = new boolean [] {
@@ -252,8 +277,8 @@ public class RawMaterials extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        Table.getTableHeader().setReorderingAllowed(false);
-        MaterialTable.setViewportView(Table);
+        RawMeterialsTable.getTableHeader().setReorderingAllowed(false);
+        MaterialTable.setViewportView(RawMeterialsTable);
 
         javax.swing.GroupLayout MaterialDataPanelLayout = new javax.swing.GroupLayout(MaterialDataPanel);
         MaterialDataPanel.setLayout(MaterialDataPanelLayout);
@@ -396,9 +421,9 @@ public class RawMaterials extends javax.swing.JFrame {
     private javax.swing.JLabel NavButton1;
     private javax.swing.JLabel NavButton2;
     private javax.swing.JLabel PageTitle;
+    private javax.swing.JTable RawMeterialsTable;
     private javax.swing.JPanel Sidebar;
     private javax.swing.JLabel SystemTitle;
-    private javax.swing.JTable Table;
     private javax.swing.JPanel UserInfo;
     private javax.swing.JLabel UserName;
     private javax.swing.JLabel UserRole;

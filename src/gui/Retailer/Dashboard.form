@@ -837,7 +837,7 @@
                               <EmptySpace max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Component id="Stat1Label2" alignment="0" min="-2" pref="99" max="-2" attributes="0"/>
-                                  <Component id="Stat1Number2" alignment="0" min="-2" pref="47" max="-2" attributes="0"/>
+                                  <Component id="Stat7Number" alignment="0" min="-2" pref="47" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace pref="41" max="32767" attributes="0"/>
                           </Group>
@@ -849,8 +849,8 @@
                               <EmptySpace max="-2" attributes="0"/>
                               <Component id="Stat1Label2" min="-2" max="-2" attributes="0"/>
                               <EmptySpace type="separate" max="-2" attributes="0"/>
-                              <Component id="Stat1Number2" min="-2" pref="46" max="-2" attributes="0"/>
-                              <EmptySpace max="32767" attributes="0"/>
+                              <Component id="Stat7Number" min="-2" pref="46" max="-2" attributes="0"/>
+                              <EmptySpace pref="8" max="32767" attributes="0"/>
                           </Group>
                       </Group>
                     </DimensionLayout>
@@ -867,7 +867,7 @@
                         <Property name="text" type="java.lang.String" value="Total Orders"/>
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="Stat1Number2">
+                    <Component class="javax.swing.JLabel" name="Stat7Number">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="Segoe UI" size="24" style="1"/>
@@ -901,7 +901,7 @@
                               <EmptySpace max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Component id="Stat2Label2" alignment="0" min="-2" pref="99" max="-2" attributes="0"/>
-                                  <Component id="Stat2Number2" alignment="0" min="-2" pref="47" max="-2" attributes="0"/>
+                                  <Component id="Stat8Number" alignment="0" min="-2" pref="47" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace pref="41" max="32767" attributes="0"/>
                           </Group>
@@ -913,7 +913,7 @@
                               <EmptySpace max="-2" attributes="0"/>
                               <Component id="Stat2Label2" min="-2" max="-2" attributes="0"/>
                               <EmptySpace type="separate" max="-2" attributes="0"/>
-                              <Component id="Stat2Number2" min="-2" pref="46" max="-2" attributes="0"/>
+                              <Component id="Stat8Number" min="-2" pref="46" max="-2" attributes="0"/>
                               <EmptySpace max="32767" attributes="0"/>
                           </Group>
                       </Group>
@@ -931,7 +931,7 @@
                         <Property name="text" type="java.lang.String" value="Deliverd"/>
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="Stat2Number2">
+                    <Component class="javax.swing.JLabel" name="Stat8Number">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="Segoe UI" size="24" style="1"/>
@@ -965,7 +965,7 @@
                               <EmptySpace max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Component id="Stat3Label2" alignment="0" min="-2" pref="99" max="-2" attributes="0"/>
-                                  <Component id="Stat3Number2" alignment="0" min="-2" pref="47" max="-2" attributes="0"/>
+                                  <Component id="Stat9Number" alignment="0" min="-2" pref="47" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace pref="41" max="32767" attributes="0"/>
                           </Group>
@@ -977,7 +977,7 @@
                               <EmptySpace max="-2" attributes="0"/>
                               <Component id="Stat3Label2" min="-2" max="-2" attributes="0"/>
                               <EmptySpace type="separate" max="-2" attributes="0"/>
-                              <Component id="Stat3Number2" min="-2" pref="46" max="-2" attributes="0"/>
+                              <Component id="Stat9Number" min="-2" pref="46" max="-2" attributes="0"/>
                               <EmptySpace max="32767" attributes="0"/>
                           </Group>
                       </Group>
@@ -995,7 +995,7 @@
                         <Property name="text" type="java.lang.String" value="Pending"/>
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="Stat3Number2">
+                    <Component class="javax.swing.JLabel" name="Stat9Number">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="Segoe UI" size="24" style="1"/>

@@ -4,8 +4,11 @@
  */
 package gui.Manufacturer;
 
+import database.BatchDB;
+import entities.Batch;
 import gui.LoginForm;
 import main.Session;
+import java.sql.ResultSet;
 
 /**
  *
@@ -67,7 +70,7 @@ public class Batches extends javax.swing.JFrame {
         CreatedData = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         CreatedTable = new javax.swing.JScrollPane();
-        NewRecord = new javax.swing.JTable();
+        CreatedBatchDataTable = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -369,7 +372,7 @@ public class Batches extends javax.swing.JFrame {
         jLabel1.setForeground(new java.awt.Color(34, 197, 94));
         jLabel1.setText("Created Batch:");
 
-        NewRecord.setModel(new javax.swing.table.DefaultTableModel(
+        CreatedBatchDataTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -388,8 +391,8 @@ public class Batches extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        NewRecord.getTableHeader().setReorderingAllowed(false);
-        CreatedTable.setViewportView(NewRecord);
+        CreatedBatchDataTable.getTableHeader().setReorderingAllowed(false);
+        CreatedTable.setViewportView(CreatedBatchDataTable);
 
         javax.swing.GroupLayout CreatedDataLayout = new javax.swing.GroupLayout(CreatedData);
         CreatedData.setLayout(CreatedDataLayout);
@@ -502,7 +505,76 @@ public class Batches extends javax.swing.JFrame {
     }//GEN-LAST:event_Field5ActionPerformed
 
     private void CreationButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CreationButtonActionPerformed
+        String dateStr = Field1.getText().trim();
+        String quantityStr = Field4.getText().trim();
+        String goodIdStr = Field5.getText().trim();
+
+        if (dateStr.isEmpty() || quantityStr.isEmpty() || goodIdStr.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this, "All fields are required.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        try {
+            java.time.LocalDate.parse(dateStr);
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Invalid date format. Use YYYY-MM-DD.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        int quantity;
+        try {
+            quantity = Integer.parseInt(quantityStr);
+            if (quantity <= 0) throw new NumberFormatException();
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Quantity must be a positive whole number.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        int goodId;
+        try {
+            goodId = Integer.parseInt(goodIdStr);
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Good ID must be a number.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        database.GoodDB goodDB = new database.GoodDB(Session.db);
+        try {
+            ResultSet rs = goodDB.getGoodById(goodId);
+            if (rs == null || !rs.next()) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Good ID " + goodId + " does not exist.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Error checking Good ID.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        Batch batch = new Batch();
+        batch.setProductionDate(dateStr);
+        batch.setQuantityProduced(quantity);
+        batch.setStatus(enums.BatchStatus.PENDING);
+
+        BatchDB batchDB = new BatchDB(Session.db);
+        int newBatchId = batchDB.addBatchReturnId(batch, Session.userId);
+
+        if (newBatchId == -1) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Failed to create batch.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        batchDB.addGoodToBatch(newBatchId, goodId);
+
+        javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) CreatedBatchDataTable.getModel();
+        model.setRowCount(0);
+        model.addRow(new Object[]{newBatchId, dateStr, quantity, enums.BatchStatus.PENDING});
+
+        Field1.setText("");
+        Field4.setText("");
+        Field5.setText("");
+
         CreatedData.setVisible(true);
+        javax.swing.JOptionPane.showMessageDialog(this, "Batch created successfully!", "Success", javax.swing.JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_CreationButtonActionPerformed
 
     private void LogoutButtonMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_LogoutButtonMouseClicked
@@ -548,6 +620,7 @@ public class Batches extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JTable CreatedBatchDataTable;
     private javax.swing.JPanel CreatedData;
     private javax.swing.JScrollPane CreatedTable;
     private javax.swing.JButton CreationButton;
@@ -569,7 +642,6 @@ public class Batches extends javax.swing.JFrame {
     private javax.swing.JPanel MainNav;
     private javax.swing.JLabel NavButton1;
     private javax.swing.JLabel NavButton2;
-    private javax.swing.JTable NewRecord;
     private javax.swing.JLabel PageTitle;
     private javax.swing.JPanel Sidebar;
     private javax.swing.JLabel SystemTitle;

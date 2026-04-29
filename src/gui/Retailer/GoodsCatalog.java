@@ -4,7 +4,9 @@
  */
 package gui.Retailer;
 
+import database.GoodDB;
 import gui.LoginForm;
+import java.sql.ResultSet;
 import main.Session;
 
 /**
@@ -26,6 +28,30 @@ public class GoodsCatalog extends javax.swing.JFrame {
         if (Session.name != null && !(Session.name.isEmpty())) {
             UserName.setText(Session.name);
         }
+        loadGoodsCatalogTable();
+    }
+    
+    private void loadGoodsCatalogTable(){
+    javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) Table.getModel();
+    model.setRowCount(0);
+    
+    GoodDB goodDB = new GoodDB(Session.db);
+    ResultSet rs =goodDB.getAllGoods();
+    
+    try{
+        while(rs != null && rs.next()){
+            model.addRow(new Object[]{
+                rs.getInt("id"),
+                rs.getString("name"),
+                rs.getFloat("price")
+            });
+        }
+        
+        
+    }catch(Exception e){
+        System.err.println(e.toString());
+    }
+
     }
 
     /**

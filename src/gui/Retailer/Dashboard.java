@@ -4,7 +4,10 @@
  */
 package gui.Retailer;
 
+import database.OrderDB;
+import enums.OrderStatus;
 import gui.LoginForm;
+import java.sql.ResultSet;
 import main.Session;
 
 /**
@@ -26,8 +29,65 @@ public class Dashboard extends javax.swing.JFrame {
         if (Session.name != null && !(Session.name.isEmpty())) {
             UserName.setText(Session.name);
         }
+        setupDashboard();
+    }
+    
+    private void setupDashboard(){
+        if(Session.name != null && !(Session.name.isEmpty())){
+            UserName.setText(Session.name);
+        }
+        loadStats();
+        loadOrderTable();
     }
 
+    private void loadOrderTable() {
+        javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) Table2.getModel();
+        model.setRowCount(0);
+
+        OrderDB orderDB = new OrderDB(Session.db);
+        ResultSet rs = orderDB.getOrdersByRetailer(Session.userId);
+
+        try {
+            while (rs != null && rs.next()) {
+                model.addRow(new Object[]{
+                    rs.getInt("id"),
+                    rs.getString("order_date"),
+                    rs.getString("status")
+                });
+            }
+        } catch (Exception e) {
+            System.err.println(e.toString());
+        }
+    }
+
+    private void loadStats(){
+        int totalOrders = 0;
+        int deliverd = 0;
+        int pending = 0;
+        
+        OrderDB orderDB = new OrderDB(Session.db);
+        ResultSet rs = orderDB.getOrdersByRetailer(Session.userId);
+        
+        try{
+            while(rs !=null && rs.next()){
+                totalOrders++;
+                OrderStatus orderStatus = OrderStatus.valueOf(rs.getString("status"));
+                
+                if(orderStatus == OrderStatus.PENDING){
+                    pending++;
+                }
+                else if(orderStatus == OrderStatus.DELIVERED){
+                    deliverd++;
+                }
+            }
+        }catch(Exception e){
+            System.err.println(e.toString());
+        }
+        Stat7Number.setText(String.valueOf(totalOrders));
+        Stat8Number.setText(String.valueOf(deliverd));
+        Stat9Number.setText(String.valueOf(pending));
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -76,13 +136,13 @@ public class Dashboard extends javax.swing.JFrame {
         QuickStats2 = new javax.swing.JPanel();
         Stat7 = new javax.swing.JPanel();
         Stat1Label2 = new javax.swing.JLabel();
-        Stat1Number2 = new javax.swing.JLabel();
+        Stat7Number = new javax.swing.JLabel();
         Stat8 = new javax.swing.JPanel();
         Stat2Label2 = new javax.swing.JLabel();
-        Stat2Number2 = new javax.swing.JLabel();
+        Stat8Number = new javax.swing.JLabel();
         Stat9 = new javax.swing.JPanel();
         Stat3Label2 = new javax.swing.JLabel();
-        Stat3Number2 = new javax.swing.JLabel();
+        Stat9Number = new javax.swing.JLabel();
         RecentData2 = new javax.swing.JPanel();
         OrdersLabel = new javax.swing.JLabel();
         OrdersTable = new javax.swing.JScrollPane();
@@ -510,9 +570,9 @@ public class Dashboard extends javax.swing.JFrame {
         Stat1Label2.setForeground(new java.awt.Color(226, 226, 226));
         Stat1Label2.setText("Total Orders");
 
-        Stat1Number2.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        Stat1Number2.setForeground(new java.awt.Color(226, 226, 226));
-        Stat1Number2.setText("12");
+        Stat7Number.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        Stat7Number.setForeground(new java.awt.Color(226, 226, 226));
+        Stat7Number.setText("12");
 
         javax.swing.GroupLayout Stat7Layout = new javax.swing.GroupLayout(Stat7);
         Stat7.setLayout(Stat7Layout);
@@ -522,7 +582,7 @@ public class Dashboard extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(Stat7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(Stat1Label2, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(Stat1Number2, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(Stat7Number, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(41, Short.MAX_VALUE))
         );
         Stat7Layout.setVerticalGroup(
@@ -531,8 +591,8 @@ public class Dashboard extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(Stat1Label2)
                 .addGap(18, 18, 18)
-                .addComponent(Stat1Number2, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(Stat7Number, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(8, Short.MAX_VALUE))
         );
 
         Stat8.setBackground(new java.awt.Color(34, 151, 206));
@@ -542,9 +602,9 @@ public class Dashboard extends javax.swing.JFrame {
         Stat2Label2.setForeground(new java.awt.Color(226, 226, 226));
         Stat2Label2.setText("Deliverd");
 
-        Stat2Number2.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        Stat2Number2.setForeground(new java.awt.Color(226, 226, 226));
-        Stat2Number2.setText("8");
+        Stat8Number.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        Stat8Number.setForeground(new java.awt.Color(226, 226, 226));
+        Stat8Number.setText("8");
 
         javax.swing.GroupLayout Stat8Layout = new javax.swing.GroupLayout(Stat8);
         Stat8.setLayout(Stat8Layout);
@@ -554,7 +614,7 @@ public class Dashboard extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(Stat8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(Stat2Label2, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(Stat2Number2, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(Stat8Number, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(41, Short.MAX_VALUE))
         );
         Stat8Layout.setVerticalGroup(
@@ -563,7 +623,7 @@ public class Dashboard extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(Stat2Label2)
                 .addGap(18, 18, 18)
-                .addComponent(Stat2Number2, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(Stat8Number, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -574,9 +634,9 @@ public class Dashboard extends javax.swing.JFrame {
         Stat3Label2.setForeground(new java.awt.Color(226, 226, 226));
         Stat3Label2.setText("Pending");
 
-        Stat3Number2.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        Stat3Number2.setForeground(new java.awt.Color(226, 226, 226));
-        Stat3Number2.setText("4");
+        Stat9Number.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        Stat9Number.setForeground(new java.awt.Color(226, 226, 226));
+        Stat9Number.setText("4");
 
         javax.swing.GroupLayout Stat9Layout = new javax.swing.GroupLayout(Stat9);
         Stat9.setLayout(Stat9Layout);
@@ -586,7 +646,7 @@ public class Dashboard extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(Stat9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(Stat3Label2, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(Stat3Number2, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(Stat9Number, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(41, Short.MAX_VALUE))
         );
         Stat9Layout.setVerticalGroup(
@@ -595,7 +655,7 @@ public class Dashboard extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(Stat3Label2)
                 .addGap(18, 18, 18)
-                .addComponent(Stat3Number2, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(Stat9Number, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -815,20 +875,20 @@ public class Dashboard extends javax.swing.JFrame {
     private javax.swing.JLabel Stat1Label;
     private javax.swing.JLabel Stat1Label2;
     private javax.swing.JLabel Stat1Number;
-    private javax.swing.JLabel Stat1Number2;
     private javax.swing.JPanel Stat2;
     private javax.swing.JLabel Stat2Label;
     private javax.swing.JLabel Stat2Label2;
     private javax.swing.JLabel Stat2Number;
-    private javax.swing.JLabel Stat2Number2;
     private javax.swing.JPanel Stat3;
     private javax.swing.JLabel Stat3Label;
     private javax.swing.JLabel Stat3Label2;
     private javax.swing.JLabel Stat3Number;
-    private javax.swing.JLabel Stat3Number2;
     private javax.swing.JPanel Stat7;
+    private javax.swing.JLabel Stat7Number;
     private javax.swing.JPanel Stat8;
+    private javax.swing.JLabel Stat8Number;
     private javax.swing.JPanel Stat9;
+    private javax.swing.JLabel Stat9Number;
     private javax.swing.JLabel SystemTitle;
     private javax.swing.JTable Table;
     private javax.swing.JTable Table1;
